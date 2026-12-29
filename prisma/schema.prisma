@@ -1,0 +1,81 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  id              String      @id
+  game            String      @default("blox-fruits")
+  name            String
+  shortDesc       String
+  description     String
+  category        String
+  subCategory     String?
+  rarity          String
+  price           Int
+  originalPrice   Int?
+  stock           Int         @default(10)
+  soldCount       Int         @default(0)
+  deliveryTime    String      @default("5 - 15 phút")
+  emoji           String      @default("🎁")
+  accentGradient  String
+  badge           String?
+  featured        Boolean     @default(false)
+  requiresAccount Boolean     @default(false)
+  features        String      // JSON string array
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  orderItems      OrderItem[]
+}
+
+model User {
+  id           String   @id @default(cuid())
+  username     String   @unique
+  displayName  String
+  contact      String?
+  passwordHash String
+  balance      Int      @default(0)
+  role         String   @default("user")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  orders       Order[]
+}
+
+model Order {
+  id             String      @id
+  userId         String?
+  customerName   String
+  contact        String
+  robloxUsername String
+  note           String?
+  paymentMethod  String      @default("bank_qr")
+  couponCode     String?
+  discountAmount Int         @default(0)
+  subtotal       Int
+  total          Int
+  status         String      @default("pending")
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+  items          OrderItem[]
+  user           User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+}
+
+model OrderItem {
+  id          Int      @id @default(autoincrement())
+  orderId     String
+  productId   String?
+  productName String
+  game        String   @default("blox-fruits")
+  price       Int
+  quantity    Int
+  category    String
+  emoji       String   @default("🎁")
+  note        String?
+
+  order   Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+}
