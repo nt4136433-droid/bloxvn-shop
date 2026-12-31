@@ -5,7 +5,8 @@ import { Copy, Check, MessageCircle, ShieldAlert } from 'lucide-react';
 import { Order } from '@/types/shop';
 
 const DISCORD_URL =
-  process.env.NEXT_PUBLIC_DISCORD_INVITE || 'https://discord.com/channels/@me';
+  process.env.NEXT_PUBLIC_DISCORD_INVITE ||
+  'https://discord.com/users/970552922091970620';
 const DISCORD_USERNAME =
   process.env.NEXT_PUBLIC_DISCORD_USERNAME || 'tigonshop';
 const ZALO_URL =

@@ -4,7 +4,8 @@ import React, { useState } from 'react';
 import { MessageCircle, X, ArrowUp } from 'lucide-react';
 
 const DISCORD_URL =
-  process.env.NEXT_PUBLIC_DISCORD_INVITE || 'https://discord.com/channels/@me';
+  process.env.NEXT_PUBLIC_DISCORD_INVITE ||
+  'https://discord.com/users/970552922091970620';
 const DISCORD_USERNAME =
   process.env.NEXT_PUBLIC_DISCORD_USERNAME || 'tigonshop';
 const ZALO_URL =

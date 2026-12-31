@@ -87,7 +87,28 @@ export default function Footer() {
             <ul className="space-y-2.5 text-[13px] text-slate-500">
               <li className="flex items-center gap-2">
                 <MessageCircle className="h-4 w-4 shrink-0 text-blue-600" />
-                <span>Zalo / Hotline: 0900.123.456</span>
+                <a
+                  href={process.env.NEXT_PUBLIC_ZALO_URL || 'https://zalo.me/0900123456'}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-blue-600"
+                >
+                  Zalo: Nhắn tin trực tiếp
+                </a>
+              </li>
+              <li className="flex items-center gap-2">
+                <Gamepad2 className="h-4 w-4 shrink-0 text-indigo-600" />
+                <a
+                  href={
+                    process.env.NEXT_PUBLIC_DISCORD_INVITE ||
+                    'https://discord.com/users/970552922091970620'
+                  }
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-indigo-600"
+                >
+                  Discord: tigonshop
+                </a>
               </li>
               <li className="flex items-center gap-2">
                 <Clock className="h-4 w-4 shrink-0 text-emerald-600" />
