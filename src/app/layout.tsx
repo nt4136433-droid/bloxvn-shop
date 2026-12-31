@@ -9,6 +9,7 @@ import ToastContainer from '@/components/ToastContainer';
 import QuickSearchModal from '@/components/QuickSearchModal';
 import FloatingSupport from '@/components/FloatingSupport';
 import MobileBottomBar from '@/components/MobileBottomBar';
+import Snowfall from '@/components/Snowfall';
 
 const geist = Geist({
   variable: '--font-geist',
@@ -22,9 +23,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Shop Tygon — Gamepass, Trái Ác Quỷ & Cày Thuê Blox Fruits Uy Tín',
+  title: 'Tigon Shop — Gamepass, Trái Ác Quỷ & Cày Thuê Blox Fruits Uy Tín',
   description:
-    'Shop Tygon chuyên cung cấp Gamepass, Trái Ác Quỷ Vĩnh Viễn, Trái Vật Lý và dịch vụ Cày Thuê Blox Fruits giao dịch tự động 24/7.',
+    'Tigon Shop chuyên cung cấp Gamepass, Trái Ác Quỷ Vĩnh Viễn, Trái Vật Lý và dịch vụ Cày Thuê Blox Fruits giao dịch tự động 24/7.',
 };
 
 export default function RootLayout({
@@ -41,6 +42,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-[#f4f5f7] text-slate-900">
         <ShopProvider>
+          <Snowfall />
           <Suspense fallback={<div className="h-[68px] border-b border-slate-200 bg-white" />}>
             <Navbar />
           </Suspense>

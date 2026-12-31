@@ -9,11 +9,11 @@ export default function Footer() {
           {/* Brand */}
           <div className="space-y-3">
             <Link href="/" className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-[7px] border border-blue-600/35 bg-blue-600/10 text-blue-600">
-                <Gamepad2 className="h-[18px] w-[18px]" />
+              <div className="flex h-9 w-9 items-center justify-center rounded-[7px] border border-red-200 bg-red-50 text-lg">
+                🎄
               </div>
               <span className="text-base font-semibold tracking-[-0.01em] text-slate-900">
-                Shop <span className="text-blue-600">Tygon</span>
+                Tigon <span className="text-red-600">Shop</span>
               </span>
             </Link>
             <p className="text-[13px] leading-relaxed text-slate-500">
@@ -98,7 +98,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-slate-200 pt-5 text-xs text-slate-500 sm:flex-row">
-          <p>© 2026 Shop Tygon — Gamepass, Trái Ác Quỷ & Cày Thuê Blox Fruits.</p>
+          <p>© 2026 Tigon Shop — Chúc bạn Giáng Sinh An Lành & Chơi Game Vui Vẻ! 🎄</p>
           <p>Không liên kết trực tiếp với Roblox Corporation.</p>
         </div>
       </div>

@@ -45,20 +45,20 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-slate-200/90 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.05)]">
-      {/* Announcement Marquee */}
-      <div className="overflow-hidden bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-700 py-1.5 text-[11.5px] font-medium text-white">
+      {/* Christmas Announcement Marquee */}
+      <div className="overflow-hidden bg-gradient-to-r from-red-700 via-rose-600 to-emerald-700 py-1.5 text-[11.5px] font-medium text-white">
         <div className="animate-marquee gap-10 whitespace-nowrap">
           <span>
-            🔥 Nhập mã <b>BLOX10</b> giảm 10% cho đơn từ 50.000đ • Giao dịch tự động 24/7 • Hỗ trợ VietQR VietinBank
+            🎄 Giáng Sinh An Lành cùng Tigon Shop • Nhập mã <b>BLOX10</b> giảm 10% đơn từ 50.000đ • Hỗ trợ VietQR VietinBank ❄️
           </span>
           <span>
-            ⚡ Cày thuê Blox Fruits uy tín • Bảo mật Code Backup • Theo dõi tiến trình trực tiếp trên web
+            🎅 Cày thuê Blox Fruits uy tín • Bảo mật Code Backup • Theo dõi tiến trình trực tiếp trên web 🎁
           </span>
           <span>
-            🔥 Nhập mã <b>BLOX10</b> giảm 10% cho đơn từ 50.000đ • Giao dịch tự động 24/7 • Hỗ trợ VietQR VietinBank
+            🎄 Giáng Sinh An Lành cùng Tigon Shop • Nhập mã <b>BLOX10</b> giảm 10% đơn từ 50.000đ • Hỗ trợ VietQR VietinBank ❄️
           </span>
           <span>
-            ⚡ Cày thuê Blox Fruits uy tín • Bảo mật Code Backup • Theo dõi tiến trình trực tiếp trên web
+            🎅 Cày thuê Blox Fruits uy tín • Bảo mật Code Backup • Theo dõi tiến trình trực tiếp trên web 🎁
           </span>
         </div>
       </div>
@@ -66,11 +66,11 @@ export default function Navbar() {
       <div className="mx-auto flex max-w-[72rem] items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
         {/* Brand */}
         <Link href="/" className="flex shrink-0 items-center gap-2.5 group">
-          <div className="flex h-9 w-9 items-center justify-center rounded-[7px] border border-blue-600/35 bg-blue-600/10 text-blue-600 transition group-hover:bg-blue-600 group-hover:text-white">
-            <Gamepad2 className="h-[18px] w-[18px]" />
+          <div className="flex h-9 w-9 items-center justify-center rounded-[7px] border border-red-200 bg-red-50 text-lg transition group-hover:bg-red-600">
+            🎄
           </div>
           <span className="text-base font-semibold tracking-[-0.01em] text-slate-900 whitespace-nowrap">
-            Shop <span className="text-blue-600">Tygon</span>
+            Tigon <span className="text-red-600">Shop</span>
           </span>
         </Link>
 

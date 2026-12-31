@@ -52,16 +52,16 @@ export default function HomePage() {
 
   return (
     <div className="mx-auto max-w-[72rem] space-y-12 px-4 py-5 sm:px-6 sm:py-6">
-      {/* Hero Banner */}
+      {/* Christmas Hero Banner */}
       <section>
-        <div className="relative flex min-h-[250px] flex-col justify-between overflow-hidden rounded-lg border border-slate-200 bg-gradient-to-br from-blue-700 via-blue-600 to-indigo-700 p-6 text-white shadow-sm sm:p-9">
-          <div className="pointer-events-none absolute -right-12 -top-12 h-56 w-56 rounded-full bg-white/10 blur-2xl" />
-          <div className="pointer-events-none absolute -bottom-16 left-1/3 h-48 w-48 rounded-full bg-sky-300/20 blur-2xl" />
+        <div className="relative flex min-h-[250px] flex-col justify-between overflow-hidden rounded-lg border border-red-200 bg-gradient-to-br from-red-700 via-rose-600 to-emerald-700 p-6 text-white shadow-sm sm:p-9">
+          <div className="pointer-events-none absolute -right-12 -top-12 h-56 w-56 rounded-full bg-white/15 blur-2xl" />
+          <div className="pointer-events-none absolute -bottom-16 left-1/3 h-48 w-48 rounded-full bg-emerald-300/20 blur-2xl" />
 
           <div className="relative max-w-xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white backdrop-blur">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-xs font-semibold text-white backdrop-blur">
               <Sparkles className="h-3.5 w-3.5" />
-              Blox Fruits Shop • Uy Tín — Chất Lượng — Nhanh Chóng
+              🎄 Merry Christmas • Tigon Shop Blox Fruits
             </span>
             <h1 className="mt-4 text-2xl font-bold leading-tight tracking-[-0.02em] sm:text-4xl">
               Cày Thuê, Trái Vật Lý & Gamepass / Trái VV Blox Fruits
@@ -298,7 +298,7 @@ export default function HomePage() {
       {/* Bottom Intro Box */}
       <section className="glass-card rounded-xl p-6 text-center sm:p-8">
         <h3 className="text-base font-bold uppercase tracking-wide text-slate-900 sm:text-lg">
-          Shop Tygon — Giao Dịch Tự Động 24/7 — Giá Rẻ & An Toàn
+          🎄 Tigon Shop — Giao Dịch Tự Động 24/7 — Giá Rẻ & An Toàn ❄️
         </h3>
         <p className="mx-auto mt-2.5 max-w-3xl text-[14px] leading-relaxed text-slate-500">
           Chuyên cung cấp full dịch vụ <b>Cày thuê</b> ({formatVND(9000)} →{' '}
