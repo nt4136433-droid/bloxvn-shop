@@ -139,7 +139,7 @@ export default function NapThePage() {
           }`}
         >
           <CreditCard className="h-4 w-4" />
-          <span>Nạp Thẻ Cào (napthe.vn)</span>
+          <span>Nạp Thẻ Cào</span>
         </button>
         <button
           type="button"
