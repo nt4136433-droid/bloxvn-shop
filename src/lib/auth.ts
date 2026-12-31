@@ -5,7 +5,14 @@ import { prisma } from './prisma';
 export const SESSION_COOKIE_NAME = 'bloxvn_session';
 
 function getSessionSecret(): string {
-  return process.env.SESSION_SECRET || 'bloxvn-local-dev-secret-change-me';
+  const secret = process.env.SESSION_SECRET;
+  if (!secret) {
+    if (process.env.NODE_ENV === 'production') {
+      throw new Error('SESSION_SECRET environment variable is required in production');
+    }
+    return 'bloxvn-local-dev-secret-change-me';
+  }
+  return secret;
 }
 
 export function hashPassword(password: string): string {
