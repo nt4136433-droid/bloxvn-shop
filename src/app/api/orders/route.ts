@@ -7,10 +7,27 @@ import { getCurrentUser } from '@/lib/auth';
 
 export async function GET(request: NextRequest) {
   try {
+    const currentUser = await getCurrentUser();
     const { searchParams } = new URL(request.url);
     const q = searchParams.get('q')?.trim().toLowerCase();
 
+    if (!currentUser) {
+      if (!q) {
+        return NextResponse.json([]);
+      }
+      const exactOrder = await prisma.order.findMany({
+        where: { id: { equals: q, mode: 'insensitive' } },
+        include: { items: true },
+        orderBy: { createdAt: 'desc' },
+      });
+      return NextResponse.json(exactOrder.map(serializeOrder));
+    }
+
+    const isPrivileged =
+      currentUser.role === 'admin' || currentUser.role === 'staff';
+
     const rows = await prisma.order.findMany({
+      where: isPrivileged ? undefined : { userId: currentUser.id },
       include: { items: true },
       orderBy: { createdAt: 'desc' },
     });
