@@ -390,7 +390,6 @@ function CayThueContent() {
                 >
                   <option value="bank_qr">Chuyển khoản VietQR tự động</option>
                   <option value="momo">Ví MoMo</option>
-                  <option value="card">Thẻ cào điện thoại / Game</option>
                 </select>
               </div>
             </div>

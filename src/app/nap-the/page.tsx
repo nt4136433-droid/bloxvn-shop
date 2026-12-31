@@ -293,8 +293,8 @@ export default function NapThePage() {
             <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-slate-700">
               Chọn số tiền muốn nạp qua VietQR
             </label>
-            <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
-              {[20000, 50000, 100000, 200000, 500000, 1000000].map((val) => (
+            <div className="grid grid-cols-3 gap-2 sm:grid-cols-7">
+              {[10000, 20000, 50000, 100000, 200000, 500000, 1000000].map((val) => (
                 <button
                   key={val}
                   type="button"

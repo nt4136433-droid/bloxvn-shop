@@ -426,7 +426,6 @@ export default function GioHangPage() {
                     [
                       ['bank_qr', 'Chuyển khoản VietQR tự động'],
                       ['momo', 'Ví MoMo'],
-                      ['card', 'Thẻ cào điện thoại / Game'],
                     ] as [PaymentMethod, string][]
                   ).map(([val, label]) => (
                     <label
