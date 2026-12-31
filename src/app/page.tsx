@@ -160,55 +160,57 @@ export default function HomePage() {
           const totalSold = boostingProducts.reduce((sum, i) => sum + i.soldCount, 0);
 
           return (
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-              <div className="shop-card group flex min-w-0 flex-col overflow-hidden">
+            <div className="shop-card group overflow-hidden">
+              <div className="grid items-stretch md:grid-cols-[280px_1fr]">
                 <Link
                   href="/cay-thue"
-                  className="relative block aspect-video w-full overflow-hidden bg-gradient-to-br from-blue-500/20 via-sky-400/15 to-indigo-500/25"
+                  className="relative flex aspect-video items-center justify-center overflow-hidden bg-gradient-to-br from-blue-600/20 via-sky-400/15 to-indigo-600/25 md:aspect-auto"
                 >
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/85 text-4xl shadow-sm backdrop-blur-sm transition duration-200 group-hover:scale-110">
-                      ⚔️
-                    </div>
+                  <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-white/90 text-5xl shadow-sm transition duration-200 group-hover:scale-110">
+                    ⚔️
                   </div>
-                  <span className="absolute left-2 top-2 rounded-md bg-white/90 px-2 py-0.5 text-[10px] font-semibold text-slate-800 shadow-xs backdrop-blur">
+                  <span className="absolute left-3 top-3 rounded-md bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-slate-800 shadow-xs">
                     Cày Thuê
                   </span>
-                  <span className="absolute right-2 top-2 rounded-md bg-blue-600 px-1.5 py-0.5 text-[10px] font-bold text-white shadow-xs">
+                  <span className="absolute right-3 top-3 rounded-md bg-blue-600 px-2 py-0.5 text-[11px] font-bold text-white shadow-xs">
                     {boostingProducts.length} dịch vụ
                   </span>
                 </Link>
 
-                <div className="flex flex-1 flex-col items-center px-3.5 pb-4 pt-3.5 text-center">
-                  <Link
-                    href="/cay-thue"
-                    className="line-clamp-1 text-[15px] font-semibold leading-[1.3] text-slate-900 transition hover:text-blue-600"
-                  >
-                    Cày Thuê Blox Fruits
-                  </Link>
-
-                  <div className="mb-3 mt-1.5 flex w-full items-center justify-center gap-1.5 border-b border-slate-200 pb-2.5 text-[13px] text-slate-500">
-                    <PackageCheck className="h-[15px] w-[15px] shrink-0 text-blue-600" />
-                    <span>
-                      Đã cày: <b className="font-bold text-slate-900">{totalSold}</b>
-                    </span>
-                    <span className="text-slate-300">•</span>
-                    <span>
-                      Số gói: <b className="font-bold text-slate-900">{boostingProducts.length}</b>
-                    </span>
+                <div className="flex flex-col justify-between p-5 sm:p-6">
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <Link
+                        href="/cay-thue"
+                        className="text-lg font-bold text-slate-900 transition hover:text-blue-600 sm:text-xl"
+                      >
+                        Cày Thuê Blox Fruits (Full Menu 9 Nhóm)
+                      </Link>
+                      <span className="text-base font-extrabold text-rose-600 sm:text-lg">
+                        {formatVND(minPrice)} - {formatVND(maxPrice)}
+                      </span>
+                    </div>
+                    <p className="mt-1.5 text-[13.5px] leading-relaxed text-slate-600">
+                      Đầy đủ dịch vụ: Cày Beli / Fragments, Kiếm (CDK, Tushita, Yama, Mỏ Neo, Fox Lamp), Săn Bounty, Tộc Rồng (Draco), Melee, Trái V2, Mũ Rip & Thông thạo.
+                    </p>
                   </div>
 
-                  <div className="mb-3 text-[15px] font-bold text-rose-600">
-                    {formatVND(minPrice)} - {formatVND(maxPrice)}
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3.5">
+                    <div className="flex items-center gap-2 text-xs text-slate-500">
+                      <PackageCheck className="h-4 w-4 text-blue-600" />
+                      <span>
+                        Đã cày: <b className="text-slate-900">{totalSold}</b> lượt •{' '}
+                        <b className="text-slate-900">{boostingProducts.length}</b> gói dịch vụ
+                      </span>
+                    </div>
+                    <Link
+                      href="/cay-thue"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-blue-600 px-5 text-[13px] font-semibold text-white transition hover:bg-blue-700"
+                    >
+                      <Swords className="h-3.5 w-3.5" />
+                      <span>Xem menu cày thuê</span>
+                    </Link>
                   </div>
-
-                  <Link
-                    href="/cay-thue"
-                    className="mt-auto inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-lg bg-blue-600 px-3 text-[13px] font-semibold text-white transition hover:bg-blue-700"
-                  >
-                    <Swords className="h-3.5 w-3.5" />
-                    <span>Xem menu cày thuê</span>
-                  </Link>
                 </div>
               </div>
             </div>

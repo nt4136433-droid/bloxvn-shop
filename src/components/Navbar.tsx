@@ -45,6 +45,24 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-slate-200/90 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.05)]">
+      {/* Announcement Marquee */}
+      <div className="overflow-hidden bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-700 py-1.5 text-[11.5px] font-medium text-white">
+        <div className="animate-marquee gap-10 whitespace-nowrap">
+          <span>
+            🔥 Nhập mã <b>BLOX10</b> giảm 10% cho đơn từ 50.000đ • Giao dịch tự động 24/7 • Hỗ trợ VietQR VietinBank
+          </span>
+          <span>
+            ⚡ Cày thuê Blox Fruits uy tín • Bảo mật Code Backup • Theo dõi tiến trình trực tiếp trên web
+          </span>
+          <span>
+            🔥 Nhập mã <b>BLOX10</b> giảm 10% cho đơn từ 50.000đ • Giao dịch tự động 24/7 • Hỗ trợ VietQR VietinBank
+          </span>
+          <span>
+            ⚡ Cày thuê Blox Fruits uy tín • Bảo mật Code Backup • Theo dõi tiến trình trực tiếp trên web
+          </span>
+        </div>
+      </div>
+
       <div className="mx-auto flex max-w-[72rem] items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
         {/* Brand */}
         <Link href="/" className="flex shrink-0 items-center gap-2.5 group">

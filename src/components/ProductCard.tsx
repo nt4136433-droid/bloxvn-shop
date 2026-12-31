@@ -21,8 +21,17 @@ export default function ProductCard({ product }: ProductCardProps) {
   const discount = getDiscountPercent(product.price, product.originalPrice);
   const fruitImageUrl = getFruitImageUrl(product.id);
 
+  const rarityBorder =
+    product.rarity === 'mythical'
+      ? 'border-rose-200 hover:border-rose-400'
+      : product.rarity === 'legendary'
+      ? 'border-amber-200 hover:border-amber-400'
+      : product.rarity === 'rare'
+      ? 'border-blue-200 hover:border-blue-400'
+      : 'border-slate-200';
+
   return (
-    <div className="shop-card group flex min-w-0 flex-col overflow-hidden">
+    <div className={`shop-card group flex min-w-0 flex-col overflow-hidden ${rarityBorder}`}>
       {/* 16:9 Thumbnail matching shopjoivn.com */}
       <Link
         href={`/san-pham/${product.id}`}

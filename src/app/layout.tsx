@@ -8,6 +8,7 @@ import Footer from '@/components/Footer';
 import ToastContainer from '@/components/ToastContainer';
 import QuickSearchModal from '@/components/QuickSearchModal';
 import FloatingSupport from '@/components/FloatingSupport';
+import MobileBottomBar from '@/components/MobileBottomBar';
 
 const geist = Geist({
   variable: '--font-geist',
@@ -43,8 +44,11 @@ export default function RootLayout({
           <Suspense fallback={<div className="h-[68px] border-b border-slate-200 bg-white" />}>
             <Navbar />
           </Suspense>
-          <main className="flex-1">{children}</main>
+          <main className="flex-1 pb-16 md:pb-0">{children}</main>
           <Footer />
+          <Suspense fallback={null}>
+            <MobileBottomBar />
+          </Suspense>
           <QuickSearchModal />
           <FloatingSupport />
           <ToastContainer />
