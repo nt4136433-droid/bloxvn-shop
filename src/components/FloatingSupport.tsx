@@ -6,7 +6,7 @@ import { MessageCircle, X, ArrowUp } from 'lucide-react';
 const DISCORD_URL =
   process.env.NEXT_PUBLIC_DISCORD_INVITE || 'https://discord.com/channels/@me';
 const DISCORD_USERNAME =
-  process.env.NEXT_PUBLIC_DISCORD_USERNAME || 'tygonshop';
+  process.env.NEXT_PUBLIC_DISCORD_USERNAME || 'tigonshop';
 const ZALO_URL =
   process.env.NEXT_PUBLIC_ZALO_URL || 'https://zalo.me/0900123456';
 

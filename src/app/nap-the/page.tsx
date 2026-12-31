@@ -312,7 +312,7 @@ export default function NapThePage() {
           </div>
 
           <VietQRCard
-            orderId={user ? `NAP-${user.username}` : 'NAP-TYGON'}
+            orderId={user ? `NAP-${user.username}` : 'NAP-TIGON'}
             amount={qrAmount}
           />
         </div>
