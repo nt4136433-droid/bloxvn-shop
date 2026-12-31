@@ -54,45 +54,67 @@ export default function HomePage() {
     <div className="mx-auto max-w-[72rem] space-y-12 px-4 py-5 sm:px-6 sm:py-6">
       {/* Christmas Hero Banner */}
       <section>
-        <div className="relative flex min-h-[250px] flex-col justify-between overflow-hidden rounded-lg border border-red-200 bg-gradient-to-br from-red-700 via-rose-600 to-emerald-700 p-6 text-white shadow-sm sm:p-9">
+        <div className="relative overflow-hidden rounded-lg border border-red-200 bg-gradient-to-br from-red-700 via-rose-600 to-emerald-700 p-6 text-white shadow-sm sm:p-9">
           <div className="pointer-events-none absolute -right-12 -top-12 h-56 w-56 rounded-full bg-white/15 blur-2xl" />
           <div className="pointer-events-none absolute -bottom-16 left-1/3 h-48 w-48 rounded-full bg-emerald-300/20 blur-2xl" />
 
-          <div className="relative max-w-xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-xs font-semibold text-white backdrop-blur">
-              <Sparkles className="h-3.5 w-3.5" />
-              🎄 Merry Christmas • Tigon Shop Blox Fruits
-            </span>
-            <h1 className="mt-4 text-2xl font-bold leading-tight tracking-[-0.02em] sm:text-4xl">
-              Cày Thuê, Trái Vật Lý & Gamepass / Trái VV Blox Fruits
-            </h1>
-            <p className="mt-3 text-sm leading-relaxed text-blue-100 sm:text-[15px]">
-              Chia rõ 3 mục riêng biệt: <b>Cày thuê</b> đúng bảng giá menu,{' '}
-              <b>Trái vật lý</b> đủ full 41 trái trong Blox Fruits và{' '}
-              <b>Gamepass & Trái VV</b> giao Gift siêu tốc qua VietQR!
-            </p>
-          </div>
+          <div className="relative grid items-center gap-6 md:grid-cols-[1fr_220px]">
+            <div>
+              <div className="max-w-xl">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-xs font-semibold text-white backdrop-blur">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  🎄 Merry Christmas • Tigon Shop Blox Fruits
+                </span>
+                <h1 className="mt-4 text-2xl font-bold leading-tight tracking-[-0.02em] sm:text-4xl">
+                  Cày Thuê, Trái Vật Lý & Gamepass / Trái VV Blox Fruits
+                </h1>
+                <p className="mt-3 text-sm leading-relaxed text-blue-100 sm:text-[15px]">
+                  Chia rõ 3 mục riêng biệt: <b>Cày thuê</b> đúng bảng giá menu,{' '}
+                  <b>Trái vật lý</b> đủ full 41 trái trong Blox Fruits và{' '}
+                  <b>Gamepass & Trái VV</b> giao Gift siêu tốc qua VietQR!
+                </p>
+              </div>
 
-          <div className="relative mt-6 flex flex-wrap items-center gap-2">
-            <Link
-              href="#muc-cay-thue"
-              className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-white px-4 text-[13px] font-semibold text-blue-700 shadow-sm transition hover:bg-blue-50"
-            >
-              <span>1. Cày thuê</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-            <Link
-              href="#muc-trai-vat-ly"
-              className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-white/35 bg-white/10 px-4 text-[13px] font-semibold text-white backdrop-blur transition hover:bg-white/20"
-            >
-              <span>2. Trái vật lý</span>
-            </Link>
-            <Link
-              href="#muc-gamepass"
-              className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-white/35 bg-white/10 px-4 text-[13px] font-semibold text-white backdrop-blur transition hover:bg-white/20"
-            >
-              <span>3. Gamepass & Trái VV</span>
-            </Link>
+              <div className="mt-6 flex flex-wrap items-center gap-2">
+                <Link
+                  href="#muc-cay-thue"
+                  className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-white px-4 text-[13px] font-semibold text-red-700 shadow-sm transition hover:bg-red-50"
+                >
+                  <span>1. Cày thuê</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+                <Link
+                  href="#muc-trai-vat-ly"
+                  className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-white/35 bg-white/10 px-4 text-[13px] font-semibold text-white backdrop-blur transition hover:bg-white/20"
+                >
+                  <span>2. Trái vật lý</span>
+                </Link>
+                <Link
+                  href="#muc-gamepass"
+                  className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-white/35 bg-white/10 px-4 text-[13px] font-semibold text-white backdrop-blur transition hover:bg-white/20"
+                >
+                  <span>3. Gamepass & Trái VV</span>
+                </Link>
+              </div>
+            </div>
+
+            {/* Festive Christmas Tree & Gifts Card */}
+            <div className="hidden flex-col items-center justify-center rounded-2xl border border-white/25 bg-white/10 p-5 text-center backdrop-blur-md md:flex">
+              <div className="flex items-center gap-2 text-lg">
+                <span className="animate-pulse">✨</span>
+                <span className="animate-bounce">⭐</span>
+                <span className="animate-pulse">✨</span>
+              </div>
+              <div className="my-1 text-7xl drop-shadow-md">🎄</div>
+              <div className="flex items-center gap-2 text-2xl">
+                <span>🎁</span>
+                <span>🎅</span>
+                <span>⛄</span>
+              </div>
+              <div className="mt-2 rounded-full bg-white/20 px-3 py-0.5 text-[11px] font-bold tracking-wide text-white">
+                NOEL SALE -10%
+              </div>
+            </div>
           </div>
         </div>
       </section>
