@@ -17,8 +17,7 @@ import {
 import { useShop } from '@/context/ShopContext';
 import { COUPONS } from '@/data/products';
 import { CATEGORY_LABELS, formatVND, generateOrderId } from '@/lib/format';
-import { Order, PaymentMethod } from '@/types/shop';
-import VietQRCard from '@/components/VietQRCard';
+import { Order } from '@/types/shop';
 import RobloxUserLookup from '@/components/RobloxUserLookup';
 import BoostingContactCard from '@/components/BoostingContactCard';
 
@@ -42,7 +41,6 @@ export default function GioHangPage() {
   const [contact, setContact] = useState(user?.contact || '');
   const [robloxUsername, setRobloxUsername] = useState('');
   const [note, setNote] = useState('');
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('bank_qr');
   const [formError, setFormError] = useState('');
 
   const [confirmedOrder, setConfirmedOrder] = useState<Order | null>(null);
@@ -98,7 +96,7 @@ export default function GioHangPage() {
       contact: contact.trim(),
       robloxUsername: robloxUsername.trim(),
       note: note.trim() || undefined,
-      paymentMethod,
+      paymentMethod: 'bank_qr',
       couponCode: appliedCoupon || undefined,
       discountAmount,
       subtotal: cartSubtotal,
@@ -145,7 +143,7 @@ export default function GioHangPage() {
           </h1>
           <p className="mt-2 text-sm text-slate-500">
             Cảm ơn <strong className="text-slate-900">{confirmedOrder.customerName}</strong>!
-            Quét mã VietQR bên dưới để shop xử lý ngay.
+            Đã thanh toán <strong className="text-rose-600">{formatVND(confirmedOrder.total)}</strong> từ số dư ví của bạn.
           </p>
 
           <div className="mt-5 inline-flex items-center gap-3 rounded-xl border border-blue-200 bg-blue-50 px-5 py-2.5">
@@ -168,7 +166,6 @@ export default function GioHangPage() {
           </div>
 
           <div className="mt-7 space-y-4">
-            <VietQRCard orderId={confirmedOrder.id} amount={confirmedOrder.total} />
             <BoostingContactCard order={confirmedOrder} />
           </div>
 
@@ -417,36 +414,38 @@ export default function GioHangPage() {
                 />
               </div>
 
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
-                  Phương thức thanh toán
-                </label>
-                <div className="grid gap-1.5">
-                  {(
-                    [
-                      ['bank_qr', 'Chuyển khoản VietQR tự động'],
-                      ['momo', 'Ví MoMo'],
-                    ] as [PaymentMethod, string][]
-                  ).map(([val, label]) => (
-                    <label
-                      key={val}
-                      className={`flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-xs font-medium transition ${
-                        paymentMethod === val
-                          ? 'border-blue-400 bg-blue-50 text-blue-800'
-                          : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
-                      }`}
+              <div className="rounded-lg border border-blue-200 bg-blue-50/70 p-3 text-xs">
+                {user ? (
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-slate-700">
+                      Số dư ví: <b className="text-rose-600">{formatVND(user.balance)}</b>
+                    </span>
+                    {user.balance < finalTotal ? (
+                      <Link
+                        href="/nap-the"
+                        className="font-bold text-blue-600 underline"
+                      >
+                        Nạp thêm tiền →
+                      </Link>
+                    ) : (
+                      <span className="font-semibold text-emerald-700">
+                        ✓ Đủ số dư thanh toán
+                      </span>
+                    )}
+                  </div>
+                ) : (
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-slate-600">
+                      Vui lòng đăng nhập để thanh toán bằng ví.
+                    </span>
+                    <Link
+                      href="/dang-nhap"
+                      className="font-bold text-blue-600 underline"
                     >
-                      <input
-                        type="radio"
-                        name="paymentMethod"
-                        checked={paymentMethod === val}
-                        onChange={() => setPaymentMethod(val)}
-                        className="accent-blue-600"
-                      />
-                      <span>{label}</span>
-                    </label>
-                  ))}
-                </div>
+                      Đăng nhập
+                    </Link>
+                  </div>
+                )}
               </div>
 
               <div>
@@ -493,7 +492,7 @@ export default function GioHangPage() {
                 className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-blue-600 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:opacity-60"
               >
                 <span>
-                  {submitting ? 'Đang tạo đơn...' : 'Xác nhận đặt đơn & Tạo VietQR'}
+                  {submitting ? 'Đang xử lý...' : 'Thanh toán bằng số dư ví'}
                 </span>
                 <ArrowRight className="h-4 w-4" />
               </button>

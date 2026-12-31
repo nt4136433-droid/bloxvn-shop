@@ -65,7 +65,6 @@ function CayThueContent() {
   const [contact, setContact] = useState(user?.contact || '');
   const [robloxUsername, setRobloxUsername] = useState('');
   const [note, setNote] = useState('');
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('bank_qr');
   const [formError, setFormError] = useState('');
 
   const selectedProduct = useMemo(
@@ -94,7 +93,7 @@ function CayThueContent() {
       contact: contact.trim(),
       robloxUsername: robloxUsername.trim(),
       note: note.trim() || undefined,
-      paymentMethod,
+      paymentMethod: 'bank_qr',
       discountAmount: 0,
       subtotal: selectedProduct.price,
       total: selectedProduct.price,
@@ -381,16 +380,27 @@ function CayThueContent() {
               </div>
               <div>
                 <label className="mb-1 block text-xs font-semibold text-slate-700">
-                  Phương thức thanh toán
+                  Thanh toán bằng số dư ví
                 </label>
-                <select
-                  value={paymentMethod}
-                  onChange={(e) => setPaymentMethod(e.target.value as PaymentMethod)}
-                  className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none"
-                >
-                  <option value="bank_qr">Chuyển khoản VietQR tự động</option>
-                  <option value="momo">Ví MoMo</option>
-                </select>
+                <div className="flex h-10 items-center justify-between rounded-lg border border-blue-200 bg-blue-50/70 px-3 text-xs">
+                  {user ? (
+                    <>
+                      <span className="font-semibold text-slate-700">
+                        Ví: <b className="text-rose-600">{formatVND(user.balance)}</b>
+                      </span>
+                      <Link href="/nap-the" className="font-bold text-blue-600 underline">
+                        Nạp tiền
+                      </Link>
+                    </>
+                  ) : (
+                    <>
+                      <span className="text-slate-600">Chưa đăng nhập</span>
+                      <Link href="/dang-nhap" className="font-bold text-blue-600 underline">
+                        Đăng nhập
+                      </Link>
+                    </>
+                  )}
+                </div>
               </div>
             </div>
 

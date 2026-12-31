@@ -198,7 +198,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
         }
         const saved = (await res.json()) as Order;
         setOrders((prev) => [saved, ...prev]);
-        await refreshProducts();
+        await Promise.all([refreshProducts(), refreshUser()]);
         showToast(`Tạo đơn hàng ${saved.id} thành công!`);
         return saved;
       } catch {
@@ -206,7 +206,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
         return null;
       }
     },
-    [refreshProducts, showToast]
+    [refreshProducts, refreshUser, showToast]
   );
 
   const updateOrderStatus = useCallback(

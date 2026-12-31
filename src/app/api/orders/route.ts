@@ -131,11 +131,38 @@ export async function POST(request: NextRequest) {
     const total = Math.max(0, subtotal - discountAmount);
     const currentUser = await getCurrentUser();
     const orderId =
-      body.id && typeof body.id === 'string' && body.id.startsWith('BX-')
+      body.id && typeof body.id === 'string' &&
+      (body.id.startsWith('BX-') || body.id.startsWith('TOPUP-'))
         ? body.id
         : `BX-${Math.floor(100000 + Math.random() * 900000)}`;
 
+    const isTopup = orderId.startsWith('TOPUP-');
+
+    if (!isTopup) {
+      if (!currentUser) {
+        return NextResponse.json(
+          { error: 'Vui lòng đăng nhập để thanh toán bằng số dư ví.' },
+          { status: 401 }
+        );
+      }
+      if (currentUser.balance < total) {
+        return NextResponse.json(
+          {
+            error: `Số dư ví không đủ (hiện có ${currentUser.balance.toLocaleString('vi-VN')} đ). Vui lòng nạp thêm tiền tại mục Nạp thẻ.`,
+          },
+          { status: 400 }
+        );
+      }
+    }
+
     const created = await prisma.$transaction(async (tx) => {
+      if (!isTopup && currentUser) {
+        await tx.user.update({
+          where: { id: currentUser.id },
+          data: { balance: { decrement: total } },
+        });
+      }
+
       const order = await tx.order.create({
         data: {
           id: orderId,
@@ -144,7 +171,7 @@ export async function POST(request: NextRequest) {
           contact: String(body.contact).trim(),
           robloxUsername: String(body.robloxUsername).trim(),
           note: body.note ? String(body.note).trim() : null,
-          paymentMethod: body.paymentMethod || 'bank_qr',
+          paymentMethod: isTopup ? body.paymentMethod || 'card' : 'wallet',
           couponCode,
           discountAmount,
           subtotal,
