@@ -37,14 +37,14 @@ export default function ProductCard({ product }: ProductCardProps) {
         href={`/san-pham/${product.id}`}
         className={`relative block aspect-video w-full overflow-hidden bg-gradient-to-br ${product.accentGradient}`}
       >
-        <div className="absolute inset-0 flex items-center justify-center">
+        <div className="absolute inset-0 flex items-center justify-center p-2">
           {fruitImageUrl ? (
-            <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-2xl bg-white p-1.5 shadow-sm transition duration-200 group-hover:scale-110">
+            <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-2xl bg-white shadow-sm transition duration-200 group-hover:scale-110">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={fruitImageUrl}
                 alt={product.name}
-                className="h-full w-full rounded-xl object-contain"
+                className="h-full w-full object-contain object-center"
               />
             </div>
           ) : (
