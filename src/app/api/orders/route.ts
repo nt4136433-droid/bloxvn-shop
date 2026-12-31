@@ -174,9 +174,22 @@ export async function POST(request: NextRequest) {
 
     const created = await prisma.$transaction(async (tx) => {
       if (!isTopup && currentUser) {
+        const balanceBefore = currentUser.balance;
+        const balanceAfter = balanceBefore - total;
         await tx.user.update({
           where: { id: currentUser.id },
           data: { balance: { decrement: total } },
+        });
+        await tx.transactionLog.create({
+          data: {
+            userId: currentUser.id,
+            orderId,
+            type: 'ORDER_PAYMENT',
+            amount: -total,
+            balanceBefore,
+            balanceAfter,
+            description: `Thanh toán đơn hàng ${orderId}`,
+          },
         });
       }
 
