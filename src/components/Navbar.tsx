@@ -21,6 +21,7 @@ const NAV_LINKS = [
   { href: '/cay-thue', label: 'Cày thuê' },
   { href: '/vat-pham?cat=physical-fruit', label: 'Trái vật lý' },
   { href: '/vat-pham?cat=gamepass', label: 'Gamepass & Trái VV' },
+  { href: '/nap-the', label: 'Nạp thẻ' },
   { href: '/tra-cuu?loai=cay-thue', label: 'Tiến trình cày' },
 ];
 
@@ -51,7 +52,7 @@ export default function Navbar() {
             <Gamepad2 className="h-[18px] w-[18px]" />
           </div>
           <span className="text-base font-semibold tracking-[-0.01em] text-slate-900 whitespace-nowrap">
-            BloxVN<span className="text-blue-600">.com</span>
+            Shop <span className="text-blue-600">Tygon</span>
           </span>
         </Link>
 

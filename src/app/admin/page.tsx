@@ -452,7 +452,7 @@ export default function AdminPage() {
                 <th className="px-4 py-3">Sản phẩm</th>
                 <th className="px-4 py-3">Mục</th>
                 <th className="px-4 py-3">Giá bán</th>
-                <th className="px-4 py-3">Kho</th>
+                <th className="px-4 py-3">Hiển thị (Kho)</th>
                 <th className="px-4 py-3">Đã bán</th>
                 <th className="px-4 py-3 text-right">Thao tác</th>
               </tr>
@@ -481,7 +481,30 @@ export default function AdminPage() {
                     <td className="px-4 py-3 font-bold text-rose-600">
                       {formatVND(product.price)}
                     </td>
-                    <td className="px-4 py-3 text-xs text-slate-700">{product.stock}</td>
+                    <td className="px-4 py-3 text-xs text-slate-700">
+                      <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-slate-200 bg-slate-50 px-2 py-1 font-semibold">
+                        <input
+                          type="checkbox"
+                          checked={product.stock > 0}
+                          onChange={(e) =>
+                            updateProduct({
+                              ...product,
+                              stock: e.target.checked ? 10 : 0,
+                            })
+                          }
+                          className="accent-blue-600"
+                        />
+                        <span
+                          className={
+                            product.stock > 0 ? 'text-emerald-700' : 'text-slate-400'
+                          }
+                        >
+                          {product.stock > 0
+                            ? `Hiện (${product.stock})`
+                            : 'Đang ẩn (0)'}
+                        </span>
+                      </label>
+                    </td>
                     <td className="px-4 py-3 text-xs text-slate-700">
                       {product.soldCount}
                     </td>

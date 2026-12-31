@@ -15,8 +15,11 @@ export default function VietQRCard({ orderId, amount, compact = false }: VietQRC
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [imgError, setImgError] = useState(false);
 
-  const qrUrl = buildVietQRUrl(amount, orderId);
-  const transferMemo = `BLOXVN ${orderId}`;
+  const useStaticQr = VIETQR_CONFIG.accountNo === '0900123456';
+  const qrUrl = useStaticQr
+    ? '/qr-vietinbank.jpg'
+    : buildVietQRUrl(amount, orderId);
+  const transferMemo = `TYGON ${orderId}`;
 
   const copyText = (key: string, value: string) => {
     navigator.clipboard?.writeText(value);

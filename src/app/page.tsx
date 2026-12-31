@@ -4,7 +4,6 @@ import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
-  Trophy,
   Zap,
   ShieldCheck,
   Headphones,
@@ -17,16 +16,8 @@ import ProductCard from '@/components/ProductCard';
 import { formatVND } from '@/lib/format';
 import { ProductRarity } from '@/types/shop';
 
-const TOP_DEPOSITORS = [
-  { rank: 1, name: 'than****', amount: '2.430.000đ' },
-  { rank: 2, name: 'buoi****', amount: '1.791.350đ' },
-  { rank: 3, name: 'tuan****', amount: '1.350.000đ' },
-  { rank: 4, name: 'zoiv*****', amount: '1.222.000đ' },
-  { rank: 5, name: 'apba3*****', amount: '1.120.000đ' },
-];
-
 const FRUIT_RARITY_TABS: { id: ProductRarity | 'all'; label: string }[] = [
-  { id: 'all', label: 'Tất cả (41)' },
+  { id: 'all', label: 'Tất cả (42)' },
   { id: 'mythical', label: 'Mythical' },
   { id: 'legendary', label: 'Legendary' },
   { id: 'rare', label: 'Rare' },
@@ -44,9 +35,11 @@ export default function HomePage() {
     [products]
   );
 
-  // Mục 2: Trái Vật Lý (riêng biệt — full 41 trái Blox Fruits)
+  // Mục 2: Trái Vật Lý (chỉ hiện các trái còn hàng stock > 0)
   const physicalFruits = useMemo(() => {
-    const all = products.filter((p) => p.category === 'physical-fruit');
+    const all = products.filter(
+      (p) => p.category === 'physical-fruit' && p.stock > 0
+    );
     if (fruitRarity === 'all') return all;
     return all.filter((p) => p.rarity === fruitRarity);
   }, [products, fruitRarity]);
@@ -59,9 +52,9 @@ export default function HomePage() {
 
   return (
     <div className="mx-auto max-w-[72rem] space-y-12 px-4 py-5 sm:px-6 sm:py-6">
-      {/* Hero Banner + TOP NẠP (shopjoivn.com style) */}
-      <section className="grid items-stretch gap-3 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <div className="relative flex min-h-[260px] flex-col justify-between overflow-hidden rounded-lg border border-slate-200 bg-gradient-to-br from-blue-700 via-blue-600 to-indigo-700 p-6 text-white shadow-sm sm:p-9">
+      {/* Hero Banner */}
+      <section>
+        <div className="relative flex min-h-[250px] flex-col justify-between overflow-hidden rounded-lg border border-slate-200 bg-gradient-to-br from-blue-700 via-blue-600 to-indigo-700 p-6 text-white shadow-sm sm:p-9">
           <div className="pointer-events-none absolute -right-12 -top-12 h-56 w-56 rounded-full bg-white/10 blur-2xl" />
           <div className="pointer-events-none absolute -bottom-16 left-1/3 h-48 w-48 rounded-full bg-sky-300/20 blur-2xl" />
 
@@ -102,49 +95,6 @@ export default function HomePage() {
             </Link>
           </div>
         </div>
-
-        {/* TOP NẠP Leaderboard */}
-        <aside className="top-board-accent relative flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white px-3.5 pb-3.5 pt-3 shadow-[0_1px_2px_rgba(15,23,42,0.05)]">
-          <div className="flex items-center gap-2 border-b border-slate-200 pb-2.5 pt-1">
-            <Trophy className="h-[20px] w-[20px] text-blue-600" />
-            <h2 className="text-[16px] font-bold tracking-[0.01em] text-slate-900">
-              TOP NẠP THÁNG
-            </h2>
-          </div>
-
-          <ul className="flex-1 divide-y divide-slate-100">
-            {TOP_DEPOSITORS.map((row) => (
-              <li key={row.rank} className="flex items-center gap-2.5 py-2.5">
-                <span
-                  className={`flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-full text-[13px] font-semibold ${
-                    row.rank === 1
-                      ? 'bg-blue-600 text-white'
-                      : row.rank === 2
-                      ? 'bg-rose-100 text-rose-700'
-                      : row.rank === 3
-                      ? 'bg-amber-100 text-amber-700'
-                      : 'bg-slate-100 text-slate-500'
-                  }`}
-                >
-                  {row.rank}
-                </span>
-                <span className="min-w-0 flex-1 truncate font-mono text-[13px] text-slate-700">
-                  {row.name}
-                </span>
-                <span className="text-[13px] font-bold text-slate-900">
-                  {row.amount}
-                </span>
-              </li>
-            ))}
-          </ul>
-
-          <Link
-            href="/gio-hang"
-            className="mt-2 flex h-9 w-full items-center justify-center rounded-lg bg-blue-600 text-[13px] font-semibold text-white transition hover:bg-blue-700"
-          >
-            Nạp Ngay / Thanh Toán
-          </Link>
-        </aside>
       </section>
 
       {/* Quick trust strip */}
@@ -346,7 +296,7 @@ export default function HomePage() {
       {/* Bottom Intro Box */}
       <section className="glass-card rounded-xl p-6 text-center sm:p-8">
         <h3 className="text-base font-bold uppercase tracking-wide text-slate-900 sm:text-lg">
-          BloxVN.com — Giao Dịch Tự Động 24/7 — Giá Rẻ & An Toàn
+          Shop Tygon — Giao Dịch Tự Động 24/7 — Giá Rẻ & An Toàn
         </h3>
         <p className="mx-auto mt-2.5 max-w-3xl text-[14px] leading-relaxed text-slate-500">
           Chuyên cung cấp full dịch vụ <b>Cày thuê</b> ({formatVND(9000)} →{' '}

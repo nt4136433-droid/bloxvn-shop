@@ -39,10 +39,34 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
       );
     }
 
-    const updated = await prisma.order.update({
-      where: { id },
-      data: { status: body.status },
-      include: { items: true },
+    const existing = await prisma.order.findUnique({ where: { id } });
+    if (!existing) {
+      return NextResponse.json(
+        { error: 'Không tìm thấy đơn hàng' },
+        { status: 404 }
+      );
+    }
+
+    const updated = await prisma.$transaction(async (tx) => {
+      const order = await tx.order.update({
+        where: { id },
+        data: { status: body.status },
+        include: { items: true },
+      });
+
+      if (
+        id.startsWith('TOPUP-') &&
+        existing.status !== 'completed' &&
+        body.status === 'completed' &&
+        existing.userId
+      ) {
+        await tx.user.update({
+          where: { id: existing.userId },
+          data: { balance: { increment: existing.total } },
+        });
+      }
+
+      return order;
     });
 
     return NextResponse.json(serializeOrder(updated));

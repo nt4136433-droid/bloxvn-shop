@@ -21,9 +21,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'BloxVN.com — Shop Gamepass & Cày Thuê Blox Fruits Uy Tín',
+  title: 'Shop Tygon — Gamepass, Trái Ác Quỷ & Cày Thuê Blox Fruits Uy Tín',
   description:
-    'Chuyên cung cấp Gamepass, Trái Ác Quỷ Vĩnh Viễn, Vũ khí hiếm và dịch vụ Cày Thuê Blox Fruits (Level, Race V4, CDK, Raid) giao dịch tự động 24/7.',
+    'Shop Tygon chuyên cung cấp Gamepass, Trái Ác Quỷ Vĩnh Viễn, Trái Vật Lý và dịch vụ Cày Thuê Blox Fruits giao dịch tự động 24/7.',
 };
 
 export default function RootLayout({

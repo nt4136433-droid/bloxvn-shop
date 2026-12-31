@@ -13,7 +13,7 @@ export default function Footer() {
                 <Gamepad2 className="h-[18px] w-[18px]" />
               </div>
               <span className="text-base font-semibold tracking-[-0.01em] text-slate-900">
-                BloxVN<span className="text-blue-600">.com</span>
+                Shop <span className="text-blue-600">Tygon</span>
               </span>
             </Link>
             <p className="text-[13px] leading-relaxed text-slate-500">
@@ -98,7 +98,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-slate-200 pt-5 text-xs text-slate-500 sm:flex-row">
-          <p>© 2026 BloxVN.com — Shop Gamepass & Cày Thuê Roblox.</p>
+          <p>© 2026 Shop Tygon — Gamepass, Trái Ác Quỷ & Cày Thuê Blox Fruits.</p>
           <p>Không liên kết trực tiếp với Roblox Corporation.</p>
         </div>
       </div>

@@ -23,6 +23,7 @@ function ProductsContent() {
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     let list = products.filter((item) => {
+      if (item.category === 'physical-fruit' && item.stock <= 0) return false;
       if (category !== 'all' && item.category !== category) return false;
       if (category === 'gamepass' && gamepassSub !== 'all') {
         if (gamepassSub === 'gp' && !item.id.startsWith('gp-')) return false;

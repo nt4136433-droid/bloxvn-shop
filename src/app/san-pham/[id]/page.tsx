@@ -18,6 +18,7 @@ import {
   CATEGORY_LABELS,
   formatVND,
   getDiscountPercent,
+  getFruitImageUrl,
 } from '@/lib/format';
 import ProductCard from '@/components/ProductCard';
 
@@ -61,6 +62,7 @@ function ProductDetailContent() {
   }
 
   const discount = getDiscountPercent(product.price, product.originalPrice);
+  const fruitImageUrl = getFruitImageUrl(product.id);
 
   const handleBuyNow = () => {
     addToCart(product, quantity, note.trim() || undefined);
@@ -98,9 +100,18 @@ function ProductDetailContent() {
                   Giảm {discount}%
                 </span>
               )}
-              <div className="flex h-28 w-28 items-center justify-center rounded-3xl bg-white/85 text-6xl shadow-md backdrop-blur-sm">
-                {product.emoji}
-              </div>
+              {fruitImageUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={fruitImageUrl}
+                  alt={product.name}
+                  className="h-36 w-36 rounded-2xl object-contain drop-shadow-lg"
+                />
+              ) : (
+                <div className="flex h-28 w-28 items-center justify-center rounded-3xl bg-white/85 text-6xl shadow-md backdrop-blur-sm">
+                  {product.emoji}
+                </div>
+              )}
             </div>
 
             <div className="mt-3 flex items-center justify-between px-1 text-xs text-slate-500">

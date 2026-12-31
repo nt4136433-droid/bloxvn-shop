@@ -235,57 +235,62 @@ export const BOOSTING_PRODUCTS: Product[] = [
   boost('boost-mas-600', 'Cày 1 - 600 Mastery', 'race-mas', 20000, '🚀', 'Cày thông thạo vũ khí/trái từ 1 lên 600 Mastery.', '1 - 4 giờ'),
 ];
 
-// ================= 2. FULL 41 TRÁI VẬT LÝ TRONG BLOX FRUITS =================
+// ================= 2. FULL 42 TRÁI VẬT LÝ TRONG BLOX FRUITS (ĐÚNG THỨ TỰ ẢNH) =================
 export const PHYSICAL_FRUIT_PRODUCTS: Product[] = [
-  // Common (7)
+  // Hàng 1
   physicalFruit('rocket', 'Rocket', 'common', 3000, '🚀'),
   physicalFruit('spin', 'Spin', 'common', 3000, '🌀'),
-  physicalFruit('blade', 'Blade (Chop)', 'common', 3000, '🔪'),
+  physicalFruit('blade', 'Blade', 'common', 3000, '🔪'),
   physicalFruit('spring', 'Spring', 'common', 3000, '🪀'),
   physicalFruit('bomb', 'Bomb', 'common', 4000, '💣'),
   physicalFruit('smoke', 'Smoke', 'common', 4000, '💨'),
-  physicalFruit('spike', 'Spike', 'common', 4000, '🌵'),
 
-  // Uncommon (6)
+  // Hàng 2
+  physicalFruit('spike', 'Spike', 'common', 4000, '🌵'),
   physicalFruit('flame', 'Flame', 'uncommon', 5000, '🔥'),
-  physicalFruit('falcon', 'Falcon (Eagle)', 'uncommon', 5000, '🦅'),
   physicalFruit('ice', 'Ice', 'uncommon', 6000, '❄️'),
   physicalFruit('sand', 'Sand', 'uncommon', 6000, '🏜️'),
   physicalFruit('dark', 'Dark', 'uncommon', 7000, '🌑'),
-  physicalFruit('diamond', 'Diamond', 'uncommon', 7000, '💎'),
+  physicalFruit('eagle', 'Eagle (Falcon)', 'uncommon', 5000, '🦅'),
 
-  // Rare (4)
+  // Hàng 3
+  physicalFruit('diamond', 'Diamond', 'uncommon', 7000, '💎'),
   physicalFruit('light', 'Light', 'rare', 9000, '✨'),
   physicalFruit('rubber', 'Rubber', 'rare', 9000, '🥊'),
   physicalFruit('ghost', 'Ghost', 'rare', 10000, '👻'),
   physicalFruit('magma', 'Magma', 'rare', 12000, '🌋'),
-
-  // Legendary (11)
   physicalFruit('quake', 'Quake', 'legendary', 15000, '🌊'),
+
+  // Hàng 4
   physicalFruit('buddha', 'Buddha', 'legendary', 29000, '🟡', true),
   physicalFruit('love', 'Love', 'legendary', 18000, '💗'),
-  physicalFruit('creation', 'Creation (Barrier)', 'legendary', 18000, '🧱'),
+  physicalFruit('creation', 'Creation', 'legendary', 18000, '🧱'),
   physicalFruit('spider', 'Spider', 'legendary', 18000, '🕷️'),
   physicalFruit('sound', 'Sound', 'legendary', 22000, '🎵'),
   physicalFruit('phoenix', 'Phoenix', 'legendary', 20000, '🐦‍🔥'),
+
+  // Hàng 5
   physicalFruit('portal', 'Portal', 'legendary', 29000, '🌀', true),
-  physicalFruit('rumble', 'Rumble (Lightning)', 'legendary', 29000, '⚡'),
+  physicalFruit('lightning', 'Lightning (Rumble)', 'legendary', 29000, '⚡'),
   physicalFruit('pain', 'Pain', 'legendary', 18000, '💢'),
   physicalFruit('blizzard', 'Blizzard', 'legendary', 25000, '🌨️'),
-
-  // Mythical (13)
   physicalFruit('gravity', 'Gravity', 'mythical', 25000, '☄️'),
   physicalFruit('mammoth', 'Mammoth', 'mythical', 35000, '🦣'),
+
+  // Hàng 6
   physicalFruit('t-rex', 'T-Rex', 'mythical', 45000, '🦖'),
   physicalFruit('dough', 'Dough', 'mythical', 55000, '🍩', true),
   physicalFruit('shadow', 'Shadow', 'mythical', 30000, '🦇'),
-  physicalFruit('venom', 'Venom', 'mythical', 39000, '☠️'),
-  physicalFruit('control', 'Control', 'mythical', 35000, '🔮'),
   physicalFruit('gas', 'Gas', 'mythical', 75000, '☁️'),
   physicalFruit('spirit', 'Spirit', 'mythical', 39000, '👻'),
-  physicalFruit('leopard', 'Leopard (Tiger)', 'mythical', 69000, '🐆', true),
+  physicalFruit('tiger', 'Tiger (Leopard)', 'mythical', 69000, '🐆', true),
+
+  // Hàng 7
   physicalFruit('yeti', 'Yeti', 'mythical', 119000, '❄️', true),
+  physicalFruit('magnet', 'Magnet', 'mythical', 89000, '🧲'),
+  physicalFruit('venom', 'Venom', 'mythical', 39000, '☠️'),
   physicalFruit('kitsune', 'Kitsune', 'mythical', 149000, '🦊', true),
+  physicalFruit('control', 'Control', 'mythical', 35000, '🔮'),
   physicalFruit('dragon', 'Dragon', 'mythical', 199000, '🐉', true),
 ];
 

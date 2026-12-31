@@ -103,3 +103,42 @@ export const PAYMENT_METHOD_LABELS: Record<PaymentMethod, string> = {
   momo: 'Ví MoMo',
   card: 'Thẻ cào điện thoại / Game',
 };
+
+const FRUIT_SLUG_ALIASES: Record<string, string> = {
+  leopard: 'tiger',
+  falcon: 'eagle',
+  rumble: 'lightning',
+};
+
+const AVAILABLE_FRUIT_IMAGES = new Set([
+  'rocket', 'spin', 'blade', 'spring', 'bomb', 'smoke',
+  'spike', 'flame', 'ice', 'sand', 'dark', 'eagle',
+  'diamond', 'light', 'rubber', 'ghost', 'magma', 'quake',
+  'buddha', 'love', 'creation', 'spider', 'sound', 'phoenix',
+  'portal', 'lightning', 'pain', 'blizzard', 'gravity', 'mammoth',
+  't-rex', 'dough', 'shadow', 'gas', 'spirit', 'tiger',
+  'yeti', 'magnet', 'venom', 'kitsune', 'control', 'dragon',
+]);
+
+const AVAILABLE_GAMEPASS_IMAGES = new Set([
+  'gp-x2-boss-drops',
+  'gp-fast-boats',
+  'gp-fruit-storage',
+  'gp-x2-money',
+  'gp-x2-mastery',
+  'gp-dark-blade',
+  'gp-fruit-notifier',
+]);
+
+export function getFruitImageUrl(productId: string): string | null {
+  if (AVAILABLE_GAMEPASS_IMAGES.has(productId)) {
+    return `/gamepasses/${productId}.png`;
+  }
+  if (!productId.startsWith('fruit-') && !productId.startsWith('perm-')) {
+    return null;
+  }
+  const rawSlug = productId.replace(/^(fruit-|perm-)/, '');
+  const slug = FRUIT_SLUG_ALIASES[rawSlug] || rawSlug;
+  if (!AVAILABLE_FRUIT_IMAGES.has(slug)) return null;
+  return `/fruits/${slug}.png`;
+}

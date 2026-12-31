@@ -4,9 +4,9 @@ import React, { useState } from 'react';
 import { MessageCircle, X, ArrowUp } from 'lucide-react';
 
 const DISCORD_URL =
-  process.env.NEXT_PUBLIC_DISCORD_INVITE || 'https://discord.gg/bloxvn';
-const TIKTOK_URL =
-  process.env.NEXT_PUBLIC_TIKTOK_URL || 'https://www.tiktok.com/@bloxvn';
+  process.env.NEXT_PUBLIC_DISCORD_INVITE || 'https://discord.com/channels/@me';
+const DISCORD_USERNAME =
+  process.env.NEXT_PUBLIC_DISCORD_USERNAME || 'tygonshop';
 const ZALO_URL =
   process.env.NEXT_PUBLIC_ZALO_URL || 'https://zalo.me/0900123456';
 
@@ -46,16 +46,7 @@ export default function FloatingSupport() {
               className="flex items-center gap-2.5 rounded-xl bg-indigo-50 px-3 py-2 text-indigo-700 transition hover:bg-indigo-100"
             >
               <span>🎮</span>
-              <span>Discord Cộng Đồng</span>
-            </a>
-            <a
-              href={TIKTOK_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-2.5 rounded-xl bg-slate-100 px-3 py-2 text-slate-800 transition hover:bg-slate-200"
-            >
-              <span>🎵</span>
-              <span>TikTok Shop / Inbox</span>
+              <span>Discord: {DISCORD_USERNAME}</span>
             </a>
             <a
               href={ZALO_URL}
@@ -75,11 +66,11 @@ export default function FloatingSupport() {
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          aria-label="Mở kênh hỗ trợ Discord, TikTok, Zalo"
+          aria-label="Mở kênh hỗ trợ Discord và Zalo"
           className="inline-flex h-11 items-center gap-2 rounded-full bg-blue-600 px-4 text-xs font-bold text-white shadow-lg transition hover:bg-blue-700"
         >
           <MessageCircle className="h-4 w-4" />
-          <span>Hỗ trợ (Discord / TikTok)</span>
+          <span>Hỗ trợ (Discord / Zalo)</span>
         </button>
 
         <button

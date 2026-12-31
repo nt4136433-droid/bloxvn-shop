@@ -20,6 +20,7 @@ import { CATEGORY_LABELS, formatVND, generateOrderId } from '@/lib/format';
 import { Order, PaymentMethod } from '@/types/shop';
 import VietQRCard from '@/components/VietQRCard';
 import RobloxUserLookup from '@/components/RobloxUserLookup';
+import BoostingContactCard from '@/components/BoostingContactCard';
 
 export default function GioHangPage() {
   const {
@@ -166,8 +167,9 @@ export default function GioHangPage() {
             </button>
           </div>
 
-          <div className="mt-7">
+          <div className="mt-7 space-y-4">
             <VietQRCard orderId={confirmedOrder.id} amount={confirmedOrder.total} />
+            <BoostingContactCard order={confirmedOrder} />
           </div>
 
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">

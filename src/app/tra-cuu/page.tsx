@@ -11,6 +11,7 @@ import {
   PAYMENT_METHOD_LABELS,
 } from '@/lib/format';
 import VietQRCard from '@/components/VietQRCard';
+import BoostingContactCard from '@/components/BoostingContactCard';
 
 function TraCuuContent() {
   const { orders } = useShop();
@@ -265,8 +266,15 @@ function TraCuuContent() {
                 </div>
 
                 {openQrId === order.id && order.status === 'pending' && (
-                  <div className="border-t border-slate-200 bg-slate-50/50 p-5">
+                  <div className="space-y-4 border-t border-slate-200 bg-slate-50/50 p-5">
                     <VietQRCard orderId={order.id} amount={order.total} compact />
+                    <BoostingContactCard order={order} />
+                  </div>
+                )}
+
+                {openQrId !== order.id && isBoostingOrder && order.status === 'pending' && (
+                  <div className="border-t border-slate-200 bg-slate-50/50 p-5">
+                    <BoostingContactCard order={order} />
                   </div>
                 )}
               </div>

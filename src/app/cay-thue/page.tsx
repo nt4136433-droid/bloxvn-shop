@@ -158,6 +158,69 @@ function CayThueContent() {
         </div>
       </div>
 
+      {/* Important Boosting Notice Box */}
+      <div className="mt-6 rounded-xl border-2 border-rose-300 bg-white p-5 shadow-xs sm:p-6">
+        <div className="text-sm font-extrabold uppercase text-rose-600 sm:text-base">
+          ⚠️ LƯU Ý QUAN TRỌNG (BẮT BUỘC 100%)
+        </div>
+
+        <ul className="mt-3 space-y-1.5 text-[13px] font-medium leading-relaxed text-slate-800 sm:text-sm">
+          <li>
+            🔑 Tài khoản phải có <b>CODE BACKUP (mã dự phòng)</b> thì shop mới đăng nhập và cày được.
+          </li>
+          <li>
+            ❌ Không có mã dự phòng → shop không thể vào acc.
+          </li>
+          <li>
+            🎥 Hướng dẫn lấy mã:{' '}
+            <a
+              href="https://youtu.be/zO7jFjIjLHE"
+              target="_blank"
+              rel="noreferrer"
+              className="font-semibold text-blue-600 underline hover:text-blue-700"
+            >
+              https://youtu.be/zO7jFjIjLHE
+            </a>
+          </li>
+          <li>
+            👉 Nếu bạn đã lỡ đặt đơn nhưng chưa có mã dự phòng thì shop sẽ hủy đơn và hoàn tiền 100%.
+          </li>
+        </ul>
+
+        <ul className="mt-4 space-y-1.5 border-t border-slate-100 pt-4 text-[13px] font-semibold leading-relaxed text-slate-800 sm:text-sm">
+          <li>
+            🚫 Đang cày mà khách vào acc →{' '}
+            <span className="font-extrabold text-rose-600">
+              &ldquo;HỦY ĐƠN KHÔNG HOÀN TIỀN&rdquo;
+            </span>
+          </li>
+          <li>
+            🔒 Đang cày mà khách đổi mật khẩu →{' '}
+            <span className="font-extrabold text-rose-600">
+              &ldquo;HỦY ĐƠN KHÔNG HOÀN TIỀN&rdquo;
+            </span>
+          </li>
+          <li>
+            📌 Đơn bị hủy vì 2 lý do trên sẽ tính là{' '}
+            <span className="font-extrabold text-rose-600">
+              &ldquo;HOÀN THÀNH ĐƠN&rdquo;
+            </span>
+          </li>
+          <li>
+            ⛔ Acc bị giới hạn 3 tiếng →{' '}
+            <span className="font-extrabold text-rose-600">
+              &ldquo;HỦY ĐƠN KHÔNG HOÀN TIỀN&rdquo;
+            </span>
+          </li>
+        </ul>
+
+        <div className="mt-4 border-t border-slate-100 pt-3.5 text-[13px] font-semibold text-slate-800 sm:text-sm">
+          <div>⏳ Thời gian hoàn thành:</div>
+          <div className="mt-1 text-slate-700">Đơn thông thường: 24–72h</div>
+          <div className="text-slate-700">Đơn To: Sẽ lâu hơn tùy vào đơn</div>
+        </div>
+      </div>
+
       {/* Filter Pills */}
       <div className="mt-6 flex flex-wrap items-center gap-2">
         <button

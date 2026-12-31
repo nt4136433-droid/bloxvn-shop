@@ -8,6 +8,7 @@ import {
   CATEGORY_LABELS,
   formatVND,
   getDiscountPercent,
+  getFruitImageUrl,
 } from '@/lib/format';
 import { useShop } from '@/context/ShopContext';
 
@@ -18,6 +19,7 @@ interface ProductCardProps {
 export default function ProductCard({ product }: ProductCardProps) {
   const { addToCart } = useShop();
   const discount = getDiscountPercent(product.price, product.originalPrice);
+  const fruitImageUrl = getFruitImageUrl(product.id);
 
   return (
     <div className="shop-card group flex min-w-0 flex-col overflow-hidden">
@@ -27,9 +29,20 @@ export default function ProductCard({ product }: ProductCardProps) {
         className={`relative block aspect-video w-full overflow-hidden bg-gradient-to-br ${product.accentGradient}`}
       >
         <div className="absolute inset-0 flex items-center justify-center">
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/85 text-4xl shadow-sm backdrop-blur-sm transition duration-200 group-hover:scale-110">
-            {product.emoji}
-          </div>
+          {fruitImageUrl ? (
+            <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-2xl bg-white p-1.5 shadow-sm transition duration-200 group-hover:scale-110">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={fruitImageUrl}
+                alt={product.name}
+                className="h-full w-full rounded-xl object-contain"
+              />
+            </div>
+          ) : (
+            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/85 text-4xl shadow-sm backdrop-blur-sm transition duration-200 group-hover:scale-110">
+              {product.emoji}
+            </div>
+          )}
         </div>
 
         {/* Category tag top-left */}
