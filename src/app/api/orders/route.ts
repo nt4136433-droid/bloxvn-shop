@@ -12,15 +12,10 @@ export async function GET(request: NextRequest) {
     const q = searchParams.get('q')?.trim().toLowerCase();
 
     if (!currentUser) {
-      if (!q) {
-        return NextResponse.json([]);
-      }
-      const exactOrder = await prisma.order.findMany({
-        where: { id: { equals: q, mode: 'insensitive' } },
-        include: { items: true },
-        orderBy: { createdAt: 'desc' },
-      });
-      return NextResponse.json(exactOrder.map(serializeOrder));
+      return NextResponse.json(
+        { error: 'Vui lòng đăng nhập để xem thông tin đơn hàng.' },
+        { status: 401 }
+      );
     }
 
     const isPrivileged =
