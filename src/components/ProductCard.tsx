@@ -31,7 +31,7 @@ export default function ProductCard({ product }: ProductCardProps) {
       : 'border-slate-200';
 
   return (
-    <div className={`shop-card group flex min-w-0 flex-col overflow-hidden ${rarityBorder}`}>
+    <div className="group flex min-w-0 flex-col overflow-hidden rounded-xl border border-[#D4AF37]/35 bg-[#251217] transition duration-300 hover:-translate-y-0.5 hover:border-[#D4AF37] hover:shadow-[0_0_24px_rgba(212,175,55,0.22)]">
       {/* 16:9 Thumbnail matching shopjoivn.com */}
       <Link
         href={`/san-pham/${product.id}`}

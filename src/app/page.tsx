@@ -15,6 +15,7 @@ import { useShop } from '@/context/ShopContext';
 import ProductCard from '@/components/ProductCard';
 import { formatVND } from '@/lib/format';
 import { ProductRarity } from '@/types/shop';
+import TetCountdown from '@/components/tet/TetCountdown';
 
 const FRUIT_RARITY_TABS: { id: ProductRarity | 'all'; label: string }[] = [
   { id: 'all', label: 'Tất cả (42)' },
@@ -75,44 +76,54 @@ export default function HomePage() {
                 </p>
               </div>
 
+              <div className="mt-4">
+                <TetCountdown />
+              </div>
+
               <div className="mt-6 flex flex-wrap items-center gap-2">
                 <Link
                   href="#muc-cay-thue"
-                  className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-white px-4 text-[13px] font-semibold text-red-700 shadow-sm transition hover:bg-red-50"
+                  className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-gradient-to-r from-[#D4AF37] to-[#B8860B] px-4 text-[13px] font-extrabold text-[#10090E] shadow-sm transition hover:brightness-110"
                 >
                   <span>1. Cày thuê</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
                 <Link
                   href="#muc-trai-vat-ly"
-                  className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-white/35 bg-white/10 px-4 text-[13px] font-semibold text-white backdrop-blur transition hover:bg-white/20"
+                  className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-[#D4AF37]/50 bg-[#251217]/80 px-4 text-[13px] font-semibold text-[#FFE3A0] backdrop-blur transition hover:border-[#D4AF37] hover:bg-[#A91B25]/40"
                 >
                   <span>2. Trái vật lý</span>
                 </Link>
                 <Link
                   href="#muc-gamepass"
-                  className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-white/35 bg-white/10 px-4 text-[13px] font-semibold text-white backdrop-blur transition hover:bg-white/20"
+                  className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-[#D4AF37]/50 bg-[#251217]/80 px-4 text-[13px] font-semibold text-[#FFE3A0] backdrop-blur transition hover:border-[#D4AF37] hover:bg-[#A91B25]/40"
                 >
                   <span>3. Gamepass & Trái VV</span>
                 </Link>
               </div>
             </div>
 
-            {/* Festive Christmas Tree & Gifts Card */}
-            <div className="hidden flex-col items-center justify-center rounded-2xl border border-white/25 bg-white/10 p-5 text-center backdrop-blur-md md:flex">
-              <div className="flex items-center gap-2 text-lg">
-                <span className="animate-pulse">✨</span>
-                <span className="animate-bounce">⭐</span>
-                <span className="animate-pulse">✨</span>
+            {/* Tet Hai Tac 2027 Cinematic Card */}
+            <div className="hidden flex-col items-center justify-center rounded-2xl border border-[#D4AF37]/60 bg-gradient-to-b from-[#251217]/95 to-[#10090E]/95 p-5 text-center shadow-[0_0_30px_rgba(212,175,55,0.2)] backdrop-blur-md md:flex">
+              <div className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#D4AF37]">
+                TẾT HẢI TẶC 2027
               </div>
-              <div className="my-1 text-7xl drop-shadow-md">🎄</div>
-              <div className="flex items-center gap-2 text-2xl">
-                <span>🎁</span>
-                <span>🎅</span>
-                <span>⛄</span>
+              <div className="my-2 text-2xl font-black tracking-tight text-[#FFE3A0]">
+                XUÂN ĐINH MÙI
               </div>
-              <div className="mt-2 rounded-full bg-white/20 px-3 py-0.5 text-[11px] font-bold tracking-wide text-white">
-                NOEL SALE -10%
+              <div className="flex items-center gap-3 text-xs font-bold text-[#F5E6D3]">
+                <span className="rounded-full border border-[#D4AF37]/40 bg-[#A91B25]/40 px-2.5 py-1">
+                  Đèn Lồng
+                </span>
+                <span className="rounded-full border border-[#D4AF37]/40 bg-[#A91B25]/40 px-2.5 py-1">
+                  Hoa Mai
+                </span>
+                <span className="rounded-full border border-[#D4AF37]/40 bg-[#A91B25]/40 px-2.5 py-1">
+                  Pháo Hoa
+                </span>
+              </div>
+              <div className="mt-3 rounded-full border border-[#D4AF37]/50 bg-[#A91B25] px-3.5 py-1 text-[11px] font-bold tracking-wide text-[#FFE3A0]">
+                KHAI XUÂN RỰC RỠ 2027
               </div>
             </div>
           </div>

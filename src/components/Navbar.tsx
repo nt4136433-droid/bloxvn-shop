@@ -12,8 +12,10 @@ import {
   LayoutDashboard,
   User as UserIcon,
   LogIn,
+  Sparkles,
 } from 'lucide-react';
 import { useShop } from '@/context/ShopContext';
+import { useTetTheme } from '@/components/tet/TetThemeProvider';
 import { formatVND } from '@/lib/format';
 
 const NAV_LINKS = [
@@ -29,6 +31,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
   const { cartCount, isHydrated, user } = useShop();
+  const { effectsEnabled, toggleEffects } = useTetTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -44,7 +47,18 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-slate-200/90 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.05)]">
+    <header className="sticky top-0 z-40 w-full border-b border-[#D4AF37]/30 bg-[#10090E]/95 backdrop-blur-md shadow-[0_4px_24px_rgba(0,0,0,0.5)]">
+      {/* Golden Cloud Motif (Họa tiết mây vàng) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-8 h-6 opacity-15"
+        style={{
+          backgroundImage:
+            'radial-gradient(circle at 20px 18px, #D4AF37 6px, transparent 7px), radial-gradient(circle at 36px 14px, #D4AF37 8px, transparent 9px), radial-gradient(circle at 52px 18px, #D4AF37 6px, transparent 7px)',
+          backgroundSize: '80px 24px',
+          backgroundRepeat: 'repeat-x',
+        }}
+      />
       {/* Tet Announcement Marquee */}
       <div className="overflow-hidden bg-gradient-to-r from-red-700 via-rose-600 to-amber-600 py-1.5 text-[11.5px] font-medium text-white">
         <div className="animate-marquee gap-10 whitespace-nowrap">
@@ -64,14 +78,22 @@ export default function Navbar() {
       </div>
 
       <div className="mx-auto flex max-w-[72rem] items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
-        {/* Brand */}
+        {/* Brand — Tigon Shop Tết 2027 */}
         <Link href="/" className="flex shrink-0 items-center gap-2.5 group">
-          <div className="flex h-9 w-9 items-center justify-center rounded-[7px] border border-red-200 bg-red-50 text-lg transition group-hover:bg-red-600">
-            🎄
+          <div className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-[#D4AF37]/70 bg-gradient-to-br from-[#A91B25] to-[#5E0C12] text-sm font-black text-[#FFE3A0] shadow-[0_0_14px_rgba(212,175,55,0.3)] transition group-hover:scale-105">
+            TG
+            <span className="absolute -right-1 -top-1 rounded bg-[#D4AF37] px-1 text-[8px] font-black text-[#10090E]">
+              27
+            </span>
           </div>
-          <span className="text-base font-semibold tracking-[-0.01em] text-slate-900 whitespace-nowrap">
-            Tigon <span className="text-red-600">Shop</span>
-          </span>
+          <div className="flex flex-col leading-none">
+            <span className="text-base font-extrabold tracking-[-0.01em] text-[#FFE3A0] whitespace-nowrap">
+              Tigon <span className="text-[#D4AF37]">Shop</span>
+            </span>
+            <span className="text-[9px] font-bold tracking-widest text-[#D4AF37]/80">
+              XUÂN ĐINH MÙI
+            </span>
+          </div>
         </Link>
 
         {/* Desktop Nav */}
@@ -87,8 +109,8 @@ export default function Navbar() {
                 href={link.href}
                 className={`whitespace-nowrap text-[14px] leading-snug transition-colors ${
                   active
-                    ? 'font-semibold text-blue-600'
-                    : 'font-medium text-slate-500 hover:text-slate-900'
+                    ? 'font-bold text-[#FFE3A0]'
+                    : 'font-medium text-[#F5E6D3]/75 hover:text-[#FFE3A0]'
                 }`}
               >
                 {link.label}
@@ -101,13 +123,27 @@ export default function Navbar() {
         <div className="flex items-center gap-2">
           <button
             type="button"
+            onClick={toggleEffects}
+            title="Bật / Tắt hiệu ứng Tết"
+            className={`hidden h-9 items-center gap-1.5 rounded-lg border px-2.5 text-[12px] font-semibold transition sm:inline-flex ${
+              effectsEnabled
+                ? 'border-[#D4AF37]/60 bg-[#251217] text-[#FFE3A0] hover:border-[#FFE3A0]'
+                : 'border-white/15 bg-[#1B0D12] text-[#F5E6D3]/60 hover:text-[#FFE3A0]'
+            }`}
+          >
+            <Sparkles className="h-3.5 w-3.5 text-[#D4AF37]" />
+            <span className="hidden xl:inline">{effectsEnabled ? 'Tết: Bật' : 'Tết: Tắt'}</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => window.dispatchEvent(new Event('bloxvn:open-search'))}
             aria-label="Mở tìm kiếm nhanh (Ctrl+K)"
-            className="hidden h-9 items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 text-[13px] text-slate-500 transition hover:border-blue-300 hover:bg-white hover:text-slate-900 md:inline-flex"
+            className="hidden h-9 items-center gap-2 rounded-lg border border-[#D4AF37]/30 bg-[#251217] px-3 text-[13px] text-[#F5E6D3]/80 transition hover:border-[#D4AF37] hover:text-[#FFE3A0] md:inline-flex"
           >
-            <Search className="h-3.5 w-3.5 text-slate-400" />
+            <Search className="h-3.5 w-3.5 text-[#D4AF37]" />
             <span>Tìm nhanh...</span>
-            <kbd className="rounded border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-[10px] text-slate-500">
+            <kbd className="rounded border border-[#D4AF37]/30 bg-[#10090E] px-1.5 py-0.5 font-mono text-[10px] text-[#D4AF37]">
               Ctrl K
             </kbd>
           </button>
@@ -221,11 +257,12 @@ export default function Navbar() {
         </div>
       )}
 
-      {/* Christmas String Lights */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none relative h-4 w-full overflow-hidden"
-      >
+      {/* Tet Lantern String Lights */}
+      {effectsEnabled && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none relative h-4 w-full overflow-hidden"
+        >
         <div className="flex w-full items-start justify-between">
           {Array.from({ length: 40 }).map((_, i) => {
             const colors = [
@@ -250,6 +287,7 @@ export default function Navbar() {
           })}
         </div>
       </div>
+      )}
     </header>
   );
 }

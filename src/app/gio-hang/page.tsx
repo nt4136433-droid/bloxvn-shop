@@ -18,6 +18,7 @@ import { useShop } from '@/context/ShopContext';
 import { COUPONS } from '@/data/products';
 import { CATEGORY_LABELS, formatVND, generateOrderId } from '@/lib/format';
 import { Order } from '@/types/shop';
+import TetFireworks from '@/components/tet/TetFireworks';
 import RobloxUserLookup from '@/components/RobloxUserLookup';
 import BoostingContactCard from '@/components/BoostingContactCard';
 
@@ -166,6 +167,7 @@ export default function GioHangPage() {
           </div>
 
           <div className="mt-7 space-y-4">
+            <TetFireworks active={true} />
             <BoostingContactCard order={confirmedOrder} />
           </div>
 
