@@ -137,18 +137,25 @@ export default function Navbar() {
               </span>
             </Link>
           ) : (
-            <div className="hidden items-center gap-1.5 sm:flex">
+            <div className="hidden items-center gap-2 sm:flex">
               <Link
                 href="/dang-nhap?tab=register"
-                className="inline-flex h-9 items-center rounded-lg border border-rose-200 bg-rose-50 px-3 text-[13px] font-semibold text-rose-600 transition hover:bg-rose-100"
+                className="relative inline-flex h-9 items-center rounded-lg bg-red-500 px-3.5 text-[13px] font-bold text-white shadow-xs transition hover:bg-red-600"
               >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-1 left-2 right-2 h-1.5 rounded-full bg-white/95 shadow-[0_1px_2px_rgba(0,0,0,0.1)]"
+                />
                 <span>Đăng ký</span>
               </Link>
               <Link
                 href="/dang-nhap"
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-[13px] font-semibold text-slate-800 transition hover:border-blue-300 hover:text-blue-600"
+                className="relative inline-flex h-9 items-center gap-1.5 rounded-lg bg-red-500 px-3.5 text-[13px] font-bold text-white shadow-xs transition hover:bg-red-600"
               >
-                <LogIn className="h-3.5 w-3.5" />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-1 left-2 right-2 h-1.5 rounded-full bg-white/95 shadow-[0_1px_2px_rgba(0,0,0,0.1)]"
+                />
                 <span>Đăng nhập</span>
               </Link>
             </div>
