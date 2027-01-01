@@ -45,17 +45,17 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-slate-200/90 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.05)]">
-      {/* Christmas Announcement Marquee */}
-      <div className="overflow-hidden bg-gradient-to-r from-red-700 via-rose-600 to-emerald-700 py-1.5 text-[11.5px] font-medium text-white">
+      {/* Tet Announcement Marquee */}
+      <div className="overflow-hidden bg-gradient-to-r from-red-700 via-rose-600 to-amber-600 py-1.5 text-[11.5px] font-medium text-white">
         <div className="animate-marquee gap-10 whitespace-nowrap">
           <span>
-            🎄 Giáng Sinh An Lành cùng Tigon Shop • Nhập mã <b>BLOX10</b> giảm 10% đơn từ 50.000đ • Hỗ trợ VietQR VietinBank ❄️
+            🧧 Chúc Mừng Năm Mới cùng Tigon Shop • Nhập mã <b>BLOX10</b> giảm 10% đơn từ 50.000đ • Hỗ trợ VietQR VietinBank 🏮
           </span>
           <span>
-            🎅 Cày thuê Blox Fruits uy tín • Bảo mật Code Backup • Theo dõi tiến trình trực tiếp trên web 🎁
+            🌸 Cày thuê Blox Fruits uy tín • Bảo mật Code Backup • Theo dõi tiến trình trực tiếp trên web 🧨
           </span>
           <span>
-            🎄 Giáng Sinh An Lành cùng Tigon Shop • Nhập mã <b>BLOX10</b> giảm 10% đơn từ 50.000đ • Hỗ trợ VietQR VietinBank ❄️
+            🧧 Chúc Mừng Năm Mới cùng Tigon Shop • Nhập mã <b>BLOX10</b> giảm 10% đơn từ 50.000đ • Hỗ trợ VietQR VietinBank 🏮
           </span>
           <span>
             🎅 Cày thuê Blox Fruits uy tín • Bảo mật Code Backup • Theo dõi tiến trình trực tiếp trên web 🎁
@@ -140,22 +140,14 @@ export default function Navbar() {
             <div className="hidden items-center gap-2 sm:flex">
               <Link
                 href="/dang-nhap?tab=register"
-                className="relative inline-flex h-9 min-w-[92px] items-center justify-center whitespace-nowrap rounded-lg bg-red-500 px-4 text-[13px] font-bold text-white shadow-xs transition hover:bg-red-600"
+                className="relative inline-flex h-9 min-w-[92px] items-center justify-center whitespace-nowrap rounded-lg border border-amber-300/60 bg-red-600 px-4 text-[13px] font-bold text-amber-100 shadow-xs transition hover:bg-red-700"
               >
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -top-1 left-2 right-2 h-1.5 rounded-full bg-white/95 shadow-[0_1px_2px_rgba(0,0,0,0.1)]"
-                />
                 <span>Đăng ký</span>
               </Link>
               <Link
                 href="/dang-nhap"
-                className="relative inline-flex h-9 min-w-[104px] items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-red-500 px-4 text-[13px] font-bold text-white shadow-xs transition hover:bg-red-600"
+                className="relative inline-flex h-9 min-w-[104px] items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-amber-300/60 bg-red-600 px-4 text-[13px] font-bold text-amber-100 shadow-xs transition hover:bg-red-700"
               >
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -top-1 left-2 right-2 h-1.5 rounded-full bg-white/95 shadow-[0_1px_2px_rgba(0,0,0,0.1)]"
-                />
                 <span>Đăng nhập</span>
               </Link>
             </div>
@@ -239,8 +231,6 @@ export default function Navbar() {
             const colors = [
               'bg-red-500 shadow-[0_0_8px_#ef4444]',
               'bg-amber-400 shadow-[0_0_8px_#fbbf24]',
-              'bg-emerald-500 shadow-[0_0_8px_#10b981]',
-              'bg-sky-400 shadow-[0_0_8px_#38bdf8]',
             ];
             const colorClass = colors[i % colors.length];
             const delay = `${(i % 4) * 0.35}s`;
