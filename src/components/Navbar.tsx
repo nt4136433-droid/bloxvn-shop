@@ -213,6 +213,34 @@ export default function Navbar() {
           </div>
         </div>
       )}
+
+      {/* Christmas String Lights */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none relative h-4 w-full overflow-hidden"
+      >
+        <div className="flex w-full items-start justify-between">
+          {Array.from({ length: 40 }).map((_, i) => {
+            const colors = [
+              'bg-red-500 shadow-[0_0_8px_#ef4444]',
+              'bg-amber-400 shadow-[0_0_8px_#fbbf24]',
+              'bg-emerald-500 shadow-[0_0_8px_#10b981]',
+              'bg-sky-400 shadow-[0_0_8px_#38bdf8]',
+            ];
+            const colorClass = colors[i % colors.length];
+            const delay = `${(i % 4) * 0.4}s`;
+            return (
+              <div key={i} className="relative flex flex-col items-center">
+                <div className="h-1 w-4 border-b border-emerald-900/40" />
+                <span
+                  className={`-mt-0.5 h-2.5 w-2 rounded-full ${colorClass} animate-pulse`}
+                  style={{ animationDelay: delay }}
+                />
+              </div>
+            );
+          })}
+        </div>
+      </div>
     </header>
   );
 }
