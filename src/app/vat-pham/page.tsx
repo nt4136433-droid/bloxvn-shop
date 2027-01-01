@@ -1,6 +1,6 @@
 'use client';
 
-import React, { Suspense, useMemo, useState } from 'react';
+import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Search, SlidersHorizontal, RotateCcw } from 'lucide-react';
 import { useShop } from '@/context/ShopContext';
@@ -19,6 +19,12 @@ function ProductsContent() {
   const [rarity, setRarity] = useState<ProductRarity | 'all'>('all');
   const [query, setQuery] = useState(initialQuery);
   const [sortBy, setSortBy] = useState<'popular' | 'price_asc' | 'price_desc'>('popular');
+
+  useEffect(() => {
+    setCategory((searchParams.get('cat') as ProductCategory | 'all') || 'all');
+    setQuery(searchParams.get('q') || '');
+    setGamepassSub('all');
+  }, [searchParams]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
