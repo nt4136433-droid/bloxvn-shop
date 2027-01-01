@@ -139,23 +139,23 @@ export default function GioHangPage() {
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-600">
             <CheckCircle2 className="h-8 w-8" />
           </div>
-          <h1 className="mt-4 text-2xl font-bold tracking-[-0.02em] text-slate-900 sm:text-3xl">
+          <h1 className="mt-4 text-2xl font-bold tracking-[-0.02em] text-[#FFF0D0] sm:text-3xl">
             Đặt Hàng Thành Công!
           </h1>
-          <p className="mt-2 text-sm text-slate-500">
-            Cảm ơn <strong className="text-slate-900">{confirmedOrder.customerName}</strong>!
-            Đã thanh toán <strong className="text-rose-600">{formatVND(confirmedOrder.total)}</strong> từ số dư ví của bạn.
+          <p className="mt-2 text-sm text-[#F5E6D3]/70">
+            Cảm ơn <strong className="text-[#FFF0D0]">{confirmedOrder.customerName}</strong>!
+            Đã thanh toán <strong className="text-[#FFD36C]">{formatVND(confirmedOrder.total)}</strong> từ số dư ví của bạn.
           </p>
 
-          <div className="mt-5 inline-flex items-center gap-3 rounded-xl border border-blue-200 bg-blue-50 px-5 py-2.5">
-            <span className="text-xs text-slate-600">Mã đơn hàng:</span>
+          <div className="mt-5 inline-flex items-center gap-3 rounded-xl border border-[#D4AF37]/40 bg-[#3A161F] px-5 py-2.5">
+            <span className="text-xs text-[#F5E6D3]/80">Mã đơn hàng:</span>
             <span className="font-mono text-lg font-extrabold text-blue-700">
               {confirmedOrder.id}
             </span>
             <button
               type="button"
               onClick={copyOrderCode}
-              className="rounded-lg bg-white p-1.5 text-slate-500 shadow-xs hover:text-blue-600"
+              className="rounded-lg bg-[#251217] p-1.5 text-[#F5E6D3]/70 shadow-xs hover:text-[#FFD36C]"
               title="Sao chép mã đơn"
             >
               {copiedId ? (
@@ -174,14 +174,14 @@ export default function GioHangPage() {
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <Link
               href={`/tra-cuu?id=${confirmedOrder.id}`}
-              className="inline-flex h-10 items-center gap-2 rounded-lg bg-blue-600 px-5 text-sm font-semibold text-white hover:bg-blue-700"
+              className="inline-flex h-10 items-center gap-2 rounded-lg bg-gradient-to-r from-[#A91B25] to-[#6B0F17] border border-[#D4AF37]/50 px-5 text-sm font-semibold text-white hover:from-[#C01E29] hover:to-[#7E121B]"
             >
               <span>Tra cứu đơn hàng</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/vat-pham"
-              className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+              className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#D4AF37]/30 bg-[#251217] px-5 text-sm font-semibold text-[#F5E6D3] hover:bg-[#1B0D12]"
             >
               Tiếp tục mua sắm
             </Link>
@@ -194,25 +194,25 @@ export default function GioHangPage() {
   if (cart.length === 0) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-20 text-center">
-        <div className="mx-auto flex h-18 w-18 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-400 shadow-xs">
+        <div className="mx-auto flex h-18 w-18 items-center justify-center rounded-2xl border border-[#D4AF37]/30 bg-[#251217] text-slate-400 shadow-xs">
           <ShoppingBag className="h-9 w-9" />
         </div>
-        <h1 className="mt-5 text-2xl font-bold tracking-[-0.02em] text-slate-900">
+        <h1 className="mt-5 text-2xl font-bold tracking-[-0.02em] text-[#FFF0D0]">
           Giỏ hàng của bạn đang trống
         </h1>
-        <p className="mt-2 text-sm text-slate-500">
+        <p className="mt-2 text-sm text-[#F5E6D3]/70">
           Hãy chọn Gamepass, vật phẩm hoặc gói Cày Thuê để bắt đầu đặt hàng.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link
             href="/vat-pham?cat=gamepass"
-            className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
+            className="rounded-lg bg-gradient-to-r from-[#A91B25] to-[#6B0F17] border border-[#D4AF37]/50 px-5 py-2.5 text-sm font-semibold text-white hover:from-[#C01E29] hover:to-[#7E121B]"
           >
             Xem Gamepass
           </Link>
           <Link
             href="/cay-thue"
-            className="rounded-lg border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            className="rounded-lg border border-[#D4AF37]/30 bg-[#251217] px-5 py-2.5 text-sm font-semibold text-[#F5E6D3] hover:bg-[#1B0D12]"
           >
             Xem gói cày thuê
           </Link>
@@ -225,17 +225,17 @@ export default function GioHangPage() {
     <div className="mx-auto max-w-[72rem] px-4 py-8 sm:px-6">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-[-0.02em] text-slate-900 sm:text-3xl">
+          <h1 className="text-2xl font-bold tracking-[-0.02em] text-[#FFF0D0] sm:text-3xl">
             Giỏ Hàng & Thanh Toán
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-[#F5E6D3]/70">
             Kiểm tra lại sản phẩm và điền thông tin nhận hàng trong game.
           </p>
         </div>
         <button
           type="button"
           onClick={clearCart}
-          className="text-xs font-semibold text-rose-600 hover:underline"
+          className="text-xs font-semibold text-[#FFD36C] hover:underline"
         >
           Xóa toàn bộ giỏ hàng
         </button>
@@ -257,33 +257,33 @@ export default function GioHangPage() {
               </Link>
 
               <div className="min-w-0 flex-1">
-                <div className="text-[11px] font-semibold text-blue-600">
+                <div className="text-[11px] font-semibold text-[#FFD36C]">
                   {CATEGORY_LABELS[product.category]}
                 </div>
                 <Link
                   href={`/san-pham/${product.id}`}
-                  className="line-clamp-1 text-base font-semibold text-slate-900 hover:text-blue-600"
+                  className="line-clamp-1 text-base font-semibold text-[#FFF0D0] hover:text-[#FFD36C]"
                 >
                   {product.name}
                 </Link>
                 {itemNote && (
                   <p className="mt-0.5 text-xs text-amber-700">Ghi chú: {itemNote}</p>
                 )}
-                <div className="mt-1 text-sm font-semibold text-slate-700">
+                <div className="mt-1 text-sm font-semibold text-[#F5E6D3]">
                   {formatVND(product.price)}
                 </div>
               </div>
 
               <div className="flex items-center justify-between gap-3 sm:flex-col sm:items-end">
-                <div className="inline-flex items-center rounded-lg border border-slate-200 bg-slate-50">
+                <div className="inline-flex items-center rounded-lg border border-[#D4AF37]/30 bg-[#1B0D12]">
                   <button
                     type="button"
                     onClick={() => updateCartQuantity(product.id, quantity - 1)}
-                    className="flex h-8 w-8 items-center justify-center text-slate-600 hover:text-slate-900"
+                    className="flex h-8 w-8 items-center justify-center text-[#F5E6D3]/80 hover:text-[#FFF0D0]"
                   >
                     <Minus className="h-3.5 w-3.5" />
                   </button>
-                  <span className="w-8 text-center text-xs font-bold text-slate-900">
+                  <span className="w-8 text-center text-xs font-bold text-[#FFF0D0]">
                     {quantity}
                   </span>
                   <button
@@ -294,20 +294,20 @@ export default function GioHangPage() {
                         Math.min(Math.max(1, product.stock), quantity + 1)
                       )
                     }
-                    className="flex h-8 w-8 items-center justify-center text-slate-600 hover:text-slate-900"
+                    className="flex h-8 w-8 items-center justify-center text-[#F5E6D3]/80 hover:text-[#FFF0D0]"
                   >
                     <Plus className="h-3.5 w-3.5" />
                   </button>
                 </div>
 
                 <div className="flex items-center gap-2.5">
-                  <span className="text-sm font-bold text-rose-600">
+                  <span className="text-sm font-bold text-[#FFD36C]">
                     {formatVND(product.price * quantity)}
                   </span>
                   <button
                     type="button"
                     onClick={() => removeFromCart(product.id)}
-                    className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+                    className="rounded-lg p-1.5 text-slate-400 hover:bg-[#3A1219] hover:text-[#FFD36C]"
                     title="Xóa sản phẩm"
                   >
                     <Trash2 className="h-4 w-4" />
@@ -319,8 +319,8 @@ export default function GioHangPage() {
 
           {/* Coupons hint */}
           <div className="glass-card rounded-xl p-4">
-            <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-slate-800">
-              <Tag className="h-3.5 w-3.5 text-blue-600" />
+            <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-[#FFF0D0]">
+              <Tag className="h-3.5 w-3.5 text-[#FFD36C]" />
               Mã giảm giá khả dụng (bấm để chọn nhanh)
             </div>
             <div className="flex flex-wrap gap-2">
@@ -329,10 +329,10 @@ export default function GioHangPage() {
                   key={c.code}
                   type="button"
                   onClick={() => setCouponInput(c.code)}
-                  className="rounded-lg border border-dashed border-blue-300 bg-blue-50 px-2.5 py-1.5 text-left text-[11px] transition hover:bg-blue-100"
+                  className="rounded-lg border border-dashed border-blue-300 bg-[#3A161F] px-2.5 py-1.5 text-left text-[11px] transition hover:bg-blue-100"
                 >
                   <span className="font-mono font-bold text-blue-700">{c.code}</span>
-                  <span className="ml-1.5 text-slate-600">{c.label}</span>
+                  <span className="ml-1.5 text-[#F5E6D3]/80">{c.label}</span>
                 </button>
               ))}
             </div>
@@ -342,7 +342,7 @@ export default function GioHangPage() {
         {/* Checkout Form */}
         <div className="lg:col-span-5">
           <div className="glass-card rounded-xl p-5 sm:p-6">
-            <h2 className="text-base font-bold text-slate-900">Thông Tin Thanh Toán</h2>
+            <h2 className="text-base font-bold text-[#FFF0D0]">Thông Tin Thanh Toán</h2>
 
             <div className="mt-3.5">
               <div className="flex gap-2">
@@ -351,18 +351,18 @@ export default function GioHangPage() {
                   value={couponInput}
                   onChange={(e) => setCouponInput(e.target.value)}
                   placeholder="Nhập mã giảm giá (VD: BLOX10)"
-                  className="h-9 flex-1 rounded-lg border border-slate-200 bg-slate-50 px-3 text-xs uppercase text-slate-900 placeholder:normal-case placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none"
+                  className="h-9 flex-1 rounded-lg border border-[#D4AF37]/30 bg-[#1B0D12] px-3 text-xs uppercase text-[#FFF0D0] placeholder:normal-case placeholder:text-slate-400 focus:border-blue-500 focus:bg-[#251217] focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={handleApplyCoupon}
-                  className="rounded-lg bg-slate-900 px-3.5 text-xs font-semibold text-white transition hover:bg-blue-600"
+                  className="rounded-lg bg-slate-900 px-3.5 text-xs font-semibold text-white transition hover:bg-gradient-to-r from-[#A91B25] to-[#6B0F17] border border-[#D4AF37]/50"
                 >
                   Áp dụng
                 </button>
               </div>
               {couponError && (
-                <p className="mt-1.5 text-xs text-rose-600">{couponError}</p>
+                <p className="mt-1.5 text-xs text-[#FFD36C]">{couponError}</p>
               )}
               {appliedCoupon && (
                 <p className="mt-1.5 text-xs text-emerald-600">
@@ -374,7 +374,7 @@ export default function GioHangPage() {
 
             <form onSubmit={handleCheckout} className="mt-4 space-y-3">
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-[#F5E6D3]">
                   Họ tên / Biệt danh *
                 </label>
                 <input
@@ -382,12 +382,12 @@ export default function GioHangPage() {
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
                   placeholder="VD: Nguyễn Minh Quân"
-                  className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-lg border border-[#D4AF37]/30 bg-[#1B0D12] px-3 text-sm text-[#FFF0D0] placeholder:text-slate-400 focus:border-blue-500 focus:bg-[#251217] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-[#F5E6D3]">
                   SĐT Zalo / Discord liên hệ *
                 </label>
                 <input
@@ -395,12 +395,12 @@ export default function GioHangPage() {
                   value={contact}
                   onChange={(e) => setContact(e.target.value)}
                   placeholder="VD: 0987654321"
-                  className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-lg border border-[#D4AF37]/30 bg-[#1B0D12] px-3 text-sm text-[#FFF0D0] placeholder:text-slate-400 focus:border-blue-500 focus:bg-[#251217] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-[#F5E6D3]">
                   Tên tài khoản Roblox (Username) *
                 </label>
                 <input
@@ -408,7 +408,7 @@ export default function GioHangPage() {
                   value={robloxUsername}
                   onChange={(e) => setRobloxUsername(e.target.value)}
                   placeholder="VD: QuanProBF_2026"
-                  className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-lg border border-[#D4AF37]/30 bg-[#1B0D12] px-3 text-sm text-[#FFF0D0] placeholder:text-slate-400 focus:border-blue-500 focus:bg-[#251217] focus:outline-none"
                 />
                 <RobloxUserLookup
                   username={robloxUsername}
@@ -416,16 +416,16 @@ export default function GioHangPage() {
                 />
               </div>
 
-              <div className="rounded-lg border border-blue-200 bg-blue-50/70 p-3 text-xs">
+              <div className="rounded-lg border border-[#D4AF37]/40 bg-[#3A161F]/70 p-3 text-xs">
                 {user ? (
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-slate-700">
-                      Số dư ví: <b className="text-rose-600">{formatVND(user.balance)}</b>
+                    <span className="text-[#F5E6D3]">
+                      Số dư ví: <b className="text-[#FFD36C]">{formatVND(user.balance)}</b>
                     </span>
                     {user.balance < finalTotal ? (
                       <Link
                         href="/nap-the"
-                        className="font-bold text-blue-600 underline"
+                        className="font-bold text-[#FFD36C] underline"
                       >
                         Nạp thêm tiền →
                       </Link>
@@ -437,12 +437,12 @@ export default function GioHangPage() {
                   </div>
                 ) : (
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-slate-600">
+                    <span className="text-[#F5E6D3]/80">
                       Vui lòng đăng nhập để thanh toán bằng ví.
                     </span>
                     <Link
                       href="/dang-nhap"
-                      className="font-bold text-blue-600 underline"
+                      className="font-bold text-[#FFD36C] underline"
                     >
                       Đăng nhập
                     </Link>
@@ -451,7 +451,7 @@ export default function GioHangPage() {
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-[#F5E6D3]">
                   Ghi chú đơn hàng
                 </label>
                 <textarea
@@ -459,18 +459,18 @@ export default function GioHangPage() {
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                   placeholder="Khung giờ nhận hàng, yêu cầu đặc biệt..."
-                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none"
+                  className="w-full rounded-lg border border-[#D4AF37]/30 bg-[#1B0D12] px-3 py-2 text-sm text-[#FFF0D0] placeholder:text-slate-400 focus:border-blue-500 focus:bg-[#251217] focus:outline-none"
                 />
               </div>
 
               {formError && (
-                <div className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">
+                <div className="rounded-lg border border-rose-500/40 bg-[#3A1219] px-3 py-2 text-xs text-rose-200">
                   {formError}
                 </div>
               )}
 
-              <div className="space-y-1.5 border-t border-slate-200 pt-3.5 text-sm">
-                <div className="flex justify-between text-slate-500">
+              <div className="space-y-1.5 border-t border-[#D4AF37]/30 pt-3.5 text-sm">
+                <div className="flex justify-between text-[#F5E6D3]/70">
                   <span>Tạm tính</span>
                   <span>{formatVND(cartSubtotal)}</span>
                 </div>
@@ -480,9 +480,9 @@ export default function GioHangPage() {
                     <span>-{formatVND(discountAmount)}</span>
                   </div>
                 )}
-                <div className="flex justify-between border-t border-slate-200 pt-2 text-base font-bold text-slate-900">
+                <div className="flex justify-between border-t border-[#D4AF37]/30 pt-2 text-base font-bold text-[#FFF0D0]">
                   <span>Tổng thanh toán</span>
-                  <span className="text-xl text-rose-600">
+                  <span className="text-xl text-[#FFD36C]">
                     {formatVND(finalTotal)}
                   </span>
                 </div>
@@ -491,7 +491,7 @@ export default function GioHangPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-blue-600 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:opacity-60"
+                className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#A91B25] to-[#6B0F17] border border-[#D4AF37]/50 text-sm font-semibold text-white transition hover:from-[#C01E29] hover:to-[#7E121B] disabled:opacity-60"
               >
                 <span>
                   {submitting ? 'Đang xử lý...' : 'Thanh toán bằng số dư ví'}
@@ -499,7 +499,7 @@ export default function GioHangPage() {
                 <ArrowRight className="h-4 w-4" />
               </button>
 
-              <p className="flex items-center justify-center gap-1.5 text-[11px] text-slate-500">
+              <p className="flex items-center justify-center gap-1.5 text-[11px] text-[#F5E6D3]/70">
                 <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
                 Lưu trực tiếp vào Database (SQLite / Prisma)
               </p>

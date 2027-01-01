@@ -28,22 +28,22 @@ export default function Footer() {
 
           {/* Categories */}
           <div>
-            <h3 className="mb-3 text-[13px] font-semibold uppercase tracking-wide text-slate-900">
+            <h3 className="mb-3 text-[13px] font-semibold uppercase tracking-wide text-[#FFD36C]">
               Danh mục chính
             </h3>
-            <ul className="space-y-2 text-[13px] text-slate-500">
+            <ul className="space-y-2 text-[13px] text-[#F5E6D3]/70">
               <li>
-                <Link href="/cay-thue" className="hover:text-blue-600">
+                <Link href="/cay-thue" className="transition hover:text-[#FFD36C]">
                   Cày thuê (Full bảng giá)
                 </Link>
               </li>
               <li>
-                <Link href="/vat-pham?cat=physical-fruit" className="hover:text-blue-600">
+                <Link href="/vat-pham?cat=physical-fruit" className="transition hover:text-[#FFD36C]">
                   Trái vật lý (Full 41 trái)
                 </Link>
               </li>
               <li>
-                <Link href="/vat-pham?cat=gamepass" className="hover:text-blue-600">
+                <Link href="/vat-pham?cat=gamepass" className="transition hover:text-[#FFD36C]">
                   Gamepass & Trái Vĩnh Viễn
                 </Link>
               </li>
@@ -52,27 +52,27 @@ export default function Footer() {
 
           {/* Support */}
           <div>
-            <h3 className="mb-3 text-[13px] font-semibold uppercase tracking-wide text-slate-900">
+            <h3 className="mb-3 text-[13px] font-semibold uppercase tracking-wide text-[#FFD36C]">
               Hỗ trợ khách hàng
             </h3>
-            <ul className="space-y-2 text-[13px] text-slate-500">
+            <ul className="space-y-2 text-[13px] text-[#F5E6D3]/70">
               <li>
-                <Link href="/tra-cuu" className="hover:text-blue-600">
+                <Link href="/tra-cuu" className="transition hover:text-[#FFD36C]">
                   Tra cứu đơn hàng
                 </Link>
               </li>
               <li>
-                <Link href="/gio-hang" className="hover:text-blue-600">
-                  Giỏ hàng & Thanh toán VietQR
+                <Link href="/gio-hang" className="transition hover:text-[#FFD36C]">
+                  Giỏ hàng & Thanh toán Ví
                 </Link>
               </li>
               <li>
-                <Link href="/cay-thue#quy-trinh" className="hover:text-blue-600">
+                <Link href="/cay-thue#quy-trinh" className="transition hover:text-[#FFD36C]">
                   Quy trình cày thuê an toàn
                 </Link>
               </li>
               <li>
-                <Link href="/admin" className="hover:text-blue-600">
+                <Link href="/admin" className="transition hover:text-[#FFD36C]">
                   Quản trị hệ thống (Admin)
                 </Link>
               </li>
@@ -81,23 +81,23 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="mb-3 text-[13px] font-semibold uppercase tracking-wide text-slate-900">
+            <h3 className="mb-3 text-[13px] font-semibold uppercase tracking-wide text-[#FFD36C]">
               Liên hệ trực tuyến
             </h3>
-            <ul className="space-y-2.5 text-[13px] text-slate-500">
+            <ul className="space-y-2.5 text-[13px] text-[#F5E6D3]/70">
               <li className="flex items-center gap-2">
-                <MessageCircle className="h-4 w-4 shrink-0 text-blue-600" />
+                <MessageCircle className="h-4 w-4 shrink-0 text-[#FFD36C]" />
                 <a
                   href={process.env.NEXT_PUBLIC_ZALO_URL || 'https://zalo.me/0900123456'}
                   target="_blank"
                   rel="noreferrer"
-                  className="hover:text-blue-600"
+                  className="transition hover:text-[#FFD36C]"
                 >
                   Zalo: Nhắn tin trực tiếp
                 </a>
               </li>
               <li className="flex items-center gap-2">
-                <Gamepad2 className="h-4 w-4 shrink-0 text-indigo-600" />
+                <Gamepad2 className="h-4 w-4 shrink-0 text-[#FFD36C]" />
                 <a
                   href={
                     process.env.NEXT_PUBLIC_DISCORD_INVITE ||
@@ -105,21 +105,21 @@ export default function Footer() {
                   }
                   target="_blank"
                   rel="noreferrer"
-                  className="hover:text-indigo-600"
+                  className="transition hover:text-[#FFD36C]"
                 >
                   Discord: tigonshop
                 </a>
               </li>
               <li className="flex items-center gap-2">
-                <Clock className="h-4 w-4 shrink-0 text-emerald-600" />
+                <Clock className="h-4 w-4 shrink-0 text-[#D4AF37]" />
                 <span>Hỗ trợ 08:00 – 24:00 hằng ngày</span>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-slate-200 pt-5 text-xs text-slate-500 sm:flex-row">
-          <p>© 2026 Tigon Shop — Chúc bạn Giáng Sinh An Lành & Chơi Game Vui Vẻ! 🎄</p>
+        <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-[#D4AF37]/20 pt-5 text-xs text-[#F5E6D3]/60 sm:flex-row">
+          <p>© 2027 Tigon Shop — Chúc Mừng Năm Mới Xuân Đinh Mùi An Khang Thịnh Vượng!</p>
           <p>Không liên kết trực tiếp với Roblox Corporation.</p>
         </div>
       </div>

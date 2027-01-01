@@ -53,26 +53,26 @@ export default function HomePage() {
 
   return (
     <div className="mx-auto max-w-[72rem] space-y-12 px-4 py-5 sm:px-6 sm:py-6">
-      {/* Christmas Hero Banner */}
+      {/* Tết Hải Tặc 2027 Hero Banner */}
       <section>
-        <div className="relative overflow-hidden rounded-lg border border-red-200 bg-gradient-to-br from-red-700 via-rose-600 to-emerald-700 p-6 text-white shadow-sm sm:p-9">
-          <div className="pointer-events-none absolute -right-12 -top-12 h-56 w-56 rounded-full bg-white/15 blur-2xl" />
-          <div className="pointer-events-none absolute -bottom-16 left-1/3 h-48 w-48 rounded-full bg-emerald-300/20 blur-2xl" />
+        <div className="relative overflow-hidden rounded-2xl border border-[#D4AF37]/50 bg-gradient-to-br from-[#5C0E16] via-[#2A0E14] to-[#12070A] p-6 text-[#FFF0D0] shadow-[0_12px_40px_rgba(0,0,0,0.55),0_0_24px_rgba(212,175,55,0.12)] sm:p-9">
+          <div className="pointer-events-none absolute -right-12 -top-12 h-56 w-56 rounded-full bg-[#FFD36C]/15 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-16 left-1/3 h-48 w-48 rounded-full bg-[#A91B25]/35 blur-3xl" />
 
-          <div className="relative grid items-center gap-6 md:grid-cols-[1fr_220px]">
+          <div className="relative grid items-center gap-6 md:grid-cols-[1fr_240px]">
             <div>
               <div className="max-w-xl">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-xs font-semibold text-white backdrop-blur">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37]/60 bg-[#A91B25]/45 px-3 py-1 text-xs font-semibold text-[#FFD36C] backdrop-blur">
                   <Sparkles className="h-3.5 w-3.5" />
-                  🎄 Merry Christmas • Tigon Shop Blox Fruits
+                  Tết Hải Tặc 2027 • Xuân Đinh Mùi • Tigon Shop
                 </span>
-                <h1 className="mt-4 text-2xl font-bold leading-tight tracking-[-0.02em] sm:text-4xl">
+                <h1 className="mt-4 text-2xl font-extrabold leading-tight tracking-[-0.02em] text-[#FFF0D0] sm:text-4xl">
                   Cày Thuê, Trái Vật Lý & Gamepass / Trái VV Blox Fruits
                 </h1>
-                <p className="mt-3 text-sm leading-relaxed text-blue-100 sm:text-[15px]">
-                  Chia rõ 3 mục riêng biệt: <b>Cày thuê</b> đúng bảng giá menu,{' '}
-                  <b>Trái vật lý</b> đủ full 41 trái trong Blox Fruits và{' '}
-                  <b>Gamepass & Trái VV</b> giao Gift siêu tốc qua VietQR!
+                <p className="mt-3 text-sm leading-relaxed text-[#F5E6D3]/85 sm:text-[15px]">
+                  Chia rõ 3 mục riêng biệt: <b className="text-[#FFD36C]">Cày thuê</b> đúng bảng giá menu,{' '}
+                  <b className="text-[#FFD36C]">Trái vật lý</b> đủ full 41 trái trong Blox Fruits và{' '}
+                  <b className="text-[#FFD36C]">Gamepass & Trái VV</b> giao Gift siêu tốc qua ví!
                 </p>
               </div>
 
@@ -137,26 +137,26 @@ export default function HomePage() {
             icon: Zap,
             title: 'Giao nhanh 5 - 15 phút',
             desc: 'Gift / Trade trực tiếp trong game sau khi thanh toán.',
-            color: 'text-blue-600 bg-blue-50',
+            color: 'text-[#FFD36C] bg-[#A91B25]/35 border border-[#D4AF37]/40',
           },
           {
             icon: ShieldCheck,
             title: 'Bảo hành 100% uy tín',
             desc: 'Robux sạch, cày tay 100%, không script hay hack.',
-            color: 'text-emerald-600 bg-emerald-50',
+            color: 'text-[#FFD36C] bg-[#A91B25]/35 border border-[#D4AF37]/40',
           },
           {
             icon: Headphones,
             title: 'Hỗ trợ Zalo 24/7',
             desc: 'Nếu có thắc mắc, vui lòng liên hệ ngay!',
-            color: 'text-rose-600 bg-rose-50',
+            color: 'text-[#FFD36C] bg-[#A91B25]/35 border border-[#D4AF37]/40',
           },
         ].map((item) => {
           const Icon = item.icon;
           return (
             <div
               key={item.title}
-              className="glass-card flex items-center gap-3 rounded-lg p-3.5"
+              className="glass-card flex items-center gap-3 rounded-xl p-3.5"
             >
               <div
                 className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${item.color}`}
@@ -164,10 +164,10 @@ export default function HomePage() {
                 <Icon className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <div className="text-[13.5px] font-semibold text-slate-900">
+                <div className="text-[13.5px] font-semibold text-[#FFF0D0]">
                   {item.title}
                 </div>
-                <div className="truncate text-xs text-slate-500">{item.desc}</div>
+                <div className="truncate text-xs text-[#F5E6D3]/70">{item.desc}</div>
               </div>
             </div>
           );
@@ -179,10 +179,10 @@ export default function HomePage() {
           ================================================= */}
       <section id="muc-cay-thue" className="scroll-mt-20">
         <div className="mb-5 text-center">
-          <h2 className="text-[clamp(1.25rem,2vw,1.625rem)] font-bold tracking-[-0.02em] text-slate-900">
+          <h2 className="text-[clamp(1.25rem,2vw,1.625rem)] font-bold tracking-[-0.02em] text-[#FFF0D0]">
             Cày Thuê Blox Fruits
           </h2>
-          <p className="mt-1.5 text-[14px] text-slate-500">
+          <p className="mt-1.5 text-[14px] text-[#F5E6D3]/70">
             Bấm vào mục Cày Thuê bên dưới để xem đầy đủ bảng giá menu dịch vụ.
           </p>
         </div>
@@ -193,19 +193,23 @@ export default function HomePage() {
           const totalSold = boostingProducts.reduce((sum, i) => sum + i.soldCount, 0);
 
           return (
-            <div className="shop-card group overflow-hidden">
+            <div className="shop-card tet-card-glow group overflow-hidden">
               <div className="grid items-stretch md:grid-cols-[280px_1fr]">
                 <Link
                   href="/cay-thue"
-                  className="relative flex aspect-video items-center justify-center overflow-hidden bg-gradient-to-br from-blue-600/20 via-sky-400/15 to-indigo-600/25 md:aspect-auto"
+                  className="relative flex aspect-video items-center justify-center overflow-hidden bg-gradient-to-br from-[#4A0F18] via-[#251217] to-[#12070A] md:aspect-auto"
                 >
-                  <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-white/90 text-5xl shadow-sm transition duration-200 group-hover:scale-110">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute h-32 w-32 rounded-full bg-[radial-gradient(circle,rgba(255,211,108,0.28)_0%,transparent_70%)] transition duration-300 group-hover:scale-125"
+                  />
+                  <div className="relative z-[1] flex h-20 w-20 items-center justify-center rounded-2xl border border-[#D4AF37]/50 bg-[#251217]/90 text-5xl shadow-[0_8px_24px_rgba(0,0,0,0.45)] transition duration-200 group-hover:scale-110">
                     ⚔️
                   </div>
-                  <span className="absolute left-3 top-3 rounded-md bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-slate-800 shadow-xs">
+                  <span className="absolute left-3 top-3 rounded-md border border-[#D4AF37]/40 bg-[#10090E]/85 px-2.5 py-0.5 text-[11px] font-semibold text-[#FFF0D0]">
                     Cày Thuê
                   </span>
-                  <span className="absolute right-3 top-3 rounded-md bg-blue-600 px-2 py-0.5 text-[11px] font-bold text-white shadow-xs">
+                  <span className="absolute right-3 top-3 rounded-md bg-gradient-to-r from-[#A91B25] to-[#6B0F17] px-2 py-0.5 text-[11px] font-bold text-[#FFD36C] ring-1 ring-[#D4AF37]/50">
                     {boostingProducts.length} dịch vụ
                   </span>
                 </Link>
@@ -215,32 +219,32 @@ export default function HomePage() {
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <Link
                         href="/cay-thue"
-                        className="text-lg font-bold text-slate-900 transition hover:text-blue-600 sm:text-xl"
+                        className="text-lg font-bold text-[#FFF0D0] transition hover:text-[#FFD36C] sm:text-xl"
                       >
                         Cày Thuê Blox Fruits (Full Menu 9 Nhóm)
                       </Link>
-                      <span className="text-base font-extrabold text-rose-600 sm:text-lg">
+                      <span className="text-base font-extrabold text-[#FFD36C] sm:text-lg">
                         {formatVND(minPrice)} - {formatVND(maxPrice)}
                       </span>
                     </div>
-                    <p className="mt-1.5 text-[13.5px] leading-relaxed text-slate-600">
+                    <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#F5E6D3]/75">
                       Đầy đủ dịch vụ: Cày Beli / Fragments, Kiếm (CDK, Tushita, Yama, Mỏ Neo, Fox Lamp), Săn Bounty, Tộc Rồng (Draco), Melee, Trái V2, Mũ Rip & Thông thạo.
                     </p>
                   </div>
 
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3.5">
-                    <div className="flex items-center gap-2 text-xs text-slate-500">
-                      <PackageCheck className="h-4 w-4 text-blue-600" />
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#D4AF37]/20 pt-3.5">
+                    <div className="flex items-center gap-2 text-xs text-[#F5E6D3]/70">
+                      <PackageCheck className="h-4 w-4 text-[#D4AF37]" />
                       <span>
-                        Đã cày: <b className="text-slate-900">{totalSold}</b> lượt •{' '}
-                        <b className="text-slate-900">{boostingProducts.length}</b> gói dịch vụ
+                        Đã cày: <b className="text-[#FFF0D0]">{totalSold}</b> lượt •{' '}
+                        <b className="text-[#FFF0D0]">{boostingProducts.length}</b> gói dịch vụ
                       </span>
                     </div>
                     <Link
                       href="/cay-thue"
-                      className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-blue-600 px-5 text-[13px] font-semibold text-white transition hover:bg-blue-700"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#D4AF37]/60 bg-gradient-to-r from-[#A91B25] to-[#6B0F17] px-5 text-[13px] font-bold text-[#FFF0D0] shadow-[0_4px_14px_rgba(169,27,37,0.4)] transition hover:border-[#FFD36C] hover:from-[#C01E29] hover:to-[#7E121B]"
                     >
-                      <Swords className="h-3.5 w-3.5" />
+                      <Swords className="h-3.5 w-3.5 text-[#FFD36C]" />
                       <span>Xem menu cày thuê</span>
                     </Link>
                   </div>
@@ -256,10 +260,10 @@ export default function HomePage() {
           ================================================= */}
       <section id="muc-trai-vat-ly" className="scroll-mt-20">
         <div className="mb-5 text-center">
-          <h2 className="text-[clamp(1.25rem,2vw,1.625rem)] font-bold tracking-[-0.02em] text-slate-900">
+          <h2 className="text-[clamp(1.25rem,2vw,1.625rem)] font-bold tracking-[-0.02em] text-[#FFF0D0]">
             Trái Vật Lý (Full Tất Cả Trái Blox Fruits)
           </h2>
-          <p className="mt-1.5 text-[14px] text-slate-500">
+          <p className="mt-1.5 text-[14px] text-[#F5E6D3]/70">
             Đủ 41 trái từ Common đến Mythical — giao trực tiếp qua bàn Trade tại Sea 2 / Sea 3.
           </p>
         </div>
@@ -272,8 +276,8 @@ export default function HomePage() {
               onClick={() => setFruitRarity(tab.id)}
               className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                 fruitRarity === tab.id
-                  ? 'bg-blue-600 text-white shadow-xs'
-                  : 'border border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:text-blue-600'
+                  ? 'border border-[#FFD36C] bg-gradient-to-r from-[#A91B25] to-[#6B0F17] text-[#FFD36C] shadow-[0_0_12px_rgba(212,175,55,0.2)]'
+                  : 'border border-[#D4AF37]/30 bg-[#251217] text-[#F5E6D3]/80 hover:border-[#D4AF37] hover:text-[#FFF0D0]'
               }`}
             >
               {tab.label}
@@ -290,7 +294,7 @@ export default function HomePage() {
         <div className="mt-5 text-center">
           <Link
             href="/vat-pham?cat=physical-fruit"
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 text-[13px] font-semibold text-slate-700 shadow-xs transition hover:border-blue-300 hover:text-blue-600"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#D4AF37]/45 bg-[#251217] px-4 text-[13px] font-semibold text-[#FFF0D0] transition hover:border-[#FFD36C] hover:text-[#FFD36C]"
           >
             <span>Xem toàn bộ Trái vật lý ({products.filter((p) => p.category === 'physical-fruit').length} trái)</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -303,10 +307,10 @@ export default function HomePage() {
           ================================================= */}
       <section id="muc-gamepass" className="scroll-mt-20">
         <div className="mb-5 text-center">
-          <h2 className="text-[clamp(1.25rem,2vw,1.625rem)] font-bold tracking-[-0.02em] text-slate-900">
+          <h2 className="text-[clamp(1.25rem,2vw,1.625rem)] font-bold tracking-[-0.02em] text-[#FFF0D0]">
             Gamepass & Trái Vĩnh Viễn (Trái VV)
           </h2>
-          <p className="mt-1.5 text-[14px] text-slate-500">
+          <p className="mt-1.5 text-[14px] text-[#F5E6D3]/70">
             Gift trực tiếp bằng Robux sạch vào tài khoản Roblox — không cần đưa mật khẩu.
           </p>
         </div>
@@ -320,7 +324,7 @@ export default function HomePage() {
         <div className="mt-5 text-center">
           <Link
             href="/vat-pham?cat=gamepass"
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 text-[13px] font-semibold text-slate-700 shadow-xs transition hover:border-blue-300 hover:text-blue-600"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#D4AF37]/45 bg-[#251217] px-4 text-[13px] font-semibold text-[#FFF0D0] transition hover:border-[#FFD36C] hover:text-[#FFD36C]"
           >
             <span>Xem tất cả Gamepass & Trái VV ({gamepassProducts.length})</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -330,8 +334,8 @@ export default function HomePage() {
 
       {/* Bottom Intro Box */}
       <section className="glass-card rounded-xl p-6 text-center sm:p-8">
-        <h3 className="text-base font-bold uppercase tracking-wide text-slate-900 sm:text-lg">
-          🎄 Tigon Shop — Giao Dịch Tự Động 24/7 — Giá Rẻ & An Toàn ❄️
+        <h3 className="text-base font-bold uppercase tracking-wide text-[#FFD36C] sm:text-lg">
+          🏮 Tigon Shop — Xuân Đinh Mùi 2027 — Giao Dịch Tự Động 24/7 🧨
         </h3>
         <p className="mx-auto mt-2.5 max-w-3xl text-[14px] leading-relaxed text-slate-500">
           Chuyên cung cấp full dịch vụ <b>Cày thuê</b> ({formatVND(9000)} →{' '}

@@ -72,7 +72,7 @@ export default function Navbar() {
             🧧 Chúc Mừng Năm Mới cùng Tigon Shop • Nhập mã <b>BLOX10</b> giảm 10% đơn từ 50.000đ • Hỗ trợ VietQR VietinBank 🏮
           </span>
           <span>
-            🎅 Cày thuê Blox Fruits uy tín • Bảo mật Code Backup • Theo dõi tiến trình trực tiếp trên web 🎁
+            🌸 Cày thuê Blox Fruits uy tín • Bảo mật Code Backup • Theo dõi tiến trình trực tiếp trên web 🧨
           </span>
         </div>
       </div>
@@ -153,8 +153,8 @@ export default function Navbar() {
             title="Quản trị Admin"
             className={`hidden h-9 items-center gap-1.5 rounded-lg border px-3 text-[13px] font-medium transition sm:inline-flex ${
               pathname.startsWith('/admin')
-                ? 'border-blue-200 bg-blue-50 text-blue-700'
-                : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                ? 'border-[#FFD36C] bg-[#3A161F] text-[#FFD36C]'
+                : 'border-[#D4AF37]/30 bg-[#251217] text-[#FFF0D0]/85 hover:border-[#D4AF37] hover:text-[#FFD36C]'
             }`}
           >
             <LayoutDashboard className="h-3.5 w-3.5" />
@@ -164,11 +164,11 @@ export default function Navbar() {
           {isHydrated && user ? (
             <Link
               href="/tai-khoan"
-              className="hidden h-9 items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-3 text-[13px] font-semibold text-blue-700 transition hover:bg-blue-100 sm:inline-flex"
+              className="hidden h-9 items-center gap-1.5 rounded-lg border border-[#D4AF37]/50 bg-[#251217] px-3 text-[13px] font-semibold text-[#FFF0D0] transition hover:border-[#FFD36C] hover:bg-[#3A161F] sm:inline-flex"
             >
-              <UserIcon className="h-3.5 w-3.5" />
+              <UserIcon className="h-3.5 w-3.5 text-[#FFD36C]" />
               <span className="max-w-[90px] truncate">{user.displayName}</span>
-              <span className="rounded bg-white px-1.5 py-0.5 text-[11px] font-bold text-rose-600">
+              <span className="rounded bg-[#10090E] px-1.5 py-0.5 text-[11px] font-bold text-[#FFD36C]">
                 {formatVND(user.balance)}
               </span>
             </Link>
@@ -176,13 +176,13 @@ export default function Navbar() {
             <div className="hidden items-center gap-2 sm:flex">
               <Link
                 href="/dang-nhap?tab=register"
-                className="relative inline-flex h-9 min-w-[92px] items-center justify-center whitespace-nowrap rounded-lg border border-amber-300/60 bg-red-600 px-4 text-[13px] font-bold text-amber-100 shadow-xs transition hover:bg-red-700"
+                className="relative inline-flex h-9 min-w-[92px] items-center justify-center whitespace-nowrap rounded-lg border border-[#FFD36C]/60 bg-gradient-to-r from-[#A91B25] to-[#6B0F17] px-4 text-[13px] font-bold text-[#FFF0D0] shadow-xs transition hover:border-[#FFD36C] hover:from-[#C01E29] hover:to-[#7E121B]"
               >
                 <span>Đăng ký</span>
               </Link>
               <Link
                 href="/dang-nhap"
-                className="relative inline-flex h-9 min-w-[104px] items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-amber-300/60 bg-red-600 px-4 text-[13px] font-bold text-amber-100 shadow-xs transition hover:bg-red-700"
+                className="relative inline-flex h-9 min-w-[104px] items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-[#FFD36C]/60 bg-gradient-to-r from-[#A91B25] to-[#6B0F17] px-4 text-[13px] font-bold text-[#FFF0D0] shadow-xs transition hover:border-[#FFD36C] hover:from-[#C01E29] hover:to-[#7E121B]"
               >
                 <span>Đăng nhập</span>
               </Link>
@@ -191,12 +191,12 @@ export default function Navbar() {
 
           <Link
             href="/gio-hang"
-            className="relative inline-flex h-9 items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 text-[13px] font-semibold text-white transition hover:bg-blue-700"
+            className="relative inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#FFD36C]/60 bg-gradient-to-r from-[#A91B25] via-[#8F151E] to-[#6B0F17] px-3.5 text-[13px] font-bold text-[#FFF0D0] shadow-[0_4px_12px_rgba(169,27,37,0.35)] transition hover:border-[#FFD36C] hover:from-[#C01E29] hover:to-[#7E121B]"
           >
-            <ShoppingCart className="h-4 w-4" />
+            <ShoppingCart className="h-4 w-4 text-[#FFD36C]" />
             <span className="hidden sm:inline">Giỏ hàng</span>
             {isHydrated && cartCount > 0 && (
-              <span className="inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-white px-1 text-[10px] font-bold text-blue-700">
+              <span className="inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-[#FFD36C] px-1 text-[10px] font-black text-[#10090E]">
                 {cartCount}
               </span>
             )}
@@ -205,7 +205,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 lg:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#D4AF37]/40 bg-[#251217] text-[#FFF0D0] lg:hidden"
             aria-label="Mở menu"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -215,15 +215,15 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-t border-slate-200 bg-white px-4 pb-4 pt-3 lg:hidden">
+        <div className="border-t border-[#D4AF37]/30 bg-[#16090D] px-4 pb-4 pt-3 lg:hidden">
           <form onSubmit={handleSearch} className="relative mb-3">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#D4AF37]" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Tìm Gamepass, trái ác quỷ, cày thuê..."
-              className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none"
+              className="h-10 w-full rounded-lg border border-[#D4AF37]/35 bg-[#251217] pl-9 pr-3 text-sm text-[#FFF0D0] placeholder:text-[#F5E6D3]/45 focus:border-[#FFD36C] focus:outline-none"
             />
           </form>
           <div className="flex flex-col gap-1">
@@ -232,25 +232,33 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
+                className="rounded-lg px-3 py-2 text-sm font-medium text-[#FFF0D0] hover:bg-[#251217] hover:text-[#FFD36C]"
               >
                 {link.label}
               </Link>
             ))}
+            <button
+              type="button"
+              onClick={toggleEffects}
+              className="mt-1 flex items-center gap-2 rounded-lg border border-[#D4AF37]/30 bg-[#251217] px-3 py-2 text-left text-sm font-semibold text-[#FFD36C]"
+            >
+              <Sparkles className="h-4 w-4" />
+              {effectsEnabled ? 'Hiệu ứng Tết: Đang bật' : 'Hiệu ứng Tết: Đang tắt'}
+            </button>
             <Link
               href={user ? '/tai-khoan' : '/dang-nhap'}
               onClick={() => setMobileOpen(false)}
-              className="mt-1 flex items-center gap-2 rounded-lg bg-blue-50 px-3 py-2 text-sm font-semibold text-blue-700"
+              className="mt-1 flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#A91B25] to-[#6B0F17] px-3 py-2 text-sm font-semibold text-[#FFF0D0]"
             >
-              <UserIcon className="h-4 w-4" />
+              <UserIcon className="h-4 w-4 text-[#FFD36C]" />
               {user ? `Tài khoản (${user.displayName})` : 'Đăng nhập / Đăng ký'}
             </Link>
             <Link
               href="/admin"
               onClick={() => setMobileOpen(false)}
-              className="mt-1 flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              className="mt-1 flex items-center gap-2 rounded-lg border border-[#D4AF37]/30 px-3 py-2 text-sm font-medium text-[#FFF0D0]/85 hover:bg-[#251217]"
             >
-              <LayoutDashboard className="h-4 w-4" />
+              <LayoutDashboard className="h-4 w-4 text-[#D4AF37]" />
               Quản trị Admin
             </Link>
           </div>

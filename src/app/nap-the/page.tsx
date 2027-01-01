@@ -97,10 +97,10 @@ export default function NapThePage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
       <div className="text-center">
-        <h1 className="text-[clamp(1.25rem,2vw,1.75rem)] font-bold tracking-[-0.02em] text-slate-900">
+        <h1 className="text-[clamp(1.25rem,2vw,1.75rem)] font-bold tracking-[-0.02em] text-[#FFF0D0]">
           Nạp Tiền & Nạp Thẻ Tự Động
         </h1>
-        <p className="mt-1.5 text-sm text-slate-500">
+        <p className="mt-1.5 text-sm text-[#F5E6D3]/70">
           Hỗ trợ nạp qua Thẻ cào (Viettel, Mobi, Vina, Zing, Gate) hoặc chuyển khoản VietQR tự động.
         </p>
       </div>
@@ -108,17 +108,17 @@ export default function NapThePage() {
       {/* User Balance Strip */}
       <div className="glass-card mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl px-5 py-3.5">
         <div className="flex items-center gap-2.5 text-sm">
-          <Wallet className="h-4 w-4 text-blue-600" />
+          <Wallet className="h-4 w-4 text-[#FFD36C]" />
           {user ? (
             <span>
-              Tài khoản: <b className="text-slate-900">{user.displayName}</b> • Số
+              Tài khoản: <b className="text-[#FFF0D0]">{user.displayName}</b> • Số
               dư hiện tại:{' '}
-              <b className="text-rose-600">{formatVND(user.balance)}</b>
+              <b className="text-[#FFD36C]">{formatVND(user.balance)}</b>
             </span>
           ) : (
-            <span className="text-slate-600">
+            <span className="text-[#F5E6D3]/80">
               Bạn chưa đăng nhập —{' '}
-              <Link href="/dang-nhap" className="font-semibold text-blue-600 hover:underline">
+              <Link href="/dang-nhap" className="font-semibold text-[#FFD36C] hover:underline">
                 Đăng nhập
               </Link>{' '}
               để nhận tiền trực tiếp vào ví.
@@ -130,17 +130,17 @@ export default function NapThePage() {
       {/* Mode Switcher */}
       {!user ? (
         <div className="glass-card mt-6 rounded-xl p-8 text-center">
-          <Wallet className="mx-auto h-10 w-10 text-blue-600" />
-          <h2 className="mt-3 text-lg font-bold text-slate-900">
+          <Wallet className="mx-auto h-10 w-10 text-[#FFD36C]" />
+          <h2 className="mt-3 text-lg font-bold text-[#FFF0D0]">
             Vui lòng đăng nhập để nạp tiền
           </h2>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-[#F5E6D3]/70">
             Bạn cần đăng nhập tài khoản để hệ thống cộng tiền trực tiếp vào ví của bạn.
           </p>
           <div className="mt-5 flex justify-center gap-3">
             <Link
               href="/dang-nhap"
-              className="inline-flex h-10 items-center justify-center rounded-lg bg-blue-600 px-6 text-sm font-semibold text-white transition hover:bg-blue-700"
+              className="inline-flex h-10 items-center justify-center rounded-lg bg-gradient-to-r from-[#A91B25] to-[#6B0F17] border border-[#D4AF37]/50 px-6 text-sm font-semibold text-white transition hover:from-[#C01E29] hover:to-[#7E121B]"
             >
               Đăng nhập ngay
             </Link>
@@ -154,8 +154,8 @@ export default function NapThePage() {
           onClick={() => setMode('card')}
           className={`flex h-10 items-center justify-center gap-2 rounded-lg text-xs font-bold transition sm:text-sm ${
             mode === 'card'
-              ? 'bg-white text-blue-600 shadow-xs'
-              : 'text-slate-600 hover:text-slate-900'
+              ? 'bg-white text-[#FFD36C] shadow-xs'
+              : 'text-[#F5E6D3]/80 hover:text-[#FFF0D0]'
           }`}
         >
           <CreditCard className="h-4 w-4" />
@@ -166,8 +166,8 @@ export default function NapThePage() {
           onClick={() => setMode('vietqr')}
           className={`flex h-10 items-center justify-center gap-2 rounded-lg text-xs font-bold transition sm:text-sm ${
             mode === 'vietqr'
-              ? 'bg-white text-blue-600 shadow-xs'
-              : 'text-slate-600 hover:text-slate-900'
+              ? 'bg-white text-[#FFD36C] shadow-xs'
+              : 'text-[#F5E6D3]/80 hover:text-[#FFF0D0]'
           }`}
         >
           <QrCode className="h-4 w-4" />
@@ -178,7 +178,7 @@ export default function NapThePage() {
       {mode === 'card' ? (
         <div className="glass-card mt-5 rounded-xl p-5 sm:p-7">
           {createdTopupId && (
-            <div className="mb-5 flex items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-xs text-emerald-800">
+            <div className="mb-5 flex items-center justify-between gap-3 rounded-xl border border-emerald-500/40 bg-[#1D2B1F] p-4 text-xs text-emerald-200">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
                 <span>
@@ -198,7 +198,7 @@ export default function NapThePage() {
           <form onSubmit={handleCardSubmit} className="space-y-5">
             {/* Step 1: Telco */}
             <div>
-              <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-slate-700">
+              <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-[#F5E6D3]">
                 1. Chọn loại thẻ
               </label>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
@@ -209,12 +209,12 @@ export default function NapThePage() {
                     onClick={() => setTelco(t.id)}
                     className={`rounded-xl border p-2.5 text-center transition ${
                       telco === t.id
-                        ? 'border-blue-500 bg-blue-50 text-blue-700 shadow-xs'
-                        : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                        ? 'border-blue-500 bg-[#3A161F] text-blue-700 shadow-xs'
+                        : 'border-[#D4AF37]/30 bg-white text-[#F5E6D3] hover:bg-[#1B0D12]'
                     }`}
                   >
                     <div className="text-xs font-bold">{t.label}</div>
-                    <div className="mt-0.5 text-[10px] text-slate-500">{t.rate}</div>
+                    <div className="mt-0.5 text-[10px] text-[#F5E6D3]/70">{t.rate}</div>
                   </button>
                 ))}
               </div>
@@ -222,7 +222,7 @@ export default function NapThePage() {
 
             {/* Step 2: Denomination */}
             <div>
-              <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-slate-700">
+              <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-[#F5E6D3]">
                 2. Chọn mệnh giá thẻ
               </label>
               <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
@@ -233,8 +233,8 @@ export default function NapThePage() {
                     onClick={() => setAmount(val)}
                     className={`rounded-xl border py-2.5 text-xs font-bold transition ${
                       amount === val
-                        ? 'border-blue-500 bg-blue-600 text-white shadow-xs'
-                        : 'border-slate-200 bg-white text-slate-800 hover:bg-slate-50'
+                        ? 'border-blue-500 bg-gradient-to-r from-[#A91B25] to-[#6B0F17] border border-[#D4AF37]/50 text-white shadow-xs'
+                        : 'border-[#D4AF37]/30 bg-white text-[#FFF0D0] hover:bg-[#1B0D12]'
                     }`}
                   >
                     {formatVND(val)}
@@ -246,7 +246,7 @@ export default function NapThePage() {
             {/* Step 3: Serial & PIN */}
             <div className="grid gap-3.5 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-[#F5E6D3]">
                   Số Seri thẻ *
                 </label>
                 <input
@@ -254,11 +254,11 @@ export default function NapThePage() {
                   value={serial}
                   onChange={(e) => setSerial(e.target.value)}
                   placeholder="Nhập chính xác số seri..."
-                  className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-lg border border-[#D4AF37]/30 bg-[#1B0D12] px-3 text-sm text-[#FFF0D0] placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-[#F5E6D3]">
                   Mã thẻ (PIN) *
                 </label>
                 <input
@@ -266,14 +266,14 @@ export default function NapThePage() {
                   value={pin}
                   onChange={(e) => setPin(e.target.value)}
                   placeholder="Nhập mã số dưới lớp tráng bạc..."
-                  className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-lg border border-[#D4AF37]/30 bg-[#1B0D12] px-3 text-sm text-[#FFF0D0] placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
 
             {!user && (
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-[#F5E6D3]">
                   Tên tài khoản / Zalo liên hệ
                 </label>
                 <input
@@ -281,13 +281,13 @@ export default function NapThePage() {
                   value={accountName}
                   onChange={(e) => setAccountName(e.target.value)}
                   placeholder="VD: 0987654321 hoặc tên đăng nhập"
-                  className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-lg border border-[#D4AF37]/30 bg-[#1B0D12] px-3 text-sm text-[#FFF0D0] placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none"
                 />
               </div>
             )}
 
             {error && (
-              <div className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs text-rose-700">
+              <div className="rounded-lg border border-rose-500/40 bg-[#3A1219] px-3.5 py-2 text-xs text-rose-200">
                 {error}
               </div>
             )}
@@ -295,13 +295,13 @@ export default function NapThePage() {
             <button
               type="submit"
               disabled={submitting}
-              className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-blue-600 text-sm font-bold text-white transition hover:bg-blue-700 disabled:opacity-60"
+              className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#A91B25] to-[#6B0F17] border border-[#D4AF37]/50 text-sm font-bold text-white transition hover:from-[#C01E29] hover:to-[#7E121B] disabled:opacity-60"
             >
               <span>{submitting ? 'Đang gửi thẻ...' : 'Nạp thẻ ngay'}</span>
               <ArrowRight className="h-4 w-4" />
             </button>
 
-            <p className="flex items-center justify-center gap-1.5 text-[11px] text-slate-500">
+            <p className="flex items-center justify-center gap-1.5 text-[11px] text-[#F5E6D3]/70">
               <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
               Lưu ý: Chọn sai mệnh giá có thể bị mất thẻ theo quy định nhà mạng.
             </p>
@@ -310,7 +310,7 @@ export default function NapThePage() {
       ) : (
         <div className="glass-card mt-5 space-y-4 rounded-xl p-5 sm:p-7">
           <div>
-            <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-slate-700">
+            <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-[#F5E6D3]">
               Chọn số tiền muốn nạp qua VietQR
             </label>
             <div className="grid grid-cols-3 gap-2 sm:grid-cols-7">
@@ -321,8 +321,8 @@ export default function NapThePage() {
                   onClick={() => setQrAmount(val)}
                   className={`rounded-xl border py-2 text-xs font-bold transition ${
                     qrAmount === val
-                      ? 'border-blue-500 bg-blue-600 text-white'
-                      : 'border-slate-200 bg-white text-slate-800 hover:bg-slate-50'
+                      ? 'border-blue-500 bg-gradient-to-r from-[#A91B25] to-[#6B0F17] border border-[#D4AF37]/50 text-white'
+                      : 'border-[#D4AF37]/30 bg-white text-[#FFF0D0] hover:bg-[#1B0D12]'
                   }`}
                 >
                   {formatVND(val)}

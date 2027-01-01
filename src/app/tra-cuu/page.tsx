@@ -45,11 +45,11 @@ function TraCuuContent() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
       <div className="text-center">
-        <h1 className="text-[clamp(1.25rem,2vw,1.75rem)] font-bold tracking-[-0.02em] text-slate-900">
+        <h1 className="text-[clamp(1.25rem,2vw,1.75rem)] font-bold tracking-[-0.02em] text-[#FFF0D0]">
           Tra Cứu Đơn Hàng
         </h1>
-        <p className="mt-1.5 text-sm text-slate-500">
-          Nhập mã đơn hàng (VD: <span className="font-mono font-semibold text-blue-600">BX-884512</span>),
+        <p className="mt-1.5 text-sm text-[#F5E6D3]/70">
+          Nhập mã đơn hàng (VD: <span className="font-mono font-semibold text-[#FFD36C]">BX-884512</span>),
           SĐT Zalo hoặc Username Roblox để kiểm tra tiến độ.
         </p>
       </div>
@@ -63,7 +63,7 @@ function TraCuuContent() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Nhập mã đơn hàng, SĐT hoặc tên Roblox..."
-            className="h-11 w-full rounded-lg bg-slate-50 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-500"
+            className="h-11 w-full rounded-lg bg-[#1B0D12] pl-10 pr-4 text-sm text-[#FFF0D0] placeholder:text-slate-400 focus:bg-[#251217] focus:outline-none focus:ring-1 focus:ring-blue-500"
           />
         </div>
         <div className="flex flex-wrap gap-2 px-1">
@@ -72,8 +72,8 @@ function TraCuuContent() {
             onClick={() => setOrderType('all')}
             className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
               orderType === 'all'
-                ? 'bg-blue-600 text-white'
-                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                ? 'bg-gradient-to-r from-[#A91B25] to-[#6B0F17] border border-[#D4AF37]/50 text-white'
+                : 'bg-[#1B0D12] text-[#F5E6D3]/80 hover:bg-slate-200'
             }`}
           >
             Tất cả đơn hàng
@@ -83,8 +83,8 @@ function TraCuuContent() {
             onClick={() => setOrderType('boosting')}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
               orderType === 'boosting'
-                ? 'bg-blue-600 text-white'
-                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                ? 'bg-gradient-to-r from-[#A91B25] to-[#6B0F17] border border-[#D4AF37]/50 text-white'
+                : 'bg-[#1B0D12] text-[#F5E6D3]/80 hover:bg-slate-200'
             }`}
           >
             <Swords className="h-3.5 w-3.5" />
@@ -95,7 +95,7 @@ function TraCuuContent() {
 
       {/* Orders List */}
       <div className="mt-8 space-y-4">
-        <div className="text-xs font-medium text-slate-500">
+        <div className="text-xs font-medium text-[#F5E6D3]/70">
           {query.trim()
             ? `Tìm thấy ${matchedOrders.length} đơn hàng phù hợp`
             : `Danh sách đơn hàng gần đây (${orders.length})`}
@@ -104,10 +104,10 @@ function TraCuuContent() {
         {matchedOrders.length === 0 ? (
           <div className="glass-card rounded-xl py-16 text-center">
             <PackageCheck className="mx-auto h-10 w-10 text-slate-400" />
-            <h3 className="mt-3 text-base font-bold text-slate-900">
+            <h3 className="mt-3 text-base font-bold text-[#FFF0D0]">
               Không tìm thấy đơn hàng nào
             </h3>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-[#F5E6D3]/70">
               Vui lòng kiểm tra lại mã đơn hoặc SĐT đã dùng khi đặt hàng.
             </p>
           </div>
@@ -125,18 +125,18 @@ function TraCuuContent() {
 
             const lightStatusClass =
               order.status === 'completed'
-                ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
+                ? 'border-emerald-500/40 bg-[#1D2B1F] text-emerald-700'
                 : order.status === 'processing'
-                ? 'border-blue-200 bg-blue-50 text-blue-700'
+                ? 'border-[#D4AF37]/40 bg-[#3A161F] text-blue-700'
                 : order.status === 'cancelled'
-                ? 'border-rose-200 bg-rose-50 text-rose-700'
-                : 'border-amber-200 bg-amber-50 text-amber-700';
+                ? 'border-rose-500/40 bg-[#3A1219] text-rose-200'
+                : 'border-[#D4AF37]/45 bg-[#2D2111] text-amber-700';
 
             return (
               <div key={order.id} className="glass-card overflow-hidden rounded-xl">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slate-50 px-5 py-3">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D4AF37]/30 bg-[#1B0D12] px-5 py-3">
                   <div className="flex flex-wrap items-center gap-3">
-                    <span className="font-mono text-sm font-bold text-blue-600">
+                    <span className="font-mono text-sm font-bold text-[#FFD36C]">
                       {order.id}
                     </span>
                     {isBoostingOrder && (
@@ -144,7 +144,7 @@ function TraCuuContent() {
                         Cày thuê
                       </span>
                     )}
-                    <span className="inline-flex items-center gap-1 text-xs text-slate-500">
+                    <span className="inline-flex items-center gap-1 text-xs text-[#F5E6D3]/70">
                       <Clock className="h-3.5 w-3.5" />
                       {formatDateTime(order.createdAt)}
                     </span>
@@ -153,7 +153,7 @@ function TraCuuContent() {
                     className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-0.5 text-[11px] font-semibold ${lightStatusClass}`}
                   >
                     {order.status === 'processing' && isBoostingOrder && (
-                      <span className="h-2 w-2 animate-pulse rounded-full bg-blue-600" />
+                      <span className="h-2 w-2 animate-pulse rounded-full bg-gradient-to-r from-[#A91B25] to-[#6B0F17] border border-[#D4AF37]/50" />
                     )}
                     {displayStatusLabel}
                   </span>
@@ -161,7 +161,7 @@ function TraCuuContent() {
 
                 {/* Progress Bar for Boosting Orders */}
                 {isBoostingOrder && order.status !== 'cancelled' && (
-                  <div className="border-b border-slate-100 bg-blue-50/40 px-5 py-3">
+                  <div className="border-b border-[#D4AF37]/20 bg-[#3A161F]/40 px-5 py-3">
                     <div className="grid grid-cols-3 gap-2 text-center text-[11px] font-semibold">
                       <div className="flex items-center justify-center gap-1 text-emerald-700">
                         <CheckCircle2 className="h-3.5 w-3.5" />
@@ -198,20 +198,20 @@ function TraCuuContent() {
                     {order.items.map((item, idx) => (
                       <div
                         key={`${order.id}-${item.productId}-${idx}`}
-                        className="flex items-center gap-3 rounded-lg border border-slate-100 bg-slate-50 p-2.5"
+                        className="flex items-center gap-3 rounded-lg border border-[#D4AF37]/20 bg-[#1B0D12] p-2.5"
                       >
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white text-xl shadow-xs">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#251217] text-xl shadow-xs">
                           {item.emoji}
                         </div>
                         <div className="min-w-0 flex-1">
-                          <div className="truncate text-sm font-semibold text-slate-900">
+                          <div className="truncate text-sm font-semibold text-[#FFF0D0]">
                             {item.productName}
                           </div>
-                          <div className="text-xs text-slate-500">
+                          <div className="text-xs text-[#F5E6D3]/70">
                             SL: {item.quantity} × {formatVND(item.price)}
                           </div>
                         </div>
-                        <div className="text-sm font-bold text-rose-600">
+                        <div className="text-sm font-bold text-[#FFD36C]">
                           {formatVND(item.price * item.quantity)}
                         </div>
                       </div>
@@ -221,30 +221,30 @@ function TraCuuContent() {
                     )}
                   </div>
 
-                  <div className="space-y-2 rounded-lg border border-slate-200 bg-slate-50/70 p-4 text-xs md:col-span-5">
-                    <div className="flex items-center gap-1.5 font-semibold text-slate-900">
-                      <User className="h-3.5 w-3.5 text-blue-600" />
+                  <div className="space-y-2 rounded-lg border border-[#D4AF37]/30 bg-[#1B0D12]/70 p-4 text-xs md:col-span-5">
+                    <div className="flex items-center gap-1.5 font-semibold text-[#FFF0D0]">
+                      <User className="h-3.5 w-3.5 text-[#FFD36C]" />
                       {order.customerName}
                     </div>
-                    <div className="flex justify-between text-slate-500">
+                    <div className="flex justify-between text-[#F5E6D3]/70">
                       <span>Roblox:</span>
-                      <span className="font-mono font-semibold text-slate-800">
+                      <span className="font-mono font-semibold text-[#FFF0D0]">
                         {order.robloxUsername}
                       </span>
                     </div>
-                    <div className="flex justify-between text-slate-500">
+                    <div className="flex justify-between text-[#F5E6D3]/70">
                       <span>Liên hệ:</span>
-                      <span className="text-slate-800">{order.contact}</span>
+                      <span className="text-[#FFF0D0]">{order.contact}</span>
                     </div>
-                    <div className="flex justify-between text-slate-500">
+                    <div className="flex justify-between text-[#F5E6D3]/70">
                       <span>Thanh toán:</span>
-                      <span className="text-slate-800">
+                      <span className="text-[#FFF0D0]">
                         {PAYMENT_METHOD_LABELS[order.paymentMethod]}
                       </span>
                     </div>
-                    <div className="flex justify-between border-t border-slate-200 pt-2 text-sm font-bold">
-                      <span className="text-slate-700">Tổng tiền:</span>
-                      <span className="text-rose-600">{formatVND(order.total)}</span>
+                    <div className="flex justify-between border-t border-[#D4AF37]/30 pt-2 text-sm font-bold">
+                      <span className="text-[#F5E6D3]">Tổng tiền:</span>
+                      <span className="text-[#FFD36C]">{formatVND(order.total)}</span>
                     </div>
                     {order.status === 'pending' && order.paymentMethod === 'bank_qr' && (
                       <button
@@ -252,7 +252,7 @@ function TraCuuContent() {
                         onClick={() =>
                           setOpenQrId((prev) => (prev === order.id ? null : order.id))
                         }
-                        className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-lg bg-blue-600 py-2 text-xs font-semibold text-white transition hover:bg-blue-700"
+                        className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-[#A91B25] to-[#6B0F17] border border-[#D4AF37]/50 py-2 text-xs font-semibold text-white transition hover:from-[#C01E29] hover:to-[#7E121B]"
                       >
                         <QrCode className="h-3.5 w-3.5" />
                         <span>
@@ -266,14 +266,14 @@ function TraCuuContent() {
                 </div>
 
                 {openQrId === order.id && order.status === 'pending' && (
-                  <div className="space-y-4 border-t border-slate-200 bg-slate-50/50 p-5">
+                  <div className="space-y-4 border-t border-[#D4AF37]/30 bg-[#1B0D12]/50 p-5">
                     <VietQRCard orderId={order.id} amount={order.total} compact />
                     <BoostingContactCard order={order} />
                   </div>
                 )}
 
                 {openQrId !== order.id && isBoostingOrder && order.status === 'pending' && (
-                  <div className="border-t border-slate-200 bg-slate-50/50 p-5">
+                  <div className="border-t border-[#D4AF37]/30 bg-[#1B0D12]/50 p-5">
                     <BoostingContactCard order={order} />
                   </div>
                 )}
@@ -290,7 +290,7 @@ export default function TraCuuPage() {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-5xl px-4 py-16 text-center text-slate-500">
+        <div className="mx-auto max-w-5xl px-4 py-16 text-center text-[#F5E6D3]/70">
           Đang tải dữ liệu đơn hàng...
         </div>
       }

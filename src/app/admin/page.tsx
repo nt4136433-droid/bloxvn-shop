@@ -175,14 +175,14 @@ export default function AdminPage() {
     return (
       <div className="mx-auto max-w-md px-4 py-20">
         <div className="glass-card rounded-xl p-8 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-blue-100 text-blue-600">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-blue-100 text-[#FFD36C]">
             <Lock className="h-6 w-6" />
           </div>
-          <h1 className="mt-4 text-xl font-bold text-slate-900">Quản Trị Admin</h1>
-          <p className="mt-1.5 text-xs text-slate-500">
+          <h1 className="mt-4 text-xl font-bold text-[#FFF0D0]">Quản Trị Admin</h1>
+          <p className="mt-1.5 text-xs text-[#F5E6D3]/70">
             Đăng nhập để quản lý đơn hàng và kho sản phẩm.
             <br />
-            Mật khẩu demo: <span className="font-mono font-bold text-blue-600">admin</span>
+            Mật khẩu demo: <span className="font-mono font-bold text-[#FFD36C]">admin</span>
           </p>
 
           <form onSubmit={handleLogin} className="mt-5 space-y-3">
@@ -191,12 +191,12 @@ export default function AdminPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Nhập mật khẩu quản trị..."
-              className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none"
+              className="h-10 w-full rounded-lg border border-[#D4AF37]/30 bg-[#1B0D12] px-3.5 text-sm text-[#FFF0D0] placeholder:text-slate-400 focus:border-blue-500 focus:bg-[#251217] focus:outline-none"
             />
-            {authError && <p className="text-xs text-rose-600">{authError}</p>}
+            {authError && <p className="text-xs text-[#FFD36C]">{authError}</p>}
             <button
               type="submit"
-              className="h-10 w-full rounded-lg bg-blue-600 text-sm font-semibold text-white hover:bg-blue-700"
+              className="h-10 w-full rounded-lg bg-gradient-to-r from-[#A91B25] to-[#6B0F17] border border-[#D4AF37]/50 text-sm font-semibold text-white hover:from-[#C01E29] hover:to-[#7E121B]"
             >
               Đăng nhập Admin
             </button>
@@ -211,10 +211,10 @@ export default function AdminPage() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-[-0.02em] text-slate-900">
+          <h1 className="text-2xl font-bold tracking-[-0.02em] text-[#FFF0D0]">
             Bảng Điều Khiển Quản Trị (Admin)
           </h1>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-[#F5E6D3]/70">
             Kết nối trực tiếp Database (Prisma + SQLite) — đồng bộ tức thì với cửa hàng.
           </p>
         </div>
@@ -225,7 +225,7 @@ export default function AdminPage() {
               refreshOrders();
               refreshProducts();
             }}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#D4AF37]/30 bg-[#251217] px-3 text-xs font-semibold text-[#F5E6D3] hover:bg-[#1B0D12]"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Tải lại từ DB
@@ -233,7 +233,7 @@ export default function AdminPage() {
           <button
             type="button"
             onClick={() => setAuthed(false)}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-rose-600 hover:bg-rose-50"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#D4AF37]/30 bg-[#251217] px-3 text-xs font-semibold text-[#FFD36C] hover:bg-[#3A1219]"
           >
             <LogOut className="h-3.5 w-3.5" />
             Đăng xuất
@@ -244,7 +244,7 @@ export default function AdminPage() {
       {/* Stats */}
       <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div className="glass-card rounded-xl p-4">
-          <div className="flex items-center justify-between text-xs text-slate-500">
+          <div className="flex items-center justify-between text-xs text-[#F5E6D3]/70">
             <span>Doanh thu hoàn thành</span>
             <TrendingUp className="h-4 w-4 text-emerald-600" />
           </div>
@@ -253,16 +253,16 @@ export default function AdminPage() {
           </div>
         </div>
         <div className="glass-card rounded-xl p-4">
-          <div className="flex items-center justify-between text-xs text-slate-500">
+          <div className="flex items-center justify-between text-xs text-[#F5E6D3]/70">
             <span>Tổng đơn hàng</span>
-            <ShoppingCart className="h-4 w-4 text-blue-600" />
+            <ShoppingCart className="h-4 w-4 text-[#FFD36C]" />
           </div>
-          <div className="mt-1.5 text-2xl font-bold text-slate-900">
+          <div className="mt-1.5 text-2xl font-bold text-[#FFF0D0]">
             {stats.totalOrders}
           </div>
         </div>
         <div className="glass-card rounded-xl p-4">
-          <div className="flex items-center justify-between text-xs text-slate-500">
+          <div className="flex items-center justify-between text-xs text-[#F5E6D3]/70">
             <span>Đơn chờ xác nhận</span>
             <Clock className="h-4 w-4 text-amber-600" />
           </div>
@@ -271,26 +271,26 @@ export default function AdminPage() {
           </div>
         </div>
         <div className="glass-card rounded-xl p-4">
-          <div className="flex items-center justify-between text-xs text-slate-500">
+          <div className="flex items-center justify-between text-xs text-[#F5E6D3]/70">
             <span>Sản phẩm / Dịch vụ</span>
             <Package className="h-4 w-4 text-violet-600" />
           </div>
-          <div className="mt-1.5 text-2xl font-bold text-slate-900">
+          <div className="mt-1.5 text-2xl font-bold text-[#FFF0D0]">
             {stats.totalProducts}
           </div>
         </div>
       </div>
 
       {/* Tabs */}
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-b border-[#D4AF37]/30 pb-3">
         <div className="flex gap-2">
           <button
             type="button"
             onClick={() => setActiveTab('orders')}
             className={`rounded-lg px-4 py-2 text-xs font-semibold transition ${
               activeTab === 'orders'
-                ? 'bg-blue-600 text-white'
-                : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                ? 'bg-gradient-to-r from-[#A91B25] to-[#6B0F17] border border-[#D4AF37]/50 text-white'
+                : 'border border-[#D4AF37]/30 bg-[#251217] text-[#F5E6D3]/80 hover:bg-[#1B0D12]'
             }`}
           >
             Quản lý Đơn hàng ({orders.length})
@@ -300,8 +300,8 @@ export default function AdminPage() {
             onClick={() => setActiveTab('products')}
             className={`rounded-lg px-4 py-2 text-xs font-semibold transition ${
               activeTab === 'products'
-                ? 'bg-blue-600 text-white'
-                : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                ? 'bg-gradient-to-r from-[#A91B25] to-[#6B0F17] border border-[#D4AF37]/50 text-white'
+                : 'border border-[#D4AF37]/30 bg-[#251217] text-[#F5E6D3]/80 hover:bg-[#1B0D12]'
             }`}
           >
             Quản lý Sản phẩm ({products.length})
@@ -312,7 +312,7 @@ export default function AdminPage() {
           <button
             type="button"
             onClick={openCreateModal}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 text-xs font-semibold text-white hover:bg-blue-700"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-gradient-to-r from-[#A91B25] to-[#6B0F17] border border-[#D4AF37]/50 px-3.5 text-xs font-semibold text-white hover:from-[#C01E29] hover:to-[#7E121B]"
           >
             <Plus className="h-4 w-4" />
             Thêm sản phẩm mới
@@ -324,7 +324,7 @@ export default function AdminPage() {
       {activeTab === 'orders' && (
         <div className="glass-card mt-5 overflow-x-auto rounded-xl">
           <table className="w-full min-w-[820px] text-left text-sm">
-            <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase text-slate-500">
+            <thead className="border-b border-[#D4AF37]/30 bg-[#1B0D12] text-xs font-semibold uppercase text-[#F5E6D3]/70">
               <tr>
                 <th className="px-4 py-3">Mã đơn</th>
                 <th className="px-4 py-3">Khách hàng / Roblox</th>
@@ -338,17 +338,17 @@ export default function AdminPage() {
               {orders.map((order) => {
                 const selectStyle =
                   order.status === 'completed'
-                    ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
+                    ? 'border-emerald-500/40 bg-[#1D2B1F] text-emerald-700'
                     : order.status === 'processing'
-                    ? 'border-blue-200 bg-blue-50 text-blue-700'
+                    ? 'border-[#D4AF37]/40 bg-[#3A161F] text-blue-700'
                     : order.status === 'cancelled'
-                    ? 'border-rose-200 bg-rose-50 text-rose-700'
-                    : 'border-amber-200 bg-amber-50 text-amber-700';
+                    ? 'border-rose-500/40 bg-[#3A1219] text-rose-200'
+                    : 'border-[#D4AF37]/45 bg-[#2D2111] text-amber-700';
 
                 return (
-                  <tr key={order.id} className="hover:bg-slate-50/70">
+                  <tr key={order.id} className="hover:bg-[#1B0D12]/70">
                     <td className="px-4 py-3 align-top">
-                      <div className="font-mono text-xs font-bold text-blue-600">
+                      <div className="font-mono text-xs font-bold text-[#FFD36C]">
                         {order.id}
                       </div>
                       <div className="mt-0.5 text-[11px] text-slate-400">
@@ -356,16 +356,16 @@ export default function AdminPage() {
                       </div>
                     </td>
                     <td className="px-4 py-3 align-top">
-                      <div className="font-semibold text-slate-900">
+                      <div className="font-semibold text-[#FFF0D0]">
                         {order.customerName}
                       </div>
-                      <div className="text-xs text-slate-500">{order.contact}</div>
-                      <div className="font-mono text-[11px] text-blue-600">
+                      <div className="text-xs text-[#F5E6D3]/70">{order.contact}</div>
+                      <div className="font-mono text-[11px] text-[#FFD36C]">
                         @{order.robloxUsername}
                       </div>
                     </td>
                     <td className="px-4 py-3 align-top">
-                      <ul className="space-y-1 text-xs text-slate-700">
+                      <ul className="space-y-1 text-xs text-[#F5E6D3]">
                         {order.items.map((item, idx) => (
                           <li key={idx}>
                             {item.emoji} {item.productName}{' '}
@@ -374,13 +374,13 @@ export default function AdminPage() {
                         ))}
                       </ul>
                     </td>
-                    <td className="px-4 py-3 align-top font-bold text-rose-600">
+                    <td className="px-4 py-3 align-top font-bold text-[#FFD36C]">
                       {formatVND(order.total)}
                     </td>
                     <td className="px-4 py-3 align-top">
                       <div className="flex flex-col gap-2">
                         <div className="flex flex-wrap items-center gap-2">
-                          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-blue-200 bg-blue-50/70 px-2 py-1 text-xs font-semibold text-blue-700">
+                          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#D4AF37]/40 bg-[#3A161F]/70 px-2 py-1 text-xs font-semibold text-blue-700">
                             <input
                               type="checkbox"
                               checked={order.status === 'processing'}
@@ -395,7 +395,7 @@ export default function AdminPage() {
                             <span>Đang cày</span>
                           </label>
 
-                          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-emerald-200 bg-emerald-50/70 px-2 py-1 text-xs font-semibold text-emerald-700">
+                          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-emerald-500/40 bg-[#1D2B1F]/70 px-2 py-1 text-xs font-semibold text-emerald-700">
                             <input
                               type="checkbox"
                               checked={order.status === 'completed'}
@@ -429,7 +429,7 @@ export default function AdminPage() {
                       <button
                         type="button"
                         onClick={() => deleteOrder(order.id)}
-                        className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+                        className="rounded-lg p-1.5 text-slate-400 hover:bg-[#3A1219] hover:text-[#FFD36C]"
                         title="Xóa đơn"
                       >
                         <Trash2 className="h-4 w-4" />
@@ -447,7 +447,7 @@ export default function AdminPage() {
       {activeTab === 'products' && (
         <div className="glass-card mt-5 overflow-x-auto rounded-xl">
           <table className="w-full min-w-[760px] text-left text-sm">
-            <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase text-slate-500">
+            <thead className="border-b border-[#D4AF37]/30 bg-[#1B0D12] text-xs font-semibold uppercase text-[#F5E6D3]/70">
               <tr>
                 <th className="px-4 py-3">Sản phẩm</th>
                 <th className="px-4 py-3">Mục</th>
@@ -459,30 +459,30 @@ export default function AdminPage() {
             </thead>
             <tbody className="divide-y divide-slate-100">
               {products.map((product) => (
-                <tr key={product.id} className="hover:bg-slate-50/70">
+                <tr key={product.id} className="hover:bg-[#1B0D12]/70">
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 text-xl">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#1B0D12] text-xl">
                         {product.emoji}
                       </span>
                       <div>
-                        <div className="font-semibold text-slate-900">
+                        <div className="font-semibold text-[#FFF0D0]">
                           {product.name}
                         </div>
-                        <div className="mt-0.5 text-[11px] text-slate-500">
+                        <div className="mt-0.5 text-[11px] text-[#F5E6D3]/70">
                           {product.deliveryTime}
                         </div>
                       </div>
                     </div>
                   </td>
-                    <td className="px-4 py-3 text-xs font-medium text-blue-600">
+                    <td className="px-4 py-3 text-xs font-medium text-[#FFD36C]">
                       {CATEGORY_LABELS[product.category]}
                     </td>
-                    <td className="px-4 py-3 font-bold text-rose-600">
+                    <td className="px-4 py-3 font-bold text-[#FFD36C]">
                       {formatVND(product.price)}
                     </td>
-                    <td className="px-4 py-3 text-xs text-slate-700">
-                      <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-slate-200 bg-slate-50 px-2 py-1 font-semibold">
+                    <td className="px-4 py-3 text-xs text-[#F5E6D3]">
+                      <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#D4AF37]/30 bg-[#1B0D12] px-2 py-1 font-semibold">
                         <input
                           type="checkbox"
                           checked={product.stock > 0}
@@ -505,7 +505,7 @@ export default function AdminPage() {
                         </span>
                       </label>
                     </td>
-                    <td className="px-4 py-3 text-xs text-slate-700">
+                    <td className="px-4 py-3 text-xs text-[#F5E6D3]">
                       {product.soldCount}
                     </td>
                     <td className="px-4 py-3 text-right">
@@ -513,7 +513,7 @@ export default function AdminPage() {
                         <button
                           type="button"
                           onClick={() => openEditModal(product)}
-                          className="rounded-lg p-1.5 text-slate-400 hover:bg-blue-50 hover:text-blue-600"
+                          className="rounded-lg p-1.5 text-slate-400 hover:bg-[#3A161F] hover:text-[#FFD36C]"
                           title="Sửa"
                         >
                           <Pencil className="h-4 w-4" />
@@ -521,7 +521,7 @@ export default function AdminPage() {
                         <button
                           type="button"
                           onClick={() => deleteProduct(product.id)}
-                          className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+                          className="rounded-lg p-1.5 text-slate-400 hover:bg-[#3A1219] hover:text-[#FFD36C]"
                           title="Xóa"
                         >
                           <Trash2 className="h-4 w-4" />
@@ -538,15 +538,15 @@ export default function AdminPage() {
       {/* Modal */}
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs">
-          <div className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl">
+          <div className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-[#D4AF37]/30 bg-[#251217] p-6 shadow-2xl">
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-lg font-bold text-slate-900">
+              <h2 className="text-lg font-bold text-[#FFF0D0]">
                 {editingId ? 'Chỉnh sửa sản phẩm' : 'Thêm sản phẩm mới'}
               </h2>
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                className="rounded-lg p-1.5 text-slate-400 hover:bg-[#1B0D12] hover:text-[#F5E6D3]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -555,7 +555,7 @@ export default function AdminPage() {
             <form onSubmit={handleSaveProduct} className="space-y-3.5 text-sm">
               <div className="grid gap-3 sm:grid-cols-4">
                 <div className="sm:col-span-3">
-                  <label className="mb-1 block text-xs font-medium text-slate-700">
+                  <label className="mb-1 block text-xs font-medium text-[#F5E6D3]">
                     Tên sản phẩm *
                   </label>
                   <input
@@ -563,25 +563,25 @@ export default function AdminPage() {
                     required
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none"
+                    className="h-10 w-full rounded-lg border border-[#D4AF37]/30 bg-[#1B0D12] px-3 text-[#FFF0D0] focus:border-blue-500 focus:bg-[#251217] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-slate-700">
+                  <label className="mb-1 block text-xs font-medium text-[#F5E6D3]">
                     Emoji
                   </label>
                   <input
                     type="text"
                     value={form.emoji}
                     onChange={(e) => setForm({ ...form, emoji: e.target.value })}
-                    className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-center text-lg text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none"
+                    className="h-10 w-full rounded-lg border border-[#D4AF37]/30 bg-[#1B0D12] px-3 text-center text-lg text-[#FFF0D0] focus:border-blue-500 focus:bg-[#251217] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-slate-700">
+                  <label className="mb-1 block text-xs font-medium text-[#F5E6D3]">
                     Mục
                   </label>
                   <select
@@ -589,7 +589,7 @@ export default function AdminPage() {
                     onChange={(e) =>
                       setForm({ ...form, category: e.target.value as ProductCategory })
                     }
-                    className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none"
+                    className="h-10 w-full rounded-lg border border-[#D4AF37]/30 bg-[#1B0D12] px-3 text-[#FFF0D0] focus:border-blue-500 focus:bg-[#251217] focus:outline-none"
                   >
                     <option value="gamepass">Gamepass & Trái VV</option>
                     <option value="physical-fruit">Trái Vật Lý</option>
@@ -597,7 +597,7 @@ export default function AdminPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-slate-700">
+                  <label className="mb-1 block text-xs font-medium text-[#F5E6D3]">
                     Độ hiếm
                   </label>
                   <select
@@ -605,7 +605,7 @@ export default function AdminPage() {
                     onChange={(e) =>
                       setForm({ ...form, rarity: e.target.value as ProductRarity })
                     }
-                    className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none"
+                    className="h-10 w-full rounded-lg border border-[#D4AF37]/30 bg-[#1B0D12] px-3 text-[#FFF0D0] focus:border-blue-500 focus:bg-[#251217] focus:outline-none"
                   >
                     <option value="mythical">Mythical</option>
                     <option value="legendary">Legendary</option>
@@ -619,7 +619,7 @@ export default function AdminPage() {
 
               <div className="grid gap-3 sm:grid-cols-3">
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-slate-700">
+                  <label className="mb-1 block text-xs font-medium text-[#F5E6D3]">
                     Giá bán (VNĐ)
                   </label>
                   <input
@@ -627,11 +627,11 @@ export default function AdminPage() {
                     min={0}
                     value={form.price}
                     onChange={(e) => setForm({ ...form, price: Number(e.target.value) })}
-                    className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none"
+                    className="h-10 w-full rounded-lg border border-[#D4AF37]/30 bg-[#1B0D12] px-3 text-[#FFF0D0] focus:border-blue-500 focus:bg-[#251217] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-slate-700">
+                  <label className="mb-1 block text-xs font-medium text-[#F5E6D3]">
                     Giá gốc (VNĐ)
                   </label>
                   <input
@@ -641,11 +641,11 @@ export default function AdminPage() {
                     onChange={(e) =>
                       setForm({ ...form, originalPrice: Number(e.target.value) })
                     }
-                    className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none"
+                    className="h-10 w-full rounded-lg border border-[#D4AF37]/30 bg-[#1B0D12] px-3 text-[#FFF0D0] focus:border-blue-500 focus:bg-[#251217] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-slate-700">
+                  <label className="mb-1 block text-xs font-medium text-[#F5E6D3]">
                     Tồn kho
                   </label>
                   <input
@@ -653,14 +653,14 @@ export default function AdminPage() {
                     min={0}
                     value={form.stock}
                     onChange={(e) => setForm({ ...form, stock: Number(e.target.value) })}
-                    className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none"
+                    className="h-10 w-full rounded-lg border border-[#D4AF37]/30 bg-[#1B0D12] px-3 text-[#FFF0D0] focus:border-blue-500 focus:bg-[#251217] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-slate-700">
+                  <label className="mb-1 block text-xs font-medium text-[#F5E6D3]">
                     Thời gian giao
                   </label>
                   <input
@@ -669,11 +669,11 @@ export default function AdminPage() {
                     onChange={(e) =>
                       setForm({ ...form, deliveryTime: e.target.value })
                     }
-                    className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none"
+                    className="h-10 w-full rounded-lg border border-[#D4AF37]/30 bg-[#1B0D12] px-3 text-[#FFF0D0] focus:border-blue-500 focus:bg-[#251217] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-slate-700">
+                  <label className="mb-1 block text-xs font-medium text-[#F5E6D3]">
                     Nhãn nổi bật
                   </label>
                   <input
@@ -681,36 +681,36 @@ export default function AdminPage() {
                     value={form.badge}
                     onChange={(e) => setForm({ ...form, badge: e.target.value })}
                     placeholder="VD: HOT, MỚI..."
-                    className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none"
+                    className="h-10 w-full rounded-lg border border-[#D4AF37]/30 bg-[#1B0D12] px-3 text-[#FFF0D0] focus:border-blue-500 focus:bg-[#251217] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-medium text-slate-700">
+                <label className="mb-1 block text-xs font-medium text-[#F5E6D3]">
                   Mô tả ngắn
                 </label>
                 <input
                   type="text"
                   value={form.shortDesc}
                   onChange={(e) => setForm({ ...form, shortDesc: e.target.value })}
-                  className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-lg border border-[#D4AF37]/30 bg-[#1B0D12] px-3 text-[#FFF0D0] focus:border-blue-500 focus:bg-[#251217] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-medium text-slate-700">
+                <label className="mb-1 block text-xs font-medium text-[#F5E6D3]">
                   Mô tả chi tiết
                 </label>
                 <textarea
                   rows={3}
                   value={form.description}
                   onChange={(e) => setForm({ ...form, description: e.target.value })}
-                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none"
+                  className="w-full rounded-lg border border-[#D4AF37]/30 bg-[#1B0D12] px-3 py-2 text-[#FFF0D0] focus:border-blue-500 focus:bg-[#251217] focus:outline-none"
                 />
               </div>
 
-              <div className="flex flex-wrap gap-5 pt-1 text-xs text-slate-600">
+              <div className="flex flex-wrap gap-5 pt-1 text-xs text-[#F5E6D3]/80">
                 <label className="flex cursor-pointer items-center gap-2">
                   <input
                     type="checkbox"
@@ -733,17 +733,17 @@ export default function AdminPage() {
                 </label>
               </div>
 
-              <div className="flex justify-end gap-2 border-t border-slate-200 pt-4">
+              <div className="flex justify-end gap-2 border-t border-[#D4AF37]/30 pt-4">
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                  className="rounded-lg border border-[#D4AF37]/30 bg-[#251217] px-4 py-2 text-xs font-semibold text-[#F5E6D3] hover:bg-[#1B0D12]"
                 >
                   Hủy
                 </button>
                 <button
                   type="submit"
-                  className="rounded-lg bg-blue-600 px-5 py-2 text-xs font-semibold text-white hover:bg-blue-700"
+                  className="rounded-lg bg-gradient-to-r from-[#A91B25] to-[#6B0F17] border border-[#D4AF37]/50 px-5 py-2 text-xs font-semibold text-white hover:from-[#C01E29] hover:to-[#7E121B]"
                 >
                   {editingId ? 'Lưu thay đổi' : 'Thêm sản phẩm'}
                 </button>

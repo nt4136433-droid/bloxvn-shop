@@ -20,88 +20,128 @@ export default function ProductCard({ product }: ProductCardProps) {
   const { addToCart } = useShop();
   const discount = getDiscountPercent(product.price, product.originalPrice);
   const fruitImageUrl = getFruitImageUrl(product.id);
-
-  const rarityBorder =
-    product.rarity === 'mythical'
-      ? 'border-rose-200 hover:border-rose-400'
-      : product.rarity === 'legendary'
-      ? 'border-amber-200 hover:border-amber-400'
-      : product.rarity === 'rare'
-      ? 'border-blue-200 hover:border-blue-400'
-      : 'border-slate-200';
+  const outOfStock = product.stock <= 0;
 
   return (
-    <div className="group flex min-w-0 flex-col overflow-hidden rounded-xl border border-[#D4AF37]/35 bg-[#251217] transition duration-300 hover:-translate-y-0.5 hover:border-[#D4AF37] hover:shadow-[0_0_24px_rgba(212,175,55,0.22)]">
-      {/* 16:9 Thumbnail matching shopjoivn.com */}
+    <div
+      className={`tet-card-glow group relative flex min-w-0 flex-col overflow-hidden rounded-xl border border-[#D4AF37]/40 bg-gradient-to-b from-[#2B1117] to-[#1A0B0F] transition duration-300 hover:-translate-y-0.5 hover:border-[#FFD36C] hover:shadow-[0_0_24px_rgba(212,175,55,0.25)] ${
+        outOfStock ? 'opacity-85' : ''
+      }`}
+    >
+      {/* Subtle Golden Cloud & Apricot Blossom Corner Motif */}
+      <svg
+        aria-hidden="true"
+        className="pointer-events-none absolute right-0 top-0 z-10 h-14 w-14 opacity-25"
+        viewBox="0 0 60 60"
+        fill="none"
+      >
+        <path
+          d="M60 8 Q45 14 38 28 Q30 18 18 22"
+          stroke="#D4AF37"
+          strokeWidth="1.2"
+        />
+        <circle cx="48" cy="14" r="3" fill="#FFD36C" />
+        <circle cx="38" cy="28" r="2.2" fill="#FFD36C" />
+        <circle cx="24" cy="21" r="2" fill="#D4AF37" />
+      </svg>
+
+      {/* 16:9 Thumbnail with Ruby-Black Gradient & Golden Halo */}
       <Link
         href={`/san-pham/${product.id}`}
-        className={`relative block aspect-video w-full overflow-hidden bg-gradient-to-br ${product.accentGradient}`}
+        className="relative block aspect-video w-full overflow-hidden bg-gradient-to-br from-[#4A0F18] via-[#251217] to-[#12070A]"
       >
-        <div className="absolute inset-0 flex items-center justify-center p-2">
+        {/* Golden Glow Behind Icon */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-28 w-28 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,211,108,0.28)_0%,rgba(212,175,55,0.08)_45%,transparent_72%)] transition duration-300 group-hover:scale-125"
+        />
+
+        <div className="relative z-[1] flex h-full w-full items-center justify-center p-2">
           {fruitImageUrl ? (
-            <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-2xl bg-white shadow-sm transition duration-200 group-hover:scale-110">
+            <div
+              className={`flex h-[88px] w-[88px] sm:h-24 sm:w-24 items-center justify-center overflow-hidden rounded-2xl border border-[#D4AF37]/40 bg-[#1B0D12]/90 p-1.5 shadow-[0_6px_18px_rgba(0,0,0,0.45)] transition duration-300 group-hover:scale-105 ${
+                outOfStock ? 'grayscale-[40%] opacity-75' : ''
+              }`}
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={fruitImageUrl}
                 alt={product.name}
-                className="h-full w-full object-contain object-center"
+                className="mx-auto block h-full w-full object-contain object-center"
               />
             </div>
           ) : (
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/85 text-4xl shadow-sm backdrop-blur-sm transition duration-200 group-hover:scale-110">
+            <div
+              className={`flex h-16 w-16 items-center justify-center rounded-2xl border border-[#D4AF37]/45 bg-[#251217]/90 text-4xl shadow-[0_6px_18px_rgba(0,0,0,0.45)] backdrop-blur-sm transition duration-300 group-hover:scale-105 ${
+                outOfStock ? 'grayscale-[40%] opacity-75' : ''
+              }`}
+            >
               {product.emoji}
             </div>
           )}
         </div>
 
         {/* Category tag top-left */}
-        <span className="absolute left-2 top-2 rounded-md bg-white/90 px-2 py-0.5 text-[10px] font-semibold text-slate-800 shadow-xs backdrop-blur">
+        <span className="absolute left-2 top-2 z-10 rounded-md border border-[#D4AF37]/40 bg-[#10090E]/85 px-2 py-0.5 text-[10px] font-semibold text-[#FFF0D0] backdrop-blur">
           {CATEGORY_LABELS[product.category]}
         </span>
 
         {/* Discount badge top-right */}
         {discount > 0 && (
-          <span className="absolute right-2 top-2 rounded-md bg-rose-600 px-1.5 py-0.5 text-[10px] font-bold text-white shadow-xs">
+          <span className="absolute right-2 top-2 z-10 rounded-md bg-gradient-to-r from-[#A91B25] to-[#7A1118] px-1.5 py-0.5 text-[10px] font-bold text-[#FFD36C] ring-1 ring-[#D4AF37]/50">
             -{discount}%
           </span>
         )}
 
-        {/* Optional hot badge bottom-left */}
-        {product.badge && (
-          <span className="absolute bottom-2 left-2 rounded-md bg-slate-900/80 px-1.5 py-0.5 text-[10px] font-semibold text-white">
-            {product.badge}
+        {/* Out of stock or hot badge bottom-left */}
+        {outOfStock ? (
+          <span className="absolute bottom-2 left-2 z-10 rounded-md border border-rose-400/50 bg-[#10090E]/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-rose-300">
+            Hết hàng
           </span>
+        ) : (
+          product.badge && (
+            <span className="absolute bottom-2 left-2 z-10 rounded-md border border-[#D4AF37]/50 bg-[#10090E]/90 px-1.5 py-0.5 text-[10px] font-semibold text-[#FFD36C]">
+              {product.badge}
+            </span>
+          )
         )}
       </Link>
 
-      {/* Body matching .nik-body / .ngk-body centered clean style */}
+      {/* Body */}
       <div className="flex flex-1 flex-col items-center px-3.5 pb-4 pt-3.5 text-center">
         <Link
           href={`/san-pham/${product.id}`}
-          className="line-clamp-1 text-[15px] font-semibold leading-[1.3] text-slate-900 transition hover:text-blue-600"
+          className="line-clamp-1 text-[15px] font-semibold leading-[1.35] text-[#FFF0D0] transition hover:text-[#FFD36C]"
         >
           {product.name}
         </Link>
 
-        {/* Meta row with bottom divider */}
-        <div className="mb-3 mt-1.5 flex w-full items-center justify-center gap-1.5 border-b border-slate-200 pb-2.5 text-[13px] text-slate-500">
-          <PackageCheck className="h-[15px] w-[15px] shrink-0 text-blue-600" />
+        {/* Meta row with gold bottom divider */}
+        <div className="mb-3 mt-1.5 flex w-full items-center justify-center gap-1.5 border-b border-[#D4AF37]/20 pb-2.5 text-[13px] text-[#F5E6D3]/70">
+          <PackageCheck className="h-[15px] w-[15px] shrink-0 text-[#D4AF37]" />
           <span>
-            Đã bán: <b className="font-bold text-slate-900">{product.soldCount}</b>
+            Đã bán: <b className="font-bold text-[#FFF0D0]">{product.soldCount}</b>
           </span>
-          <span className="text-slate-300">•</span>
+          <span className="text-[#D4AF37]/40">•</span>
           <span>
-            Còn: <b className="font-bold text-slate-900">{product.stock}</b>
+            Còn:{' '}
+            <b
+              className={`font-bold ${
+                outOfStock ? 'text-rose-400' : 'text-[#FFF0D0]'
+              }`}
+            >
+              {product.stock}
+            </b>
           </span>
         </div>
 
         {/* Price */}
         <div className="mb-3 flex items-baseline justify-center gap-2">
-          <span className="text-[16px] font-bold text-rose-600">
+          <span className="text-[16px] font-extrabold text-[#FFD36C]">
             {formatVND(product.price)}
           </span>
           {product.originalPrice && product.originalPrice > product.price && (
-            <span className="text-xs text-slate-400 line-through">
+            <span className="text-xs text-[#F5E6D3]/45 line-through">
               {formatVND(product.originalPrice)}
             </span>
           )}
@@ -110,12 +150,12 @@ export default function ProductCard({ product }: ProductCardProps) {
         {/* Action Button */}
         <button
           type="button"
-          disabled={product.stock <= 0}
+          disabled={outOfStock}
           onClick={() => addToCart(product, 1)}
-          className="mt-auto inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-lg bg-blue-600 px-3 text-[13px] font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+          className="mt-auto inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-lg border border-[#D4AF37]/50 bg-gradient-to-r from-[#A91B25] via-[#8F151E] to-[#6B0F17] px-3 text-[13px] font-bold text-[#FFF0D0] shadow-[0_4px_12px_rgba(169,27,37,0.35)] transition hover:border-[#FFD36C] hover:from-[#C01E29] hover:to-[#7E121B] disabled:cursor-not-allowed disabled:border-white/10 disabled:from-[#2C1E22] disabled:to-[#211518] disabled:text-[#F5E6D3]/45 disabled:shadow-none"
         >
           <ShoppingCart className="h-3.5 w-3.5" />
-          <span>{product.stock > 0 ? 'Mua ngay' : 'Hết hàng'}</span>
+          <span>{outOfStock ? 'Hết hàng' : 'Mua ngay'}</span>
         </button>
       </div>
     </div>

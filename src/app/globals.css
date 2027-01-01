@@ -43,16 +43,50 @@ body {
 
 .shop-card {
   background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 12px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(212, 175, 55, 0.14);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
 .shop-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.14);
-  border-color: #cbd5e1;
+  box-shadow: 0 12px 30px -8px rgba(169, 27, 37, 0.45), 0 0 18px rgba(212, 175, 55, 0.2);
+  border-color: #D4AF37;
+}
+
+.tet-card-glow {
+  position: relative;
+}
+
+.tet-card-glow::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(120deg, transparent 25%, rgba(255, 211, 108, 0.75) 50%, transparent 75%);
+  background-size: 250% 100%;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.tet-card-glow:hover::after {
+  opacity: 1;
+  animation: tet-border-sweep 2.2s linear infinite;
+}
+
+@keyframes tet-border-sweep {
+  0% {
+    background-position: 150% 0;
+  }
+  100% {
+    background-position: -150% 0;
+  }
 }
 
 .top-board-accent::before {
@@ -60,7 +94,7 @@ body {
   position: absolute;
   inset: 0 0 auto;
   height: 3px;
-  background: linear-gradient(90deg, #2563eb, #e11d48);
+  background: linear-gradient(90deg, #A91B25, #D4AF37);
 }
 
 @keyframes marqueeScroll {
@@ -107,23 +141,23 @@ body {
   animation-iteration-count: infinite;
 }
 
-/* Subtle light scrollbar */
+/* Subtle dark gold scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #10090E;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: rgba(212, 175, 55, 0.35);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: rgba(212, 175, 55, 0.65);
 }
 
 @keyframes christmas-sway {
@@ -199,7 +233,8 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .tet-petal,
   .animate-marquee,
-  .animate-pulse {
+  .animate-pulse,
+  .tet-card-glow:hover::after {
     animation: none !important;
   }
 }

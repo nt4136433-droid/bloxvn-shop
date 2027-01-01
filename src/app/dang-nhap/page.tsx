@@ -60,19 +60,19 @@ export default function DangNhapPage() {
     <div className="mx-auto max-w-md px-4 py-12 sm:py-16">
       <div className="glass-card overflow-hidden rounded-2xl p-6 sm:p-8">
         <div className="text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 text-blue-600">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-[#D4AF37]/40 bg-[#3A161F] text-[#FFD36C]">
             <Gamepad2 className="h-6 w-6" />
           </div>
-          <h1 className="mt-3 text-2xl font-bold tracking-[-0.02em] text-slate-900">
+          <h1 className="mt-3 text-2xl font-bold tracking-[-0.02em] text-[#FFF0D0]">
             {tab === 'login' ? 'Đăng Nhập Tài Khoản' : 'Đăng Ký Thành Viên'}
           </h1>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-[#F5E6D3]/70">
             Đăng nhập để lưu lịch sử mua hàng & theo dõi tiến trình cày thuê dễ dàng.
           </p>
         </div>
 
         {/* Tabs */}
-        <div className="mt-6 grid grid-cols-2 gap-1.5 rounded-xl bg-slate-100 p-1">
+        <div className="mt-6 grid grid-cols-2 gap-1.5 rounded-xl bg-[#1B0D12] p-1">
           <button
             type="button"
             onClick={() => {
@@ -81,8 +81,8 @@ export default function DangNhapPage() {
             }}
             className={`flex h-9 items-center justify-center gap-1.5 rounded-lg text-xs font-semibold transition ${
               tab === 'login'
-                ? 'bg-white text-blue-600 shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-[#251217] text-[#FFD36C] shadow-xs'
+                : 'text-[#F5E6D3]/80 hover:text-[#FFF0D0]'
             }`}
           >
             <LogIn className="h-3.5 w-3.5" />
@@ -96,8 +96,8 @@ export default function DangNhapPage() {
             }}
             className={`flex h-9 items-center justify-center gap-1.5 rounded-lg text-xs font-semibold transition ${
               tab === 'register'
-                ? 'bg-white text-blue-600 shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-[#251217] text-[#FFD36C] shadow-xs'
+                : 'text-[#F5E6D3]/80 hover:text-[#FFF0D0]'
             }`}
           >
             <UserPlus className="h-3.5 w-3.5" />
@@ -107,7 +107,7 @@ export default function DangNhapPage() {
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-3.5">
           <div>
-            <label className="mb-1 block text-xs font-semibold text-slate-700">
+            <label className="mb-1 block text-xs font-semibold text-[#F5E6D3]">
               Tên đăng nhập *
             </label>
             <input
@@ -116,14 +116,14 @@ export default function DangNhapPage() {
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               placeholder="VD: minhquan_bf (chữ thường, số, _)"
-              className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none"
+              className="h-10 w-full rounded-lg border border-[#D4AF37]/30 bg-[#1B0D12] px-3 text-sm text-[#FFF0D0] placeholder:text-slate-400 focus:border-blue-500 focus:bg-[#251217] focus:outline-none"
             />
           </div>
 
           {tab === 'register' && (
             <>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-[#F5E6D3]">
                   Tên hiển thị
                 </label>
                 <input
@@ -131,11 +131,11 @@ export default function DangNhapPage() {
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
                   placeholder="VD: Minh Quân"
-                  className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-lg border border-[#D4AF37]/30 bg-[#1B0D12] px-3 text-sm text-[#FFF0D0] placeholder:text-slate-400 focus:border-blue-500 focus:bg-[#251217] focus:outline-none"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-[#F5E6D3]">
                   SĐT Zalo / Discord (tùy chọn)
                 </label>
                 <input
@@ -143,14 +143,14 @@ export default function DangNhapPage() {
                   value={contact}
                   onChange={(e) => setContact(e.target.value)}
                   placeholder="VD: 0987654321"
-                  className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-lg border border-[#D4AF37]/30 bg-[#1B0D12] px-3 text-sm text-[#FFF0D0] placeholder:text-slate-400 focus:border-blue-500 focus:bg-[#251217] focus:outline-none"
                 />
               </div>
             </>
           )}
 
           <div>
-            <label className="mb-1 block text-xs font-semibold text-slate-700">
+            <label className="mb-1 block text-xs font-semibold text-[#F5E6D3]">
               Mật khẩu *
             </label>
             <input
@@ -161,12 +161,12 @@ export default function DangNhapPage() {
               placeholder={
                 tab === 'register' ? 'Tối thiểu 6 ký tự' : 'Nhập mật khẩu...'
               }
-              className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none"
+              className="h-10 w-full rounded-lg border border-[#D4AF37]/30 bg-[#1B0D12] px-3 text-sm text-[#FFF0D0] placeholder:text-slate-400 focus:border-blue-500 focus:bg-[#251217] focus:outline-none"
             />
           </div>
 
           {error && (
-            <div className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">
+            <div className="rounded-lg border border-rose-500/40 bg-[#3A1219] px-3 py-2 text-xs text-rose-200">
               {error}
             </div>
           )}
@@ -174,7 +174,7 @@ export default function DangNhapPage() {
           <button
             type="submit"
             disabled={loading}
-            className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-blue-600 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:opacity-60"
+            className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#A91B25] to-[#6B0F17] border border-[#D4AF37]/50 text-sm font-semibold text-white transition hover:from-[#C01E29] hover:to-[#7E121B] disabled:opacity-60"
           >
             <span>
               {loading
@@ -187,9 +187,9 @@ export default function DangNhapPage() {
           </button>
         </form>
 
-        <div className="mt-5 border-t border-slate-100 pt-4 text-center text-xs text-slate-500">
+        <div className="mt-5 border-t border-[#D4AF37]/20 pt-4 text-center text-xs text-[#F5E6D3]/70">
           Không cần đăng nhập vẫn có thể{' '}
-          <Link href="/tra-cuu" className="font-semibold text-blue-600 hover:underline">
+          <Link href="/tra-cuu" className="font-semibold text-[#FFD36C] hover:underline">
             tra cứu đơn theo mã đơn
           </Link>
           .

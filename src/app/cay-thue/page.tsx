@@ -120,9 +120,9 @@ function CayThueContent() {
   return (
     <div className="mx-auto max-w-[72rem] px-4 py-8 sm:px-6">
       {/* Header Banner */}
-      <div className="rounded-xl border border-slate-200 bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 p-6 text-white shadow-sm sm:p-8">
+      <div className="rounded-xl border border-[#D4AF37]/30 bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 p-6 text-white shadow-sm sm:p-8">
         <div className="max-w-3xl">
-          <div className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-blue-100">
+          <div className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-[#251217]/15 px-3 py-1 text-xs font-semibold text-blue-100">
             <Swords className="h-3.5 w-3.5" />
             Dịch Vụ Cày Thuê Blox Fruits • Cày Tay 100%
           </div>
@@ -148,7 +148,7 @@ function CayThueContent() {
             </span>
             <Link
               href="/tra-cuu?loai=cay-thue"
-              className="ml-auto inline-flex items-center gap-1.5 rounded-lg bg-white px-3.5 py-1.5 text-xs font-bold text-blue-700 shadow-xs transition hover:bg-blue-50"
+              className="ml-auto inline-flex items-center gap-1.5 rounded-lg bg-[#251217] px-3.5 py-1.5 text-xs font-bold text-blue-700 shadow-xs transition hover:bg-[#3A161F]"
             >
               <span>Xem tiến trình cày thuê</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -158,12 +158,12 @@ function CayThueContent() {
       </div>
 
       {/* Important Boosting Notice Box */}
-      <div className="mt-6 rounded-xl border-2 border-rose-300 bg-white p-5 shadow-xs sm:p-6">
-        <div className="text-sm font-extrabold uppercase text-rose-600 sm:text-base">
+      <div className="mt-6 rounded-xl border-2 border-rose-300 bg-[#251217] p-5 shadow-xs sm:p-6">
+        <div className="text-sm font-extrabold uppercase text-[#FFD36C] sm:text-base">
           ⚠️ LƯU Ý QUAN TRỌNG (BẮT BUỘC 100%)
         </div>
 
-        <ul className="mt-3 space-y-1.5 text-[13px] font-medium leading-relaxed text-slate-800 sm:text-sm">
+        <ul className="mt-3 space-y-1.5 text-[13px] font-medium leading-relaxed text-[#FFF0D0] sm:text-sm">
           <li>
             🔑 Tài khoản phải có <b>CODE BACKUP (mã dự phòng)</b> thì shop mới đăng nhập và cày được.
           </li>
@@ -176,7 +176,7 @@ function CayThueContent() {
               href="https://youtu.be/zO7jFjIjLHE"
               target="_blank"
               rel="noreferrer"
-              className="font-semibold text-blue-600 underline hover:text-blue-700"
+              className="font-semibold text-[#FFD36C] underline hover:text-blue-700"
             >
               https://youtu.be/zO7jFjIjLHE
             </a>
@@ -186,37 +186,37 @@ function CayThueContent() {
           </li>
         </ul>
 
-        <ul className="mt-4 space-y-1.5 border-t border-slate-100 pt-4 text-[13px] font-semibold leading-relaxed text-slate-800 sm:text-sm">
+        <ul className="mt-4 space-y-1.5 border-t border-[#D4AF37]/20 pt-4 text-[13px] font-semibold leading-relaxed text-[#FFF0D0] sm:text-sm">
           <li>
             🚫 Đang cày mà khách vào acc →{' '}
-            <span className="font-extrabold text-rose-600">
+            <span className="font-extrabold text-[#FFD36C]">
               &ldquo;HỦY ĐƠN KHÔNG HOÀN TIỀN&rdquo;
             </span>
           </li>
           <li>
             🔒 Đang cày mà khách đổi mật khẩu →{' '}
-            <span className="font-extrabold text-rose-600">
+            <span className="font-extrabold text-[#FFD36C]">
               &ldquo;HỦY ĐƠN KHÔNG HOÀN TIỀN&rdquo;
             </span>
           </li>
           <li>
             📌 Đơn bị hủy vì 2 lý do trên sẽ tính là{' '}
-            <span className="font-extrabold text-rose-600">
+            <span className="font-extrabold text-[#FFD36C]">
               &ldquo;HOÀN THÀNH ĐƠN&rdquo;
             </span>
           </li>
           <li>
             ⛔ Acc bị giới hạn 3 tiếng →{' '}
-            <span className="font-extrabold text-rose-600">
+            <span className="font-extrabold text-[#FFD36C]">
               &ldquo;HỦY ĐƠN KHÔNG HOÀN TIỀN&rdquo;
             </span>
           </li>
         </ul>
 
-        <div className="mt-4 border-t border-slate-100 pt-3.5 text-[13px] font-semibold text-slate-800 sm:text-sm">
+        <div className="mt-4 border-t border-[#D4AF37]/20 pt-3.5 text-[13px] font-semibold text-[#FFF0D0] sm:text-sm">
           <div>⏳ Thời gian hoàn thành:</div>
-          <div className="mt-1 text-slate-700">Đơn thông thường: 24–72h</div>
-          <div className="text-slate-700">Đơn To: Sẽ lâu hơn tùy vào đơn</div>
+          <div className="mt-1 text-[#F5E6D3]">Đơn thông thường: 24–72h</div>
+          <div className="text-[#F5E6D3]">Đơn To: Sẽ lâu hơn tùy vào đơn</div>
         </div>
       </div>
 
@@ -227,8 +227,8 @@ function CayThueContent() {
           onClick={() => setSubCat('all')}
           className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
             subCat === 'all'
-              ? 'bg-blue-600 text-white shadow-xs'
-              : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+              ? 'bg-gradient-to-r from-[#A91B25] to-[#6B0F17] border border-[#D4AF37]/50 text-white shadow-xs'
+              : 'border border-[#D4AF37]/30 bg-[#251217] text-[#F5E6D3]/80 hover:bg-[#1B0D12] hover:text-[#FFF0D0]'
           }`}
         >
           Tất cả dịch vụ
@@ -240,8 +240,8 @@ function CayThueContent() {
             onClick={() => setSubCat(sub.id)}
             className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
               subCat === sub.id
-                ? 'bg-blue-600 text-white shadow-xs'
-                : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                ? 'bg-gradient-to-r from-[#A91B25] to-[#6B0F17] border border-[#D4AF37]/50 text-white shadow-xs'
+                : 'border border-[#D4AF37]/30 bg-[#251217] text-[#F5E6D3]/80 hover:bg-[#1B0D12] hover:text-[#FFF0D0]'
             }`}
           >
             {sub.emoji} {sub.label}
@@ -250,8 +250,8 @@ function CayThueContent() {
       </div>
 
       {/* Multi-select quick bar */}
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-blue-200 bg-blue-50/70 px-4 py-3">
-        <div className="text-xs text-slate-700">
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#D4AF37]/40 bg-[#3A161F]/70 px-4 py-3">
+        <div className="text-xs text-[#F5E6D3]">
           {selectedPackages.length === 0 ? (
             <span>
               💡 Mẹo: Tick vào ô <b>Chọn</b> trên các gói bên dưới để gộp nhiều dịch vụ cày thuê cùng lúc.
@@ -259,7 +259,7 @@ function CayThueContent() {
           ) : (
             <span>
               Đã chọn <b className="text-blue-700">{selectedPackages.length} gói</b> • Tổng:{' '}
-              <b className="text-rose-600">{formatVND(selectedTotal)}</b>
+              <b className="text-[#FFD36C]">{formatVND(selectedTotal)}</b>
             </span>
           )}
         </div>
@@ -268,14 +268,14 @@ function CayThueContent() {
             <button
               type="button"
               onClick={() => setSelectedIds([])}
-              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+              className="rounded-lg border border-[#D4AF37]/30 bg-[#251217] px-3 py-1.5 text-xs font-semibold text-[#F5E6D3]/80 hover:bg-[#1B0D12]"
             >
               Bỏ chọn
             </button>
             <button
               type="button"
               onClick={handleAddSelectedToCart}
-              className="rounded-lg bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-blue-700"
+              className="rounded-lg bg-gradient-to-r from-[#A91B25] to-[#6B0F17] border border-[#D4AF37]/50 px-3.5 py-1.5 text-xs font-semibold text-white hover:from-[#C01E29] hover:to-[#7E121B]"
             >
               Thêm {selectedPackages.length} gói vào giỏ & Thanh toán
             </button>
@@ -289,7 +289,7 @@ function CayThueContent() {
           const isChecked = selectedIds.includes(product.id);
           return (
             <div key={product.id} className="relative">
-              <label className="absolute right-2 top-2 z-10 inline-flex cursor-pointer items-center gap-1 rounded-md border border-slate-200 bg-white/95 px-2 py-1 text-[11px] font-semibold text-slate-700 shadow-xs backdrop-blur">
+              <label className="absolute right-2 top-2 z-10 inline-flex cursor-pointer items-center gap-1 rounded-md border border-[#D4AF37]/30 bg-[#251217]/95 px-2 py-1 text-[11px] font-semibold text-[#F5E6D3] shadow-xs backdrop-blur">
                 <input
                   type="checkbox"
                   checked={isChecked}
@@ -307,22 +307,22 @@ function CayThueContent() {
       {/* Quick Booking Form + Safety Rules */}
       <div id="quy-trinh" className="mt-12 grid gap-6 lg:grid-cols-12">
         <div className="glass-card rounded-xl p-6 lg:col-span-7">
-          <h2 className="text-xl font-bold tracking-[-0.02em] text-slate-900">
+          <h2 className="text-xl font-bold tracking-[-0.02em] text-[#FFF0D0]">
             Đặt Nhanh Dịch Vụ Cày Thuê
           </h2>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-[#F5E6D3]/70">
             Nhân viên sẽ liên hệ Zalo/Discord để xác nhận và nhận tài khoản an toàn.
           </p>
 
           <form onSubmit={handleQuickSubmit} className="mt-5 space-y-3.5">
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
+              <label className="mb-1 block text-xs font-semibold text-[#F5E6D3]">
                 Chọn gói dịch vụ
               </label>
               <select
                 value={selectedProductId}
                 onChange={(e) => setSelectedProductId(e.target.value)}
-                className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none"
+                className="h-10 w-full rounded-lg border border-[#D4AF37]/30 bg-[#1B0D12] px-3 text-sm text-[#FFF0D0] focus:border-blue-500 focus:bg-[#251217] focus:outline-none"
               >
                 {products
                   .filter((p) => p.category === 'boosting' || p.requiresAccount)
@@ -336,7 +336,7 @@ function CayThueContent() {
 
             <div className="grid gap-3.5 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-[#F5E6D3]">
                   Họ tên / Biệt danh *
                 </label>
                 <input
@@ -344,11 +344,11 @@ function CayThueContent() {
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
                   placeholder="VD: Minh Quân"
-                  className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-lg border border-[#D4AF37]/30 bg-[#1B0D12] px-3 text-sm text-[#FFF0D0] placeholder:text-slate-400 focus:border-blue-500 focus:bg-[#251217] focus:outline-none"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-[#F5E6D3]">
                   SĐT Zalo / Discord *
                 </label>
                 <input
@@ -356,14 +356,14 @@ function CayThueContent() {
                   value={contact}
                   onChange={(e) => setContact(e.target.value)}
                   placeholder="VD: 0987654321"
-                  className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-lg border border-[#D4AF37]/30 bg-[#1B0D12] px-3 text-sm text-[#FFF0D0] placeholder:text-slate-400 focus:border-blue-500 focus:bg-[#251217] focus:outline-none"
                 />
               </div>
             </div>
 
             <div className="grid gap-3.5 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-[#F5E6D3]">
                   Tên nhân vật (Username Roblox) *
                 </label>
                 <input
@@ -371,7 +371,7 @@ function CayThueContent() {
                   value={robloxUsername}
                   onChange={(e) => setRobloxUsername(e.target.value)}
                   placeholder="VD: ProBloxVN_99"
-                  className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-lg border border-[#D4AF37]/30 bg-[#1B0D12] px-3 text-sm text-[#FFF0D0] placeholder:text-slate-400 focus:border-blue-500 focus:bg-[#251217] focus:outline-none"
                 />
                 <RobloxUserLookup
                   username={robloxUsername}
@@ -379,23 +379,23 @@ function CayThueContent() {
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-[#F5E6D3]">
                   Thanh toán bằng số dư ví
                 </label>
-                <div className="flex h-10 items-center justify-between rounded-lg border border-blue-200 bg-blue-50/70 px-3 text-xs">
+                <div className="flex h-10 items-center justify-between rounded-lg border border-[#D4AF37]/40 bg-[#3A161F]/70 px-3 text-xs">
                   {user ? (
                     <>
-                      <span className="font-semibold text-slate-700">
-                        Ví: <b className="text-rose-600">{formatVND(user.balance)}</b>
+                      <span className="font-semibold text-[#F5E6D3]">
+                        Ví: <b className="text-[#FFD36C]">{formatVND(user.balance)}</b>
                       </span>
-                      <Link href="/nap-the" className="font-bold text-blue-600 underline">
+                      <Link href="/nap-the" className="font-bold text-[#FFD36C] underline">
                         Nạp tiền
                       </Link>
                     </>
                   ) : (
                     <>
-                      <span className="text-slate-600">Chưa đăng nhập</span>
-                      <Link href="/dang-nhap" className="font-bold text-blue-600 underline">
+                      <span className="text-[#F5E6D3]/80">Chưa đăng nhập</span>
+                      <Link href="/dang-nhap" className="font-bold text-[#FFD36C] underline">
                         Đăng nhập
                       </Link>
                     </>
@@ -405,7 +405,7 @@ function CayThueContent() {
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
+              <label className="mb-1 block text-xs font-semibold text-[#F5E6D3]">
                 Ghi chú thêm (Level hiện tại, tộc, yêu cầu đặc biệt...)
               </label>
               <textarea
@@ -413,26 +413,26 @@ function CayThueContent() {
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 placeholder="VD: Đang ở Lv.1520, tộc Shark V3, muốn giữ nguyên trái Buddha..."
-                className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none"
+                className="w-full rounded-lg border border-[#D4AF37]/30 bg-[#1B0D12] px-3 py-2 text-sm text-[#FFF0D0] placeholder:text-slate-400 focus:border-blue-500 focus:bg-[#251217] focus:outline-none"
               />
             </div>
 
             {formError && (
-              <div className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs text-rose-700">
+              <div className="rounded-lg border border-rose-500/40 bg-[#3A1219] px-3.5 py-2 text-xs text-rose-200">
                 {formError}
               </div>
             )}
 
-            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-4">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#D4AF37]/30 pt-4">
               <div>
-                <div className="text-xs text-slate-500">Tổng tiền dự kiến</div>
-                <div className="text-2xl font-extrabold text-rose-600">
+                <div className="text-xs text-[#F5E6D3]/70">Tổng tiền dự kiến</div>
+                <div className="text-2xl font-extrabold text-[#FFD36C]">
                   {selectedProduct ? formatVND(selectedProduct.price) : '0 ₫'}
                 </div>
               </div>
               <button
                 type="submit"
-                className="inline-flex h-11 items-center gap-2 rounded-lg bg-blue-600 px-5 text-sm font-semibold text-white transition hover:bg-blue-700"
+                className="inline-flex h-11 items-center gap-2 rounded-lg bg-gradient-to-r from-[#A91B25] to-[#6B0F17] border border-[#D4AF37]/50 px-5 text-sm font-semibold text-white transition hover:from-[#C01E29] hover:to-[#7E121B]"
               >
                 <span>Gửi đơn đặt cày thuê</span>
                 <ArrowRight className="h-4 w-4" />
@@ -443,11 +443,11 @@ function CayThueContent() {
 
         <div className="space-y-4 lg:col-span-5">
           <div className="glass-card rounded-xl p-6">
-            <h3 className="flex items-center gap-2 text-base font-bold text-slate-900">
+            <h3 className="flex items-center gap-2 text-base font-bold text-[#FFF0D0]">
               <ShieldCheck className="h-5 w-5 text-emerald-600" />
               Cam kết an toàn từ BloxVN
             </h3>
-            <ul className="mt-3.5 space-y-2.5 text-[13px] text-slate-600">
+            <ul className="mt-3.5 space-y-2.5 text-[13px] text-[#F5E6D3]/80">
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
                 <span>Không sử dụng hack/script/phần mềm thứ 3 gây khóa tài khoản.</span>
@@ -467,12 +467,12 @@ function CayThueContent() {
             </ul>
           </div>
 
-          <div className="rounded-xl border border-amber-200 bg-amber-50 p-5">
-            <h3 className="flex items-center gap-2 text-sm font-bold text-amber-800">
+          <div className="rounded-xl border border-[#D4AF37]/45 bg-[#2D2111] p-5">
+            <h3 className="flex items-center gap-2 text-sm font-bold text-[#FFD36C]">
               <AlertTriangle className="h-4 w-4" />
               Lưu ý trước khi giao tài khoản
             </h3>
-            <ul className="mt-2.5 space-y-1.5 text-xs leading-relaxed text-amber-900/90">
+            <ul className="mt-2.5 space-y-1.5 text-xs leading-relaxed text-[#FFF0D0]/90">
               <li>• Hãy bật xác minh Email & Mã PIN cài đặt trên Roblox để bảo vệ thông tin.</li>
               <li>• Không đăng nhập vào tài khoản trong lúc shop đang cày (sẽ bị văng game).</li>
               <li>• Đổi mật khẩu ngay sau khi bạn kiểm tra và xác nhận đơn hàng hoàn tất.</li>
@@ -488,7 +488,7 @@ export default function CayThuePage() {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-[72rem] px-4 py-16 text-center text-slate-500">
+        <div className="mx-auto max-w-[72rem] px-4 py-16 text-center text-[#F5E6D3]/70">
           Đang tải danh sách dịch vụ cày thuê...
         </div>
       }

@@ -32,7 +32,7 @@ export default function LuckyEnvelope() {
           setOpen(true);
           setOpened(false);
         }}
-        className="fixed bottom-20 left-4 z-40 flex items-center gap-2 rounded-full border border-[#D4AF37]/70 bg-gradient-to-r from-[#A91B25] to-[#7A1118] px-3.5 py-2 text-xs font-bold text-[#FFE3A0] shadow-[0_6px_24px_rgba(169,27,37,0.45)] transition hover:scale-105 hover:border-[#FFE3A0] sm:bottom-6 sm:left-6"
+        className="fixed bottom-20 right-3 z-40 flex items-center gap-2 rounded-full border border-[#D4AF37]/80 bg-gradient-to-r from-[#A91B25] to-[#6B0F17] px-3.5 py-2 text-xs font-bold text-[#FFD36C] shadow-[0_6px_24px_rgba(169,27,37,0.5)] transition hover:scale-105 hover:border-[#FFF0D0] lg:bottom-24 lg:right-5"
         aria-label="Mở bao lì xì Tết 2027"
       >
         <span className="inline-block h-3.5 w-2.5 rounded-[2px] border border-[#D4AF37] bg-[#D4AF37]/90" />
