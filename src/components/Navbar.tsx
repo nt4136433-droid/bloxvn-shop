@@ -243,12 +243,16 @@ export default function Navbar() {
               'bg-sky-400 shadow-[0_0_8px_#38bdf8]',
             ];
             const colorClass = colors[i % colors.length];
-            const delay = `${(i % 4) * 0.4}s`;
+            const delay = `${(i % 4) * 0.35}s`;
             return (
-              <div key={i} className="relative flex flex-col items-center">
+              <div
+                key={i}
+                className="relative flex origin-top flex-col items-center animate-[christmas-sway_2.8s_ease-in-out_infinite]"
+                style={{ animationDelay: delay }}
+              >
                 <div className="h-1 w-4 border-b border-emerald-900/40" />
                 <span
-                  className={`-mt-0.5 h-2.5 w-2 rounded-full ${colorClass} animate-pulse`}
+                  className={`-mt-0.5 h-2.5 w-2 rounded-full ${colorClass} animate-[christmas-twinkle_1.4s_ease-in-out_infinite]`}
                   style={{ animationDelay: delay }}
                 />
               </div>
