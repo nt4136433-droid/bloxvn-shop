@@ -140,7 +140,7 @@ export default function Navbar() {
             <div className="hidden items-center gap-2 sm:flex">
               <Link
                 href="/dang-nhap?tab=register"
-                className="relative inline-flex h-9 items-center rounded-lg bg-red-500 px-3.5 text-[13px] font-bold text-white shadow-xs transition hover:bg-red-600"
+                className="relative inline-flex h-9 min-w-[92px] items-center justify-center whitespace-nowrap rounded-lg bg-red-500 px-4 text-[13px] font-bold text-white shadow-xs transition hover:bg-red-600"
               >
                 <span
                   aria-hidden="true"
@@ -150,7 +150,7 @@ export default function Navbar() {
               </Link>
               <Link
                 href="/dang-nhap"
-                className="relative inline-flex h-9 items-center gap-1.5 rounded-lg bg-red-500 px-3.5 text-[13px] font-bold text-white shadow-xs transition hover:bg-red-600"
+                className="relative inline-flex h-9 min-w-[104px] items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-red-500 px-4 text-[13px] font-bold text-white shadow-xs transition hover:bg-red-600"
               >
                 <span
                   aria-hidden="true"
