@@ -155,21 +155,20 @@ export async function POST(request: NextRequest) {
 
     const isTopup = orderId.startsWith('TOPUP-');
 
-    if (!isTopup) {
-      if (!currentUser) {
-        return NextResponse.json(
-          { error: 'Vui lòng đăng nhập để thanh toán bằng số dư ví.' },
-          { status: 401 }
-        );
-      }
-      if (currentUser.balance < total) {
-        return NextResponse.json(
-          {
-            error: `Số dư ví không đủ (hiện có ${currentUser.balance.toLocaleString('vi-VN')} đ). Vui lòng nạp thêm tiền tại mục Nạp thẻ.`,
-          },
-          { status: 400 }
-        );
-      }
+    if (!currentUser) {
+      return NextResponse.json(
+        { error: 'Vui lòng đăng nhập để thực hiện giao dịch.' },
+        { status: 401 }
+      );
+    }
+
+    if (!isTopup && currentUser.balance < total) {
+      return NextResponse.json(
+        {
+          error: `Số dư ví không đủ (hiện có ${currentUser.balance.toLocaleString('vi-VN')} đ). Vui lòng nạp thêm tiền tại mục Nạp thẻ.`,
+        },
+        { status: 400 }
+      );
     }
 
     const created = await prisma.$transaction(async (tx) => {

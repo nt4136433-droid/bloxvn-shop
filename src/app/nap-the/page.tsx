@@ -128,6 +128,26 @@ export default function NapThePage() {
       </div>
 
       {/* Mode Switcher */}
+      {!user ? (
+        <div className="glass-card mt-6 rounded-xl p-8 text-center">
+          <Wallet className="mx-auto h-10 w-10 text-blue-600" />
+          <h2 className="mt-3 text-lg font-bold text-slate-900">
+            Vui lòng đăng nhập để nạp tiền
+          </h2>
+          <p className="mt-1 text-sm text-slate-500">
+            Bạn cần đăng nhập tài khoản để hệ thống cộng tiền trực tiếp vào ví của bạn.
+          </p>
+          <div className="mt-5 flex justify-center gap-3">
+            <Link
+              href="/dang-nhap"
+              className="inline-flex h-10 items-center justify-center rounded-lg bg-blue-600 px-6 text-sm font-semibold text-white transition hover:bg-blue-700"
+            >
+              Đăng nhập ngay
+            </Link>
+          </div>
+        </div>
+      ) : (
+        <>
       <div className="mt-5 grid grid-cols-2 gap-2 rounded-xl bg-slate-200/70 p-1">
         <button
           type="button"
@@ -312,10 +332,12 @@ export default function NapThePage() {
           </div>
 
           <VietQRCard
-            orderId={user ? `NAP-${user.username}` : 'NAP-TIGON'}
+            orderId={`NAP-${user.username}`}
             amount={qrAmount}
           />
         </div>
+      )}
+        </>
       )}
     </div>
   );
