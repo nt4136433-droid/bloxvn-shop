@@ -59,10 +59,12 @@ export default function DangNhapPage() {
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-3.5">
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#F5E6D3]">
+            <label htmlFor="login-username" className="mb-1 block text-xs font-semibold text-[#F5E6D3]">
               Tên đăng nhập *
             </label>
             <input
+              id="login-username"
+              autoComplete="username"
               type="text"
               required
               value={username}
@@ -73,10 +75,12 @@ export default function DangNhapPage() {
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#F5E6D3]">
+            <label htmlFor="login-password" className="mb-1 block text-xs font-semibold text-[#F5E6D3]">
               Mật khẩu *
             </label>
             <input
+              id="login-password"
+              autoComplete="current-password"
               type="password"
               required
               value={password}

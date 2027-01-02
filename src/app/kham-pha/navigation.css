@@ -1,0 +1,45 @@
+/* Match the current Tigon header only. Keep the drawer, account and cart controls. */
+header.sticky > div:has(> nav):has(a[href="/gio-hang"]) {
+  display:flex;flex-wrap:wrap;max-width:78rem;gap:10px 16px;padding-block:10px;
+}
+header.sticky > div:has(> nav) > nav {
+  flex:1 0 100%;order:3;justify-content:center;margin:0;gap:clamp(14px,3vw,42px);
+  padding-top:8px;border-top:1px solid #d4af3726;
+}
+header.sticky > div:has(> nav) > div:has(a[href="/gio-hang"]) {
+  min-width:0;flex-wrap:wrap;justify-content:flex-end;flex:1;
+}
+header.sticky :is(button,a){white-space:nowrap}
+header.sticky a[href="/gio-hang"]{flex:none}
+@media(max-width:850px){header.sticky > div:has(> nav) > div > a[href="/admin"]{display:none}}
+header.sticky > div:has(> nav) :is(a,button):focus-visible,main :is(a,button):focus-visible{
+  outline:2px solid #ffd36c;outline-offset:3px
+}
+@media(max-width:850px){
+  header.sticky > div:has(> nav) > div > button[aria-label*="Ctrl"]{display:none}
+}
+@media(max-width:767px){
+  header.sticky > div:has(> nav) > div > button:not([aria-label]){display:none}
+  header.sticky > div:has(> nav) {padding-inline:12px;gap:6px}
+  header.sticky > div:has(> nav) > div:has(a[href="/gio-hang"]){flex:0 0 auto}
+  header.sticky > div:has(> nav) a[href="/gio-hang"],header.sticky button[aria-label="Mở menu"] {min-height:42px;min-width:42px}
+  body > nav[aria-label*="điện thoại"]{padding-bottom:env(safe-area-inset-bottom)}
+  main input:not([type="checkbox"]):not([type="radio"]),main select,main textarea {font-size:16px}
+  body > div.fixed.bottom-20.left-3,body > button.fixed[aria-label*="lì xì"] {bottom:calc(66px + env(safe-area-inset-bottom))}
+  body > main{padding-bottom:calc(128px + env(safe-area-inset-bottom))}
+}
+@media(max-width:639px){
+  body .tet-petal{display:none}
+}
+@media(min-width:1024px){
+  main [id^="muc-"],main #quy-trinh{scroll-margin-top:170px}
+}
+@media(max-width:1023px){
+  main [id^="muc-"],main #quy-trinh{scroll-margin-top:120px}
+}
+@media(prefers-reduced-motion:reduce){
+ .tet-petal,header .animate-marquee,header [class*="tet-sway"]{animation:none!important}
+ .tet-petal{display:none}
+ header .animate-marquee{white-space:normal;display:block;padding-inline:1rem;text-align:center}
+ header .animate-marquee span:not(:first-child){display:none}
+}

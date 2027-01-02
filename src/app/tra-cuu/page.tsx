@@ -12,9 +12,10 @@ import {
 } from '@/lib/format';
 import VietQRCard from '@/components/VietQRCard';
 import BoostingContactCard from '@/components/BoostingContactCard';
+import OrderResults from './OrderResults';
 
 function TraCuuContent() {
-  const { orders } = useShop();
+  const { orders, ordersState, refreshOrders } = useShop();
   const searchParams = useSearchParams();
   const initialId = searchParams.get('id') || '';
   const initialType = searchParams.get('loai') === 'cay-thue' ? 'boosting' : 'all';
@@ -95,24 +96,22 @@ function TraCuuContent() {
 
       {/* Orders List */}
       <div className="mt-8 space-y-4">
-        <div className="text-xs font-medium text-[#F5E6D3]/70">
-          {query.trim()
-            ? `Tìm thấy ${matchedOrders.length} đơn hàng phù hợp`
-            : `Danh sách đơn hàng gần đây (${orders.length})`}
-        </div>
-
-        {matchedOrders.length === 0 ? (
-          <div className="glass-card rounded-xl py-16 text-center">
-            <PackageCheck className="mx-auto h-10 w-10 text-slate-400" />
-            <h3 className="mt-3 text-base font-bold text-[#FFF0D0]">
-              Không tìm thấy đơn hàng nào
-            </h3>
-            <p className="mt-1 text-xs text-[#F5E6D3]/70">
-              Vui lòng kiểm tra lại mã đơn hoặc SĐT đã dùng khi đặt hàng.
-            </p>
+        {ordersState === 'ready' && (
+          <div className="text-xs font-medium text-[#F5E6D3]/70">
+            {query.trim()
+              ? `Tìm thấy ${matchedOrders.length} đơn hàng phù hợp`
+              : `Danh sách đơn hàng gần đây (${orders.length})`}
           </div>
-        ) : (
-          matchedOrders.map((order) => {
+        )}
+
+        <OrderResults
+          state={
+            ordersState === 'ready'
+              ? { kind: 'ready', rows: matchedOrders }
+              : { kind: ordersState }
+          }
+          onRetry={refreshOrders}
+          renderRows={(rows) => rows.map((order) => {
             const isBoostingOrder = order.items.some((i) => i.category === 'boosting');
             const status = ORDER_STATUS_CONFIG[order.status];
             const displayStatusLabel = isBoostingOrder
@@ -279,8 +278,8 @@ function TraCuuContent() {
                 )}
               </div>
             );
-          })
-        )}
+          })}
+        />
       </div>
     </div>
   );

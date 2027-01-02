@@ -2,7 +2,7 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { AuthUser, CartItem, Order, OrderStatus, Product } from '@/types/shop';
-import { INITIAL_ORDERS, INITIAL_PRODUCTS } from '@/data/products';
+import { INITIAL_PRODUCTS } from '@/data/products';
 
 const CART_STORAGE_KEY = 'bloxvn_cart_v2';
 
@@ -16,6 +16,7 @@ interface ShopContextValue {
   products: Product[];
   cart: CartItem[];
   orders: Order[];
+  ordersState: 'guest' | 'loading' | 'error' | 'ready';
   user: AuthUser | null;
   isHydrated: boolean;
   isLoadingData: boolean;
@@ -57,7 +58,8 @@ function safeReadCart(): CartItem[] {
 export function ShopProvider({ children }: { children: React.ReactNode }) {
   const [products, setProducts] = useState<Product[]>(INITIAL_PRODUCTS);
   const [cart, setCart] = useState<CartItem[]>([]);
-  const [orders, setOrders] = useState<Order[]>(INITIAL_ORDERS);
+  const [orders, setOrders] = useState<Order[]>([]);
+  const [ordersState, setOrdersState] = useState<'guest' | 'loading' | 'error' | 'ready'>('loading');
   const [user, setUser] = useState<AuthUser | null>(null);
   const [isHydrated, setIsHydrated] = useState(false);
   const [isLoadingData, setIsLoadingData] = useState(true);
@@ -90,13 +92,30 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const refreshOrders = useCallback(async () => {
+    setOrdersState('loading');
     try {
       const res = await fetch('/api/orders', { cache: 'no-store' });
-      if (!res.ok) return;
+      if (res.status === 401) {
+        setOrders([]);
+        setOrdersState('guest');
+        return;
+      }
+      if (!res.ok) {
+        setOrders([]);
+        setOrdersState('error');
+        return;
+      }
       const data = (await res.json()) as Order[];
-      if (Array.isArray(data)) setOrders(data);
+      if (Array.isArray(data)) {
+        setOrders(data);
+        setOrdersState('ready');
+      } else {
+        setOrders([]);
+        setOrdersState('error');
+      }
     } catch {
-      // keep existing fallback data
+      setOrders([]);
+      setOrdersState('error');
     }
   }, []);
 
@@ -116,6 +135,8 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
       await fetch('/api/auth/logout', { method: 'POST' });
     } finally {
       setUser(null);
+      setOrders([]);
+      setOrdersState('guest');
       showToast('Đã đăng xuất tài khoản', 'info');
     }
   }, [showToast]);
@@ -322,6 +343,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
         products,
         cart,
         orders,
+        ordersState,
         user,
         isHydrated,
         isLoadingData,

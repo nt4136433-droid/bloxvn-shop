@@ -109,6 +109,12 @@ export default function HomePage() {
                 >
                   <span>3. Gamepass & Trái VV</span>
                 </Link>
+                <Link
+                  href="/kham-pha"
+                  className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-[#FFD36C]/60 bg-[#3A161F]/90 px-4 text-[13px] font-semibold text-[#FFD36C] backdrop-blur transition hover:border-[#FFD36C] hover:bg-[#A91B25]/50"
+                >
+                  <span>Khám phá kho báu</span>
+                </Link>
               </div>
             </div>
 
@@ -156,7 +162,7 @@ export default function HomePage() {
           },
           {
             icon: Headphones,
-            title: 'Hỗ trợ Zalo 24/7',
+            title: 'Liên hệ hỗ trợ',
             desc: 'Nếu có thắc mắc, vui lòng liên hệ ngay!',
             color: 'text-[#FFD36C] bg-[#A91B25]/35 border border-[#D4AF37]/40',
           },
@@ -405,7 +411,7 @@ export default function HomePage() {
       {/* Bottom Intro Box */}
       <section className="glass-card rounded-xl p-6 text-center sm:p-8">
         <h3 className="text-base font-bold uppercase tracking-wide text-[#FFD36C] sm:text-lg">
-          🏮 Tigon Shop — Xuân Đinh Mùi 2027 — Giao Dịch Tự Động 24/7 🧨
+          🏮 Tigon Shop — Xuân Đinh Mùi 2027 — Liên Hệ Hỗ Trợ 🧨
         </h3>
         <p className="mx-auto mt-2.5 max-w-3xl text-[14px] leading-relaxed text-slate-500">
           Chuyên cung cấp full dịch vụ <b>Cày thuê</b> ({formatVND(9000)} →{' '}

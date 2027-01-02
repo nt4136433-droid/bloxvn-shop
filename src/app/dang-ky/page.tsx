@@ -61,10 +61,12 @@ export default function DangKyPage() {
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-3.5">
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#F5E6D3]">
+            <label htmlFor="register-username" className="mb-1 block text-xs font-semibold text-[#F5E6D3]">
               Tên đăng nhập *
             </label>
             <input
+              id="register-username"
+              autoComplete="username"
               type="text"
               required
               value={username}
@@ -75,10 +77,12 @@ export default function DangKyPage() {
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#F5E6D3]">
+            <label htmlFor="register-display-name" className="mb-1 block text-xs font-semibold text-[#F5E6D3]">
               Tên hiển thị
             </label>
             <input
+              id="register-display-name"
+              autoComplete="name"
               type="text"
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
@@ -88,10 +92,12 @@ export default function DangKyPage() {
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#F5E6D3]">
+            <label htmlFor="register-contact" className="mb-1 block text-xs font-semibold text-[#F5E6D3]">
               SĐT Zalo / Discord (tùy chọn)
             </label>
             <input
+              id="register-contact"
+              autoComplete="tel"
               type="text"
               value={contact}
               onChange={(e) => setContact(e.target.value)}
@@ -101,10 +107,12 @@ export default function DangKyPage() {
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#F5E6D3]">
+            <label htmlFor="register-password" className="mb-1 block text-xs font-semibold text-[#F5E6D3]">
               Mật khẩu *
             </label>
             <input
+              id="register-password"
+              autoComplete="new-password"
               type="password"
               required
               value={password}
