@@ -71,18 +71,23 @@ export default function AdminPage() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState(EMPTY_PRODUCT_FORM);
 
+  const purchaseOrders = useMemo(
+    () => orders.filter((o) => !o.id.toUpperCase().startsWith('TOPUP')),
+    [orders]
+  );
+
   const stats = useMemo(() => {
-    const completedRevenue = orders
+    const completedRevenue = purchaseOrders
       .filter((o) => o.status === 'completed')
       .reduce((sum, o) => sum + o.total, 0);
-    const pendingCount = orders.filter((o) => o.status === 'pending').length;
+    const pendingCount = purchaseOrders.filter((o) => o.status === 'pending').length;
     return {
       completedRevenue,
-      totalOrders: orders.length,
+      totalOrders: purchaseOrders.length,
       pendingCount,
       totalProducts: products.length,
     };
-  }, [orders, products]);
+  }, [purchaseOrders, products]);
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -294,7 +299,7 @@ export default function AdminPage() {
                 : 'border border-[#D4AF37]/30 bg-[#251217] text-[#F5E6D3]/80 hover:bg-[#1B0D12]'
             }`}
           >
-            Quản lý Đơn hàng ({orders.length})
+            Quản lý Đơn hàng ({purchaseOrders.length})
           </button>
           <button
             type="button"
@@ -349,7 +354,7 @@ export default function AdminPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
-              {orders.map((order) => {
+              {purchaseOrders.map((order) => {
                 const selectStyle =
                   order.status === 'completed'
                     ? 'border-emerald-500/40 bg-[#1D2B1F] text-emerald-700'

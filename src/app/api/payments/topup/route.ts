@@ -5,7 +5,7 @@ import { getCurrentUser } from '@/lib/auth';
 
 const MIN_TOPUP = 10000;
 const MAX_TOPUP = 50000000;
-const TOPUP_EXPIRE_MINUTES = 30;
+const TOPUP_EXPIRE_MINUTES = 15;
 
 function generateTopupCode(): string {
   const num = crypto.randomInt(100000000, 999999999);
@@ -34,13 +34,52 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const now = new Date();
+
+    // 1. Tự động đánh dấu hết hạn cho các đơn nạp TOPUP chưa thanh toán đã quá 15 phút của user này
+    await prisma.order.updateMany({
+      where: {
+        userId: currentUser.id,
+        id: { startsWith: 'TOPUP' },
+        paymentStatus: 'unpaid',
+        status: 'pending',
+        expiresAt: { lt: now },
+      },
+      data: {
+        status: 'cancelled',
+      },
+    });
+
+    // 2. Tái sử dụng đơn nạp chưa hết hạn cùng mệnh giá của cùng user (tránh tạo rác 5 đơn trùng)
+    const reusable = await prisma.order.findFirst({
+      where: {
+        userId: currentUser.id,
+        id: { startsWith: 'TOPUP' },
+        total: amount,
+        paymentStatus: 'unpaid',
+        status: 'pending',
+        expiresAt: { gt: now },
+      },
+      orderBy: { createdAt: 'desc' },
+    });
+
+    if (reusable) {
+      return NextResponse.json({
+        orderId: reusable.id,
+        paymentCode: reusable.paymentCode || reusable.id,
+        amount: reusable.total,
+        expiresAt: reusable.expiresAt,
+        reused: true,
+      });
+    }
+
     let paymentCode = generateTopupCode();
     const exists = await prisma.order.findUnique({ where: { id: paymentCode } });
     if (exists) {
       paymentCode = generateTopupCode();
     }
 
-    const expiresAt = new Date(Date.now() + TOPUP_EXPIRE_MINUTES * 60 * 1000);
+    const expiresAt = new Date(now.getTime() + TOPUP_EXPIRE_MINUTES * 60 * 1000);
 
     const created = await prisma.order.create({
       data: {
