@@ -59,6 +59,10 @@ model Order {
   subtotal       Int
   total          Int
   status         String      @default("pending")
+  paymentCode    String?     @unique
+  paymentStatus  String      @default("unpaid")
+  paidAt         DateTime?
+  expiresAt      DateTime?
   createdAt      DateTime    @default(now())
   updatedAt      DateTime    @updatedAt
   items          OrderItem[]
@@ -93,4 +97,22 @@ model TransactionLog {
   createdAt     DateTime @default(now())
 
   user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+}
+
+model SepayTransaction {
+  id              String   @id @default(cuid())
+  sepayId         Int      @unique
+  gateway         String?
+  transactionDate String?
+  accountNumber   String?
+  transferType    String
+  transferAmount  Int
+  code            String?
+  content         String
+  referenceCode   String?
+  orderId         String?
+  matchStatus     String   @default("unmatched")
+  note            String?
+  rawPayload      String
+  createdAt       DateTime @default(now())
 }

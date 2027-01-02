@@ -1,17 +1,18 @@
 export const VIETQR_CONFIG = {
-  bankId: process.env.NEXT_PUBLIC_VIETQR_BANK_ID || 'ICB',
-  bankName: process.env.NEXT_PUBLIC_VIETQR_BANK_NAME || 'VietinBank',
+  bankId: process.env.NEXT_PUBLIC_VIETQR_BANK_ID || 'VPB',
+  bankName: process.env.NEXT_PUBLIC_VIETQR_BANK_NAME || 'VPBank',
   accountNo: process.env.NEXT_PUBLIC_VIETQR_ACCOUNT_NO || '',
-  accountName: process.env.NEXT_PUBLIC_VIETQR_ACCOUNT_NAME || 'SHOP TIGON',
+  accountName: process.env.NEXT_PUBLIC_VIETQR_ACCOUNT_NAME || 'TIGON SHOP',
 };
 
 /**
- * Tạo URL ảnh VietQR tự động theo số tiền và mã đơn hàng.
- * Tham khảo định dạng chính thức của https://vietqr.io
+ * Tạo URL ảnh VietQR động qua SePay (https://qr.sepay.vn/img) theo số tiền và mã đơn hàng.
+ * Tham khảo: https://docs.sepay.vn/tao-qr-code-vietqr-dong.html
  */
-export function buildVietQRUrl(amount: number, orderId: string): string {
+export function buildVietQRUrl(amount: number, paymentCode: string): string {
   const safeAmount = Math.max(0, Math.round(amount));
-  const memo = encodeURIComponent(`BLOXVN ${orderId}`);
-  const accountName = encodeURIComponent(VIETQR_CONFIG.accountName);
-  return `https://img.vietqr.io/image/${VIETQR_CONFIG.bankId}-${VIETQR_CONFIG.accountNo}-compact2.png?amount=${safeAmount}&addInfo=${memo}&accountName=${accountName}`;
+  const des = encodeURIComponent(paymentCode);
+  const acc = encodeURIComponent(VIETQR_CONFIG.accountNo);
+  const bank = encodeURIComponent(VIETQR_CONFIG.bankId);
+  return `https://qr.sepay.vn/img?acc=${acc}&bank=${bank}&amount=${safeAmount}&des=${des}`;
 }
