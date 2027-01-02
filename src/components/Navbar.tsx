@@ -175,7 +175,7 @@ export default function Navbar() {
           ) : (
             <div className="hidden items-center gap-2 sm:flex">
               <Link
-                href="/dang-nhap?tab=register"
+                href="/dang-ky"
                 className="relative inline-flex h-9 min-w-[92px] items-center justify-center whitespace-nowrap rounded-lg border border-[#FFD36C]/60 bg-gradient-to-r from-[#A91B25] to-[#6B0F17] px-4 text-[13px] font-bold text-[#FFF0D0] shadow-xs transition hover:border-[#FFD36C] hover:from-[#C01E29] hover:to-[#7E121B]"
               >
                 <span>Đăng ký</span>
