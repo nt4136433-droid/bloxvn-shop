@@ -52,12 +52,26 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const sepayId = Number(payload.id);
-    if (!Number.isInteger(sepayId) || sepayId <= 0) {
+    const rawId = payload.id as unknown;
+    const hasValidIdType =
+      typeof rawId === 'number' ||
+      (typeof rawId === 'string' && rawId.trim() !== '');
+    const sepayId = hasValidIdType ? Number(rawId) : NaN;
+    if (!Number.isInteger(sepayId) || sepayId < 0) {
       return NextResponse.json(
         { success: false, error: 'Invalid SePay transaction id' },
         { status: 400 }
       );
+    }
+
+    // SePay "Gửi thử (Test)" gửi payload mẫu có id = 0 (đã qua xác thực HMAC-SHA256).
+    // Trả 200 để xác nhận kết nối thành công nhưng KHÔNG lưu giao dịch giả, KHÔNG cộng tiền hay xác nhận đơn.
+    if (sepayId === 0) {
+      return NextResponse.json({
+        success: true,
+        test: true,
+        message: 'Test webhook verified (no balance or order modified).',
+      });
     }
 
     const transferType = String(payload.transferType || '').toLowerCase();
