@@ -1,6 +1,7 @@
 import crypto from 'crypto';
 
 export interface SepayConfig {
+  webhookApiKey: string;
   webhookSecret: string;
   bankAccount: string;
   bankCode: string;
@@ -8,10 +9,11 @@ export interface SepayConfig {
 }
 
 /**
- * Lấy cấu hình ngân hàng chính thức & SePay webhook secret từ biến môi trường.
+ * Lấy cấu hình ngân hàng chính thức & SePay webhook credentials từ biến môi trường.
  */
 export function getSepayConfig(): SepayConfig {
   return {
+    webhookApiKey: process.env.SEPAY_WEBHOOK_API_KEY || '',
     webhookSecret: process.env.SEPAY_WEBHOOK_SECRET || '',
     bankAccount:
       process.env.SEPAY_BANK_ACCOUNT ||
@@ -26,6 +28,35 @@ export function getSepayConfig(): SepayConfig {
       process.env.NEXT_PUBLIC_VIETQR_ACCOUNT_NAME ||
       'TIGON SHOP',
   };
+}
+
+/**
+ * Xác thực header Authorization theo chuẩn SePay: `Apikey YOUR_API_KEY`.
+ * So sánh bằng timing-safe comparison để chống timing attack.
+ */
+export function verifySepayApiKey(
+  authorizationHeader: string | null,
+  expectedApiKey: string
+): { valid: boolean; reason?: string } {
+  if (!expectedApiKey) {
+    return { valid: false, reason: 'missing_api_key_config' };
+  }
+  if (!authorizationHeader) {
+    return { valid: false, reason: 'missing_authorization_header' };
+  }
+  const match = authorizationHeader.trim().match(/^Apikey\s+(.+)$/i);
+  if (!match) {
+    return { valid: false, reason: 'invalid_authorization_format' };
+  }
+  const providedBuf = Buffer.from(match[1].trim(), 'utf8');
+  const expectedBuf = Buffer.from(expectedApiKey.trim(), 'utf8');
+  if (
+    providedBuf.length !== expectedBuf.length ||
+    !crypto.timingSafeEqual(providedBuf, expectedBuf)
+  ) {
+    return { valid: false, reason: 'invalid_api_key' };
+  }
+  return { valid: true };
 }
 
 /**

@@ -5,6 +5,7 @@ import {
   getSepayConfig,
   isLegacyNapCode,
   normalizePaymentCode,
+  verifySepayApiKey,
   verifySepaySignature,
 } from '@/lib/sepay';
 
@@ -23,22 +24,36 @@ interface SepayWebhookPayload {
 
 export async function POST(request: NextRequest) {
   try {
-    // 1. Đọc raw body TRƯỚC khi parse JSON để xác thực HMAC-SHA256 chính xác
+    // 1. Đọc raw body TRƯỚC khi parse JSON.
+    // Hỗ trợ chuyển đổi an toàn: ưu tiên API Key (`Authorization: Apikey ...`),
+    // dự phòng HMAC-SHA256 cũ nếu request gửi kèm chữ ký.
     const rawBody = await request.text();
+    const authHeader = request.headers.get('authorization');
     const signatureHeader = request.headers.get('x-sepay-signature');
     const timestampHeader = request.headers.get('x-sepay-timestamp');
     const cfg = getSepayConfig();
 
-    const verification = verifySepaySignature({
-      rawBody,
-      signatureHeader,
-      timestampHeader,
-      secret: cfg.webhookSecret,
-    });
+    const apiKeyCheck = authHeader
+      ? verifySepayApiKey(authHeader, cfg.webhookApiKey)
+      : { valid: false, reason: 'no_auth_header' };
 
-    if (!verification.valid) {
+    const hmacCheck =
+      !apiKeyCheck.valid && signatureHeader && timestampHeader
+        ? verifySepaySignature({
+            rawBody,
+            signatureHeader,
+            timestampHeader,
+            secret: cfg.webhookSecret,
+          })
+        : { valid: false, reason: 'no_hmac_headers' };
+
+    if (!apiKeyCheck.valid && !hmacCheck.valid) {
       return NextResponse.json(
-        { success: false, error: 'Invalid webhook signature', reason: verification.reason },
+        {
+          success: false,
+          error: 'Unauthorized webhook request',
+          reason: authHeader ? apiKeyCheck.reason : hmacCheck.reason,
+        },
         { status: 401 }
       );
     }
