@@ -3,6 +3,8 @@ import { prisma } from '@/lib/prisma';
 import {
   extractPaymentCode,
   getSepayConfig,
+  isLegacyNapCode,
+  normalizePaymentCode,
   verifySepaySignature,
 } from '@/lib/sepay';
 
@@ -133,20 +135,27 @@ export async function POST(request: NextRequest) {
 
     // 4. Tìm đơn hàng khớp mã thanh toán & xử lý nguyên tử trong transaction
     const result = await prisma.$transaction(async (tx) => {
-      const order = extractedCode
-        ? await tx.order.findFirst({
-            where: {
-              OR: [
-                { paymentCode: extractedCode },
-                { id: { equals: extractedCode, mode: 'insensitive' } },
-              ],
-            },
-            include: { items: true },
-          })
-        : null;
+      const legacyNap = isLegacyNapCode(extractedCode);
 
-      let matchStatus = 'wrong_content';
-      let note = 'Không tìm thấy mã đơn hàng khớp trong nội dung chuyển khoản.';
+      // Không tự cộng tiền với mã NAP{username} cũ — lưu lại để Admin đối soát thủ công
+      const order =
+        extractedCode && !legacyNap
+          ? await tx.order.findFirst({
+              where: {
+                OR: [
+                  { paymentCode: extractedCode },
+                  { paymentCode: normalizePaymentCode(extractedCode) },
+                  { id: { equals: extractedCode, mode: 'insensitive' } },
+                ],
+              },
+              include: { items: true },
+            })
+          : null;
+
+      let matchStatus = legacyNap ? 'unmatched' : 'wrong_content';
+      let note = legacyNap
+        ? `Phát hiện nội dung nạp cũ (${extractedCode}) — cần Admin đối soát thủ công trước khi cộng tiền.`
+        : 'Không tìm thấy mã đơn hàng khớp trong nội dung chuyển khoản.';
 
       if (order) {
         const isExpired =
@@ -167,7 +176,7 @@ export async function POST(request: NextRequest) {
               : `Thừa tiền: nhận ${transferAmount}đ / cần ${order.total}đ.`;
         } else {
           // Cập nhật nguyên tử có điều kiện để chống double-processing đồng thời
-          const isTopup = order.id.startsWith('TOPUP-');
+          const isTopup = /^TOPUP/i.test(order.id);
           const claim = await tx.order.updateMany({
             where: {
               id: order.id,

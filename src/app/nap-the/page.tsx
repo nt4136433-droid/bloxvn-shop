@@ -25,7 +25,7 @@ const TELCOS = [
 const DENOMINATIONS = [10000, 20000, 50000, 100000, 200000, 500000];
 
 export default function NapThePage() {
-  const { user, showToast } = useShop();
+  const { user, refreshUser, showToast } = useShop();
 
   const [mode, setMode] = useState<'card' | 'vietqr'>('card');
   const [telco, setTelco] = useState('VIETTEL');
@@ -37,7 +37,43 @@ export default function NapThePage() {
   const [error, setError] = useState('');
   const [createdTopupId, setCreatedTopupId] = useState<string | null>(null);
 
-  const [qrAmount, setQrAmount] = useState(100000);
+  const [qrAmount, setQrAmount] = useState(10000);
+  const [qrOrder, setQrOrder] = useState<{
+    paymentCode: string;
+    amount: number;
+    expiresAt: string;
+  } | null>(null);
+  const [qrCreating, setQrCreating] = useState(false);
+  const [qrError, setQrError] = useState('');
+  const [qrPaid, setQrPaid] = useState(false);
+
+  const handleCreateQrTopup = async () => {
+    setQrError('');
+    setQrPaid(false);
+    setQrCreating(true);
+    try {
+      const res = await fetch('/api/payments/topup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ amount: qrAmount }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setQrError(data.error || 'Không thể tạo mã nạp tiền lúc này.');
+        return;
+      }
+      setQrOrder({
+        paymentCode: data.paymentCode,
+        amount: data.amount,
+        expiresAt: data.expiresAt,
+      });
+      showToast(`Đã tạo mã nạp tiền ${data.paymentCode}!`);
+    } catch {
+      setQrError('Lỗi kết nối máy chủ.');
+    } finally {
+      setQrCreating(false);
+    }
+  };
 
   const handleCardSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -318,11 +354,15 @@ export default function NapThePage() {
                 <button
                   key={val}
                   type="button"
-                  onClick={() => setQrAmount(val)}
+                  onClick={() => {
+                    setQrAmount(val);
+                    setQrOrder(null);
+                    setQrPaid(false);
+                  }}
                   className={`rounded-xl border py-2 text-xs font-bold transition ${
                     qrAmount === val
-                      ? 'border-blue-500 bg-gradient-to-r from-[#A91B25] to-[#6B0F17] border border-[#D4AF37]/50 text-white'
-                      : 'border-[#D4AF37]/30 bg-white text-[#FFF0D0] hover:bg-[#1B0D12]'
+                      ? 'bg-gradient-to-r from-[#A91B25] to-[#6B0F17] border-[#FFD36C] text-[#FFD36C]'
+                      : 'border-[#D4AF37]/30 bg-[#1B0D12] text-[#FFF0D0] hover:border-[#D4AF37]'
                   }`}
                 >
                   {formatVND(val)}
@@ -331,10 +371,47 @@ export default function NapThePage() {
             </div>
           </div>
 
-          <VietQRCard
-            orderId={`NAP-${user.username}`}
-            amount={qrAmount}
-          />
+          {qrError && (
+            <div className="rounded-xl border border-rose-500/40 bg-[#3A1219] p-3 text-xs text-rose-200">
+              {qrError}
+            </div>
+          )}
+
+          {qrPaid && (
+            <div className="flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-950/60 p-4 text-xs font-semibold text-emerald-200">
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
+              <span>
+                Nạp tiền thành công! Số dư ví của bạn đã được hệ thống cập nhật tự động.
+              </span>
+            </div>
+          )}
+
+          {!qrOrder ? (
+            <button
+              type="button"
+              onClick={handleCreateQrTopup}
+              disabled={qrCreating}
+              className="flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#FFD36C]/60 bg-gradient-to-r from-[#A91B25] to-[#6B0F17] text-sm font-bold text-[#FFF0D0] transition hover:from-[#C01E29] hover:to-[#7E121B] disabled:opacity-60"
+            >
+              <QrCode className="h-4 w-4 text-[#FFD36C]" />
+              <span>
+                {qrCreating
+                  ? 'Đang tạo mã nạp tiền...'
+                  : `Tạo mã QR nạp ${formatVND(qrAmount)}`}
+              </span>
+            </button>
+          ) : (
+            <VietQRCard
+              orderId={qrOrder.paymentCode}
+              amount={qrOrder.amount}
+              enablePolling={true}
+              onPaid={() => {
+                setQrPaid(true);
+                refreshUser();
+                showToast(`Đã cộng ${formatVND(qrOrder.amount)} vào ví thành công!`);
+              }}
+            />
+          )}
         </div>
       )}
         </>

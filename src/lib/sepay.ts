@@ -61,7 +61,6 @@ export function verifySepaySignature(params: {
     return { valid: false, reason: 'invalid_timestamp' };
   }
 
-  // Hỗ trợ timestamp tính bằng giây (Unix epoch) hoặc mili-giây
   const tsMs = tsNum < 1e12 ? tsNum * 1000 : tsNum;
   const skewSec = Math.abs(nowMs - tsMs) / 1000;
   if (skewSec > maxSkewSeconds) {
@@ -102,21 +101,56 @@ export function verifySepaySignature(params: {
 }
 
 /**
+ * Chuẩn hóa mã thanh toán (chỉ giữ chữ in hoa & số để chống ngân hàng lược bỏ dấu '-' hoặc khoảng trắng).
+ */
+export function normalizePaymentCode(code: string): string {
+  return code.toUpperCase().replace(/[^A-Z0-9]/g, '');
+}
+
+/**
+ * Nhận diện nội dung nạp kiểu cũ NAP{username} (chỉ dùng để đối soát, KHÔNG tự động cộng tiền).
+ */
+export function isLegacyNapCode(code: string | null): boolean {
+  return Boolean(code && /^NAP[A-Z0-9_]{2,}$/i.test(code));
+}
+
+/**
  * Trích xuất mã thanh toán duy nhất từ nội dung chuyển khoản hoặc trường `code` của SePay.
+ * Hỗ trợ cả trường hợp ngân hàng bỏ dấu gạch ngang (VD: TOPUP123456789, TOPUP-123456, TG123456, NAPusername cũ).
  */
 export function extractPaymentCode(
   content: string,
   explicitCode?: string | null
 ): string | null {
   if (explicitCode && explicitCode.trim()) {
-    return explicitCode.trim().toUpperCase();
+    return normalizePaymentCode(explicitCode.trim());
   }
   const upper = content.toUpperCase();
-  const match = upper.match(
-    /\b(TOPUP-\d+|TG-\d+|BLX-\d+|TIGON\s+[A-Z0-9-]+|TG\d{4,12}|BLX\d{4,12})\b/
+  const compact = upper.replace(/[-_\s]+/g, ' ');
+
+  // 1. Ưu tiên mã nạp mới / mã đơn hàng chuẩn (chỉ chữ và số hoặc có gạch ngang)
+  const orderMatch = upper.match(
+    /\b(TOPUP-?\d{6,12}|TG-?\d{4,12}|BLX-?\d{4,12})\b/
   );
-  if (!match) return null;
-  return match[1].replace(/^TIGON\s+/, '').trim();
+  if (orderMatch) {
+    return normalizePaymentCode(orderMatch[1]);
+  }
+
+  // 2. Fallback: tìm chuỗi không có ranh giới từ (ngân hàng ghép liền chữ/số)
+  const gluedMatch = compact
+    .replace(/\s+/g, '')
+    .match(/(TOPUP\d{6,12}|TG\d{4,12}|BLX\d{4,12})/);
+  if (gluedMatch) {
+    return normalizePaymentCode(gluedMatch[1]);
+  }
+
+  // 3. Nhận diện mã NAP cũ (CHỈ để lưu đối soát cho Admin, không tự cộng tiền)
+  const legacyMatch = upper.match(/\b(NAP-?[A-Z0-9_]{2,})\b/);
+  if (legacyMatch) {
+    return legacyMatch[1].replace(/-/g, '').trim();
+  }
+
+  return null;
 }
 
 /**
