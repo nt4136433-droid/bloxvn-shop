@@ -59,6 +59,54 @@ export default function SepayAdminPanel() {
   const [statusFilter, setStatusFilter] = useState('all');
   const [dateFilter, setDateFilter] = useState('');
 
+  // Manual reconciliation state
+  const [recOpen, setRecOpen] = useState(false);
+  const [recUsername, setRecUsername] = useState('');
+  const [recAmount, setRecAmount] = useState('');
+  const [recRef, setRecRef] = useState('');
+  const [recOrderId, setRecOrderId] = useState('');
+  const [recNote, setRecNote] = useState('');
+  const [recSubmitting, setRecSubmitting] = useState(false);
+  const [recMessage, setRecMessage] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
+
+  const handleManualReconcile = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setRecMessage(null);
+    setRecSubmitting(true);
+    try {
+      const res = await fetch('/api/admin/sepay/reconcile', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: recUsername,
+          amount: Number(recAmount),
+          bankReference: recRef,
+          orderId: recOrderId || undefined,
+          note: recNote || undefined,
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        setRecMessage({ type: 'err', text: json.error || 'Đối soát thất bại.' });
+        return;
+      }
+      setRecMessage({
+        type: 'ok',
+        text: `Đã đối soát & cộng tiền cho ${json.username}. Số dư mới: ${formatVND(json.balanceAfter)}`,
+      });
+      setRecUsername('');
+      setRecAmount('');
+      setRecRef('');
+      setRecOrderId('');
+      setRecNote('');
+      load();
+    } catch {
+      setRecMessage({ type: 'err', text: 'Lỗi kết nối máy chủ.' });
+    } finally {
+      setRecSubmitting(false);
+    }
+  };
+
   const load = async () => {
     setLoading(true);
     setError('');
@@ -136,15 +184,96 @@ export default function SepayAdminPanel() {
         <h2 className="text-base font-bold text-[#FFF0D0]">
           Quản Lý Thanh Toán SePay (VietinBank)
         </h2>
-        <button
-          type="button"
-          onClick={load}
-          className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#D4AF37]/40 bg-[#251217] px-3 text-xs font-semibold text-[#FFD36C] hover:border-[#FFD36C]"
-        >
-          <RefreshCw className="h-3.5 w-3.5" />
-          Làm mới
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setRecOpen((v) => !v)}
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#FFD36C]/60 bg-gradient-to-r from-[#A91B25] to-[#6B0F17] px-3 text-xs font-semibold text-[#FFF0D0] hover:from-[#C01E29] hover:to-[#7E121B]"
+          >
+            {recOpen ? 'Đóng form đối soát' : 'Đối soát thủ công'}
+          </button>
+          <button
+            type="button"
+            onClick={load}
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#D4AF37]/40 bg-[#251217] px-3 text-xs font-semibold text-[#FFD36C] hover:border-[#FFD36C]"
+          >
+            <RefreshCw className="h-3.5 w-3.5" />
+            Làm mới
+          </button>
+        </div>
       </div>
+
+      {recOpen && (
+        <form
+          onSubmit={handleManualReconcile}
+          className="glass-card space-y-3 rounded-xl border border-[#FFD36C]/40 p-4"
+        >
+          <div className="text-xs font-bold text-[#FFD36C]">
+            Xác nhận thủ công giao dịch ngân hàng bị thiếu webhook (chỉ Admin)
+          </div>
+          <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+            <input
+              type="text"
+              required
+              value={recUsername}
+              onChange={(e) => setRecUsername(e.target.value)}
+              placeholder="Tên tài khoản khách *"
+              className="h-9 rounded-lg border border-[#D4AF37]/30 bg-[#1B0D12] px-3 text-xs text-[#FFF0D0] placeholder:text-[#F5E6D3]/45 focus:border-[#FFD36C] focus:outline-none"
+            />
+            <input
+              type="number"
+              required
+              min={1000}
+              value={recAmount}
+              onChange={(e) => setRecAmount(e.target.value)}
+              placeholder="Số tiền (VNĐ) *"
+              className="h-9 rounded-lg border border-[#D4AF37]/30 bg-[#1B0D12] px-3 text-xs text-[#FFF0D0] placeholder:text-[#F5E6D3]/45 focus:border-[#FFD36C] focus:outline-none"
+            />
+            <input
+              type="text"
+              required
+              value={recRef}
+              onChange={(e) => setRecRef(e.target.value)}
+              placeholder="Mã tham chiếu NH (bắt buộc) *"
+              className="h-9 rounded-lg border border-[#D4AF37]/30 bg-[#1B0D12] px-3 text-xs text-[#FFF0D0] placeholder:text-[#F5E6D3]/45 focus:border-[#FFD36C] focus:outline-none"
+            />
+            <input
+              type="text"
+              value={recOrderId}
+              onChange={(e) => setRecOrderId(e.target.value)}
+              placeholder="Mã đơn hàng (tùy chọn)"
+              className="h-9 rounded-lg border border-[#D4AF37]/30 bg-[#1B0D12] px-3 text-xs text-[#FFF0D0] placeholder:text-[#F5E6D3]/45 focus:border-[#FFD36C] focus:outline-none"
+            />
+            <input
+              type="text"
+              value={recNote}
+              onChange={(e) => setRecNote(e.target.value)}
+              placeholder="Ghi chú đối soát"
+              className="h-9 rounded-lg border border-[#D4AF37]/30 bg-[#1B0D12] px-3 text-xs text-[#FFF0D0] placeholder:text-[#F5E6D3]/45 focus:border-[#FFD36C] focus:outline-none sm:col-span-2"
+            />
+          </div>
+          {recMessage && (
+            <div
+              className={`rounded-lg border px-3 py-2 text-xs ${
+                recMessage.type === 'ok'
+                  ? 'border-emerald-500/40 bg-emerald-950/60 text-emerald-200'
+                  : 'border-rose-500/40 bg-[#3A1219] text-rose-200'
+              }`}
+            >
+              {recMessage.text}
+            </div>
+          )}
+          <div className="flex justify-end">
+            <button
+              type="submit"
+              disabled={recSubmitting}
+              className="inline-flex h-9 items-center rounded-lg border border-[#FFD36C]/60 bg-gradient-to-r from-[#A91B25] to-[#6B0F17] px-4 text-xs font-bold text-[#FFF0D0] hover:from-[#C01E29] hover:to-[#7E121B] disabled:opacity-60"
+            >
+              {recSubmitting ? 'Đang xử lý...' : 'Xác nhận & Cộng số dư'}
+            </button>
+          </div>
+        </form>
+      )}
 
       {/* Summary Cards */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
