@@ -25,9 +25,6 @@ interface VietQRCardProps {
 type PaymentUiState = 'waiting' | 'paid' | 'expired' | 'support';
 
 interface BankDisplayConfig {
-  mode: 'production' | 'test';
-  isTest: boolean;
-  orderPrefix: string;
   bankCode: string;
   bankAccount: string;
   accountName: string;
@@ -44,9 +41,6 @@ export default function VietQRCard({
   const [imgError, setImgError] = useState(false);
   const [paymentState, setPaymentState] = useState<PaymentUiState>('waiting');
   const [bankConfig, setBankConfig] = useState<BankDisplayConfig>({
-    mode: 'production',
-    isTest: false,
-    orderPrefix: '',
     bankCode: VIETQR_CONFIG.bankId,
     bankAccount: VIETQR_CONFIG.accountNo,
     accountName: VIETQR_CONFIG.accountName,
@@ -67,10 +61,7 @@ export default function VietQRCard({
     };
   }, []);
 
-  const transferMemo =
-    bankConfig.isTest && !orderId.startsWith('TEST-')
-      ? `${bankConfig.orderPrefix}${orderId}`
-      : orderId;
+  const transferMemo = orderId;
 
   const qrUrl = `https://qr.sepay.vn/img?acc=${encodeURIComponent(
     bankConfig.bankAccount
@@ -122,11 +113,6 @@ export default function VietQRCard({
     >
       {/* QR Image (nền trắng để app ngân hàng quét chuẩn) */}
       <div className="flex flex-col items-center justify-center rounded-xl border border-[#D4AF37]/40 bg-white p-3 text-center shadow-sm">
-        {bankConfig.isTest && (
-          <span className="mb-2 rounded-md bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">
-            CHẾ ĐỘ THỬ NGHIỆM (ADMIN)
-          </span>
-        )}
         {!imgError && bankConfig.bankAccount ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img

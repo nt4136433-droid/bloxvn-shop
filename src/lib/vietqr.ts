@@ -1,6 +1,6 @@
 export const VIETQR_CONFIG = {
-  bankId: process.env.NEXT_PUBLIC_VIETQR_BANK_ID || 'VPB',
-  bankName: process.env.NEXT_PUBLIC_VIETQR_BANK_NAME || 'VPBank',
+  bankId: process.env.NEXT_PUBLIC_VIETQR_BANK_ID || 'ICB',
+  bankName: process.env.NEXT_PUBLIC_VIETQR_BANK_NAME || 'VietinBank',
   accountNo: process.env.NEXT_PUBLIC_VIETQR_ACCOUNT_NO || '',
   accountName: process.env.NEXT_PUBLIC_VIETQR_ACCOUNT_NAME || 'TIGON SHOP',
 };

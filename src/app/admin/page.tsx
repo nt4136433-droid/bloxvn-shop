@@ -27,6 +27,7 @@ import {
   ProductCategory,
   ProductRarity,
 } from '@/types/shop';
+import SepayAdminPanel from '@/components/admin/SepayAdminPanel';
 
 const DEMO_ADMIN_PASSWORD = 'admin';
 
@@ -64,7 +65,7 @@ export default function AdminPage() {
   const [authed, setAuthed] = useState(false);
   const [password, setPassword] = useState('');
   const [authError, setAuthError] = useState('');
-  const [activeTab, setActiveTab] = useState<'orders' | 'products'>('orders');
+  const [activeTab, setActiveTab] = useState<'orders' | 'products' | 'sepay'>('orders');
 
   const [showModal, setShowModal] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -306,6 +307,17 @@ export default function AdminPage() {
           >
             Quản lý Sản phẩm ({products.length})
           </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('sepay')}
+            className={`rounded-lg px-4 py-2 text-xs font-semibold transition ${
+              activeTab === 'sepay'
+                ? 'bg-gradient-to-r from-[#A91B25] to-[#6B0F17] border border-[#D4AF37]/50 text-white'
+                : 'border border-[#D4AF37]/30 bg-[#251217] text-[#F5E6D3]/80 hover:bg-[#1B0D12]'
+            }`}
+          >
+            Thanh toán SePay
+          </button>
         </div>
 
         {activeTab === 'products' && (
@@ -321,6 +333,8 @@ export default function AdminPage() {
       </div>
 
       {/* Orders Table */}
+      {activeTab === 'sepay' && <SepayAdminPanel />}
+
       {activeTab === 'orders' && (
         <div className="glass-card mt-5 overflow-x-auto rounded-xl">
           <table className="w-full min-w-[820px] text-left text-sm">

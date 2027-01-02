@@ -1,48 +1,17 @@
 import crypto from 'crypto';
 
-export type SepayMode = 'production' | 'test';
-
 export interface SepayConfig {
-  mode: SepayMode;
-  isTest: boolean;
-  orderPrefix: string;
   webhookSecret: string;
   bankAccount: string;
   bankCode: string;
   accountName: string;
 }
 
-export function getSepayMode(): SepayMode {
-  return process.env.SEPAY_MODE?.trim().toLowerCase() === 'test'
-    ? 'test'
-    : 'production';
-}
-
 /**
- * Lấy cấu hình ngân hàng & webhook theo chế độ.
- * - `production`: Giữ nguyên cấu hình tài khoản ngân hàng chính thức.
- * - `test`: Dùng bộ biến SEPAY_TEST_* riêng biệt, không ghi đè cấu hình chính thức.
+ * Lấy cấu hình ngân hàng chính thức & SePay webhook secret từ biến môi trường.
  */
-export function getSepayConfig(modeOverride?: SepayMode): SepayConfig {
-  const mode = modeOverride ?? getSepayMode();
-  const isTest = mode === 'test';
-
-  if (isTest) {
-    return {
-      mode: 'test',
-      isTest: true,
-      orderPrefix: 'TEST-',
-      webhookSecret: process.env.SEPAY_TEST_WEBHOOK_SECRET || '',
-      bankAccount: process.env.SEPAY_TEST_BANK_ACCOUNT || '',
-      bankCode: process.env.SEPAY_TEST_BANK_CODE || 'VPB',
-      accountName: process.env.SEPAY_TEST_ACCOUNT_NAME || 'TIGON SHOP TEST',
-    };
-  }
-
+export function getSepayConfig(): SepayConfig {
   return {
-    mode: 'production',
-    isTest: false,
-    orderPrefix: '',
     webhookSecret: process.env.SEPAY_WEBHOOK_SECRET || '',
     bankAccount:
       process.env.SEPAY_BANK_ACCOUNT ||
@@ -51,7 +20,7 @@ export function getSepayConfig(modeOverride?: SepayMode): SepayConfig {
     bankCode:
       process.env.SEPAY_BANK_CODE ||
       process.env.NEXT_PUBLIC_VIETQR_BANK_ID ||
-      'VPB',
+      'ICB',
     accountName:
       process.env.SEPAY_ACCOUNT_NAME ||
       process.env.NEXT_PUBLIC_VIETQR_ACCOUNT_NAME ||
@@ -144,7 +113,7 @@ export function extractPaymentCode(
   }
   const upper = content.toUpperCase();
   const match = upper.match(
-    /\b(TEST-TOPUP-\d+|TEST-TG-\d+|TOPUP-\d+|TG-\d+|BLX-\d+|TIGON\s+[A-Z0-9-]+|TG\d{4,12}|BLX\d{4,12})\b/
+    /\b(TOPUP-\d+|TG-\d+|BLX-\d+|TIGON\s+[A-Z0-9-]+|TG\d{4,12}|BLX\d{4,12})\b/
   );
   if (!match) return null;
   return match[1].replace(/^TIGON\s+/, '').trim();
@@ -161,7 +130,7 @@ export function buildSepayQRUrl(params: {
 }): string {
   const cfg = getSepayConfig();
   const acc = encodeURIComponent(params.bankAccount || cfg.bankAccount);
-  const bank = encodeURIComponent(params.bankCode || cfg.bankCode || 'VPB');
+  const bank = encodeURIComponent(params.bankCode || cfg.bankCode || 'ICB');
   const amount = Math.max(0, Math.round(params.amount));
   const des = encodeURIComponent(params.paymentCode);
   return `https://qr.sepay.vn/img?acc=${acc}&bank=${bank}&amount=${amount}&des=${des}`;
