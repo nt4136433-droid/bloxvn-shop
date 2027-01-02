@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { PackageCheck, ShoppingCart } from 'lucide-react';
+import { Clock, PackageCheck, ShoppingCart } from 'lucide-react';
 import { Product } from '@/types/shop';
 import {
   CATEGORY_LABELS,
@@ -67,6 +67,7 @@ export default function ProductCard({ product }: ProductCardProps) {
               <img
                 src={fruitImageUrl}
                 alt={product.name}
+                loading="lazy"
                 className="mx-auto block h-full w-full object-contain object-center"
               />
             </div>
@@ -132,6 +133,18 @@ export default function ProductCard({ product }: ProductCardProps) {
             >
               {product.stock}
             </b>
+          </span>
+        </div>
+
+        {/* Delivery time indicator distinguishing Gamepass, Physical Fruit & Boosting */}
+        <div className="mb-2 inline-flex items-center gap-1 rounded-full border border-[#D4AF37]/20 bg-[#1B0D12] px-2 py-0.5 text-[10.5px] font-medium text-[#D4AF37]">
+          <Clock className="h-3 w-3 shrink-0" />
+          <span>
+            {product.category === 'gamepass'
+              ? 'Gift 5 - 15 phút'
+              : product.category === 'physical-fruit'
+              ? 'Trade 5 - 15 phút'
+              : product.deliveryTime}
           </span>
         </div>
 

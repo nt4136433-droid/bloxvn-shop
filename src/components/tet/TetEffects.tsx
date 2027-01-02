@@ -87,7 +87,7 @@ export default function TetEffects() {
         </svg>
 
         {/* Hanging Red Lantern */}
-        <div className="flex flex-col items-center animate-[christmas-sway_3.6s_ease-in-out_infinite] origin-top">
+        <div className="flex flex-col items-center animate-[tet-sway_3.6s_ease-in-out_infinite] origin-top">
           <div className="h-5 w-0.5 bg-[#D4AF37]" />
           <div className="flex h-12 w-9 items-center justify-center rounded-full border border-[#FFD36C] bg-gradient-to-b from-[#C81E2B] to-[#7A1118] text-[9px] font-black text-[#FFD36C] shadow-[0_0_16px_rgba(169,27,37,0.65)]">
             PHÚC
@@ -124,7 +124,7 @@ export default function TetEffects() {
         </svg>
 
         <div
-          className="flex flex-col items-center animate-[christmas-sway_3.6s_ease-in-out_infinite] origin-top"
+          className="flex flex-col items-center animate-[tet-sway_3.6s_ease-in-out_infinite] origin-top"
           style={{ animationDelay: '0.6s' }}
         >
           <div className="h-5 w-0.5 bg-[#D4AF37]" />

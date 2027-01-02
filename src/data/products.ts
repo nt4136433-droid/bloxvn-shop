@@ -10,7 +10,7 @@ import {
 export const CATEGORY_LIST: CategoryMeta[] = [
   { id: 'all', label: 'Tất cả', description: 'Toàn bộ sản phẩm & dịch vụ Blox Fruits' },
   { id: 'boosting', label: 'Cày Thuê', description: 'Full bảng giá cày thuê 9 danh mục' },
-  { id: 'physical-fruit', label: 'Trái Vật Lý', description: 'Full 41 trái ác quỷ trong Blox Fruits' },
+  { id: 'physical-fruit', label: 'Trái Vật Lý', description: 'Các trái ác quỷ vật lý trong Blox Fruits' },
   { id: 'gamepass', label: 'Gamepass & Trái VV', description: 'Gamepass & Trái Ác Quỷ Vĩnh Viễn' },
 ];
 

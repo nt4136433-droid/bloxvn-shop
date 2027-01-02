@@ -18,7 +18,7 @@ import { ProductRarity } from '@/types/shop';
 import TetCountdown from '@/components/tet/TetCountdown';
 
 const FRUIT_RARITY_TABS: { id: ProductRarity | 'all'; label: string }[] = [
-  { id: 'all', label: 'Tất cả (42)' },
+  { id: 'all', label: 'Tất cả' },
   { id: 'mythical', label: 'Mythical' },
   { id: 'legendary', label: 'Legendary' },
   { id: 'rare', label: 'Rare' },
@@ -27,7 +27,7 @@ const FRUIT_RARITY_TABS: { id: ProductRarity | 'all'; label: string }[] = [
 ];
 
 export default function HomePage() {
-  const { products } = useShop();
+  const { products, isHydrated } = useShop();
   const [fruitRarity, setFruitRarity] = useState<ProductRarity | 'all'>('all');
 
   // Mục 1: Cày Thuê (riêng biệt — 9 nhóm theo bảng giá menu)
@@ -36,20 +36,29 @@ export default function HomePage() {
     [products]
   );
 
-  // Mục 2: Trái Vật Lý (chỉ hiện các trái còn hàng stock > 0)
+  // Mục 2: Trái Vật Lý (đếm thực tế từ dữ liệu)
+  const allPhysicalFruits = useMemo(
+    () => products.filter((p) => p.category === 'physical-fruit'),
+    [products]
+  );
+  const inStockPhysicalFruits = useMemo(
+    () => allPhysicalFruits.filter((p) => p.stock > 0),
+    [allPhysicalFruits]
+  );
   const physicalFruits = useMemo(() => {
-    const all = products.filter(
-      (p) => p.category === 'physical-fruit' && p.stock > 0
-    );
-    if (fruitRarity === 'all') return all;
-    return all.filter((p) => p.rarity === fruitRarity);
-  }, [products, fruitRarity]);
+    if (fruitRarity === 'all') return inStockPhysicalFruits;
+    return inStockPhysicalFruits.filter((p) => p.rarity === fruitRarity);
+  }, [inStockPhysicalFruits, fruitRarity]);
 
   // Mục 3: Gamepass & Trái Vĩnh Viễn (riêng biệt)
   const gamepassProducts = useMemo(
     () => products.filter((p) => p.category === 'gamepass'),
     [products]
   );
+
+  // Giới hạn số thẻ trên trang chủ để gọn gàng, tốc độ tải nhanh
+  const featuredFruits = physicalFruits.slice(0, 8);
+  const featuredGamepass = gamepassProducts.slice(0, 8);
 
   return (
     <div className="mx-auto max-w-[72rem] space-y-12 px-4 py-5 sm:px-6 sm:py-6">
@@ -71,7 +80,7 @@ export default function HomePage() {
                 </h1>
                 <p className="mt-3 text-sm leading-relaxed text-[#F5E6D3]/85 sm:text-[15px]">
                   Chia rõ 3 mục riêng biệt: <b className="text-[#FFD36C]">Cày thuê</b> đúng bảng giá menu,{' '}
-                  <b className="text-[#FFD36C]">Trái vật lý</b> đủ full 41 trái trong Blox Fruits và{' '}
+                  <b className="text-[#FFD36C]">Trái vật lý</b> ({allPhysicalFruits.length} trái trong kho) và{' '}
                   <b className="text-[#FFD36C]">Gamepass & Trái VV</b> giao Gift siêu tốc qua ví!
                 </p>
               </div>
@@ -256,15 +265,15 @@ export default function HomePage() {
       </section>
 
       {/* =================================================
-          MỤC 2: TRÁI VẬT LÝ (FULL 41 TRÁI BLOX FRUITS)
+          MỤC 2: TRÁI VẬT LÝ (LẤY SỐ LƯỢNG THỰC TẾ)
           ================================================= */}
       <section id="muc-trai-vat-ly" className="scroll-mt-20">
         <div className="mb-5 text-center">
           <h2 className="text-[clamp(1.25rem,2vw,1.625rem)] font-bold tracking-[-0.02em] text-[#FFF0D0]">
-            Trái Vật Lý (Full Tất Cả Trái Blox Fruits)
+            Trái Vật Lý ({inStockPhysicalFruits.length}/{allPhysicalFruits.length} trái đang còn hàng)
           </h2>
           <p className="mt-1.5 text-[14px] text-[#F5E6D3]/70">
-            Đủ 41 trái từ Common đến Mythical — giao trực tiếp qua bàn Trade tại Sea 2 / Sea 3.
+            Giao trực tiếp qua bàn Trade tại Sea 2 / Sea 3 • Thời gian giao: 5 – 15 phút.
           </p>
         </div>
 
@@ -280,23 +289,43 @@ export default function HomePage() {
                   : 'border border-[#D4AF37]/30 bg-[#251217] text-[#F5E6D3]/80 hover:border-[#D4AF37] hover:text-[#FFF0D0]'
               }`}
             >
-              {tab.label}
+              {tab.id === 'all' ? `Tất cả (${inStockPhysicalFruits.length})` : tab.label}
             </button>
           ))}
         </div>
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-          {physicalFruits.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
+        {!isHydrated ? (
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+            {Array.from({ length: 4 }).map((_, i) => (
+              <div
+                key={i}
+                className="h-72 animate-pulse rounded-xl border border-[#D4AF37]/20 bg-[#251217]"
+              />
+            ))}
+          </div>
+        ) : featuredFruits.length === 0 ? (
+          <div className="glass-card rounded-xl py-10 text-center">
+            <p className="text-sm font-semibold text-[#FFF0D0]">
+              Hiện tại chưa có trái vật lý nào còn hàng trong mục này.
+            </p>
+            <p className="mt-1 text-xs text-[#F5E6D3]/70">
+              Vui lòng quay lại sau hoặc liên hệ hỗ trợ để đặt trước.
+            </p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+            {featuredFruits.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        )}
 
         <div className="mt-5 text-center">
           <Link
             href="/vat-pham?cat=physical-fruit"
             className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#D4AF37]/45 bg-[#251217] px-4 text-[13px] font-semibold text-[#FFF0D0] transition hover:border-[#FFD36C] hover:text-[#FFD36C]"
           >
-            <span>Xem toàn bộ Trái vật lý ({products.filter((p) => p.category === 'physical-fruit').length} trái)</span>
+            <span>Xem toàn bộ Trái vật lý ({allPhysicalFruits.length} trái)</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
@@ -311,12 +340,12 @@ export default function HomePage() {
             Gamepass & Trái Vĩnh Viễn (Trái VV)
           </h2>
           <p className="mt-1.5 text-[14px] text-[#F5E6D3]/70">
-            Gift trực tiếp bằng Robux sạch vào tài khoản Roblox — không cần đưa mật khẩu.
+            Gift trực tiếp bằng Robux sạch vào tài khoản Roblox — không cần mật khẩu • 5 – 15 phút.
           </p>
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-          {gamepassProducts.map((product) => (
+          {featuredGamepass.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
@@ -329,6 +358,47 @@ export default function HomePage() {
             <span>Xem tất cả Gamepass & Trái VV ({gamepassProducts.length})</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
+        </div>
+      </section>
+
+      {/* Hướng dẫn mua hàng 3 bước */}
+      <section className="glass-card rounded-2xl p-6 sm:p-8">
+        <h3 className="mb-5 text-center text-base font-bold uppercase tracking-wide text-[#FFD36C] sm:text-lg">
+          Hướng Dẫn Mua Hàng Tại Tigon Shop
+        </h3>
+        <div className="grid gap-4 sm:grid-cols-3">
+          {[
+            {
+              step: '01',
+              title: 'Đăng nhập & Nạp ví',
+              desc: 'Đăng ký tài khoản và nạp tiền qua thẻ cào hoặc VietQR để cộng số dư vào ví.',
+            },
+            {
+              step: '02',
+              title: 'Chọn sản phẩm / gói cày',
+              desc: 'Chọn Trái Vật Lý, Gamepass hoặc dịch vụ Cày Thuê và điền chính xác tên Roblox.',
+            },
+            {
+              step: '03',
+              title: 'Nhận hàng & Theo dõi',
+              desc: 'Thanh toán tự động bằng ví và theo dõi tiến trình trực tiếp tại mục Tra cứu.',
+            },
+          ].map((s) => (
+            <div
+              key={s.step}
+              className="rounded-xl border border-[#D4AF37]/25 bg-[#1B0D12] p-4 text-center"
+            >
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-r from-[#A91B25] to-[#6B0F17] text-xs font-black text-[#FFD36C] ring-1 ring-[#D4AF37]/50">
+                {s.step}
+              </span>
+              <div className="mt-2.5 text-sm font-bold text-[#FFF0D0]">
+                {s.title}
+              </div>
+              <p className="mt-1 text-xs leading-relaxed text-[#F5E6D3]/70">
+                {s.desc}
+              </p>
+            </div>
+          ))}
         </div>
       </section>
 

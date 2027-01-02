@@ -282,12 +282,12 @@ export default function Navbar() {
             return (
               <div
                 key={i}
-                className="relative flex origin-top flex-col items-center animate-[christmas-sway_2.8s_ease-in-out_infinite]"
+                className="relative flex origin-top flex-col items-center animate-[tet-sway_2.8s_ease-in-out_infinite]"
                 style={{ animationDelay: delay }}
               >
                 <div className="h-1 w-4 border-b border-emerald-900/40" />
                 <span
-                  className={`-mt-0.5 h-2.5 w-2 rounded-full ${colorClass} animate-[christmas-twinkle_1.4s_ease-in-out_infinite]`}
+                  className={`-mt-0.5 h-2.5 w-2 rounded-full ${colorClass} animate-[tet-twinkle_1.4s_ease-in-out_infinite]`}
                   style={{ animationDelay: delay }}
                 />
               </div>

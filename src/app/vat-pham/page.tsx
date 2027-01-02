@@ -9,7 +9,7 @@ import ProductCard from '@/components/ProductCard';
 import { ProductCategory, ProductRarity } from '@/types/shop';
 
 function ProductsContent() {
-  const { products } = useShop();
+  const { products, isHydrated } = useShop();
   const searchParams = useSearchParams();
   const initialCat = (searchParams.get('cat') as ProductCategory | 'all') || 'all';
   const initialQuery = searchParams.get('q') || '';
@@ -17,6 +17,7 @@ function ProductsContent() {
   const [category, setCategory] = useState<ProductCategory | 'all'>(initialCat);
   const [gamepassSub, setGamepassSub] = useState<'all' | 'gp' | 'perm'>('all');
   const [rarity, setRarity] = useState<ProductRarity | 'all'>('all');
+  const [stockFilter, setStockFilter] = useState<'all' | 'in_stock' | 'out_of_stock'>('all');
   const [query, setQuery] = useState(initialQuery);
   const [sortBy, setSortBy] = useState<'popular' | 'price_asc' | 'price_desc'>('popular');
 
@@ -29,8 +30,9 @@ function ProductsContent() {
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     let list = products.filter((item) => {
-      if (item.category === 'physical-fruit' && item.stock <= 0) return false;
       if (category !== 'all' && item.category !== category) return false;
+      if (stockFilter === 'in_stock' && item.stock <= 0) return false;
+      if (stockFilter === 'out_of_stock' && item.stock > 0) return false;
       if (category === 'gamepass' && gamepassSub !== 'all') {
         if (gamepassSub === 'gp' && !item.id.startsWith('gp-')) return false;
         if (gamepassSub === 'perm' && !item.id.startsWith('perm-')) return false;
@@ -51,12 +53,13 @@ function ProductsContent() {
       list = [...list].sort((a, b) => b.soldCount - a.soldCount);
     }
     return list;
-  }, [products, category, gamepassSub, rarity, query, sortBy]);
+  }, [products, category, gamepassSub, rarity, stockFilter, query, sortBy]);
 
   const resetFilters = () => {
     setCategory('all');
     setGamepassSub('all');
     setRarity('all');
+    setStockFilter('all');
     setQuery('');
     setSortBy('popular');
   };
@@ -69,7 +72,7 @@ function ProductsContent() {
           {category === 'gamepass'
             ? 'Kho Gamepass & Trái Vĩnh Viễn'
             : category === 'physical-fruit'
-            ? 'Trái Vật Lý (Full 41 Trái Blox Fruits)'
+            ? `Trái Vật Lý (${products.filter((p) => p.category === 'physical-fruit').length} Trái Blox Fruits)`
             : category === 'boosting'
             ? 'Dịch Vụ Cày Thuê Blox Fruits'
             : 'Kho Vật Phẩm & Dịch Vụ Blox Fruits'}
@@ -159,8 +162,22 @@ function ProductsContent() {
               {cat.label}
             </button>
           ))}
-          <span className="ml-auto text-xs text-[#F5E6D3]/70">
-            Hiển thị <strong className="text-[#FFD36C]">{filtered.length}</strong> sản phẩm
+          <span className="ml-auto flex flex-wrap items-center gap-2 text-xs text-[#F5E6D3]/70">
+            <select
+              value={stockFilter}
+              onChange={(e) =>
+                setStockFilter(e.target.value as 'all' | 'in_stock' | 'out_of_stock')
+              }
+              aria-label="Lọc theo trạng thái tồn kho"
+              className="rounded-lg border border-[#D4AF37]/30 bg-[#1B0D12] px-2 py-1 text-xs text-[#FFF0D0] focus:border-[#FFD36C] focus:outline-none"
+            >
+              <option value="all">Tất cả kho</option>
+              <option value="in_stock">Chỉ còn hàng</option>
+              <option value="out_of_stock">Hết hàng</option>
+            </select>
+            <span>
+              Hiển thị <strong className="text-[#FFD36C]">{filtered.length}</strong> sản phẩm
+            </span>
           </span>
         </div>
 
@@ -190,7 +207,16 @@ function ProductsContent() {
       </div>
 
       {/* Product Grid */}
-      {filtered.length === 0 ? (
+      {!isHydrated ? (
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          {Array.from({ length: 8 }).map((_, i) => (
+            <div
+              key={i}
+              className="h-72 animate-pulse rounded-xl border border-[#D4AF37]/20 bg-[#251217]"
+            />
+          ))}
+        </div>
+      ) : filtered.length === 0 ? (
         <div className="glass-card rounded-xl py-16 text-center">
           <div className="text-4xl">🔍</div>
           <h3 className="mt-3 text-base font-bold text-[#FFF0D0]">

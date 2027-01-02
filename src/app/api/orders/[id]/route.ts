@@ -1,11 +1,20 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { serializeOrder } from '@/lib/serializers';
+import { getCurrentUser } from '@/lib/auth';
 
 type RouteContext = { params: Promise<{ id: string }> };
 
 export async function GET(_request: NextRequest, context: RouteContext) {
   try {
+    const currentUser = await getCurrentUser();
+    if (!currentUser) {
+      return NextResponse.json(
+        { error: 'Vui lòng đăng nhập để xem đơn hàng.' },
+        { status: 401 }
+      );
+    }
+
     const { id } = await context.params;
     const order = await prisma.order.findUnique({
       where: { id },
@@ -17,6 +26,16 @@ export async function GET(_request: NextRequest, context: RouteContext) {
         { status: 404 }
       );
     }
+
+    const isPrivileged =
+      currentUser.role === 'admin' || currentUser.role === 'staff';
+    if (!isPrivileged && order.userId !== currentUser.id) {
+      return NextResponse.json(
+        { error: 'Bạn không có quyền xem đơn hàng này.' },
+        { status: 403 }
+      );
+    }
+
     return NextResponse.json(serializeOrder(order));
   } catch (error) {
     console.error('GET /api/orders/[id] error:', error);
@@ -29,6 +48,14 @@ export async function GET(_request: NextRequest, context: RouteContext) {
 
 export async function PATCH(request: NextRequest, context: RouteContext) {
   try {
+    const currentUser = await getCurrentUser();
+    if (!currentUser) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+    if (currentUser.role !== 'admin' && currentUser.role !== 'staff') {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+    }
+
     const { id } = await context.params;
     const body = await request.json();
     const allowed = ['pending', 'processing', 'completed', 'cancelled'];
@@ -48,29 +75,45 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
     }
 
     const updated = await prisma.$transaction(async (tx) => {
-      const order = await tx.order.update({
+      if (
+        id.startsWith('TOPUP-') &&
+        body.status === 'completed' &&
+        existing.userId
+      ) {
+        if (currentUser.role !== 'admin') {
+          throw new Error('ONLY_ADMIN_TOPUP');
+        }
+        const claim = await tx.order.updateMany({
+          where: { id, status: { not: 'completed' } },
+          data: { status: 'completed' },
+        });
+        if (claim.count > 0) {
+          await tx.user.update({
+            where: { id: existing.userId },
+            data: { balance: { increment: existing.total } },
+          });
+        }
+        return tx.order.findUniqueOrThrow({
+          where: { id },
+          include: { items: true },
+        });
+      }
+
+      return tx.order.update({
         where: { id },
         data: { status: body.status },
         include: { items: true },
       });
-
-      if (
-        id.startsWith('TOPUP-') &&
-        existing.status !== 'completed' &&
-        body.status === 'completed' &&
-        existing.userId
-      ) {
-        await tx.user.update({
-          where: { id: existing.userId },
-          data: { balance: { increment: existing.total } },
-        });
-      }
-
-      return order;
     });
 
     return NextResponse.json(serializeOrder(updated));
   } catch (error) {
+    if (error instanceof Error && error.message === 'ONLY_ADMIN_TOPUP') {
+      return NextResponse.json(
+        { error: 'Chỉ Admin mới có quyền duyệt đơn nạp tiền.' },
+        { status: 403 }
+      );
+    }
     console.error('PATCH /api/orders/[id] error:', error);
     return NextResponse.json(
       { error: 'Không thể cập nhật đơn hàng' },
@@ -81,6 +124,14 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
 
 export async function DELETE(_request: NextRequest, context: RouteContext) {
   try {
+    const currentUser = await getCurrentUser();
+    if (!currentUser) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+    if (currentUser.role !== 'admin') {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+    }
+
     const { id } = await context.params;
     await prisma.order.delete({ where: { id } });
     return NextResponse.json({ ok: true, id });

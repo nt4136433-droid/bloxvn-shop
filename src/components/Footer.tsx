@@ -39,7 +39,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/vat-pham?cat=physical-fruit" className="transition hover:text-[#FFD36C]">
-                  Trái vật lý (Full 41 trái)
+                  Trái vật lý Blox Fruits
                 </Link>
               </li>
               <li>

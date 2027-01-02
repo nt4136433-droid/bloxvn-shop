@@ -160,7 +160,7 @@ body {
   background: rgba(212, 175, 55, 0.65);
 }
 
-@keyframes christmas-sway {
+@keyframes tet-sway {
   0%, 100% {
     transform: rotate(-6deg);
   }
@@ -169,7 +169,7 @@ body {
   }
 }
 
-@keyframes christmas-twinkle {
+@keyframes tet-twinkle {
   0%, 100% {
     opacity: 0.55;
     transform: scale(0.9);

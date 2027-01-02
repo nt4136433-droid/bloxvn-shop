@@ -90,18 +90,18 @@ export default function QuickSearchModal() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-slate-900/50 px-4 pt-16 backdrop-blur-xs sm:pt-24"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/70 px-4 pt-16 backdrop-blur-xs sm:pt-24"
       role="dialog"
       aria-modal="true"
       aria-label="Tìm kiếm nhanh sản phẩm"
       onClick={() => setOpen(false)}
     >
       <div
-        className="w-full max-w-xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
+        className="w-full max-w-xl overflow-hidden rounded-2xl border border-[#D4AF37]/50 bg-[#251217] shadow-[0_20px_50px_rgba(0,0,0,0.7)]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-2.5 border-b border-slate-200 px-4 py-3">
-          <Search className="h-4 w-4 shrink-0 text-blue-600" />
+        <div className="flex items-center gap-2.5 border-b border-[#D4AF37]/25 px-4 py-3">
+          <Search className="h-4 w-4 shrink-0 text-[#FFD36C]" />
           <input
             ref={inputRef}
             type="text"
@@ -112,12 +112,12 @@ export default function QuickSearchModal() {
             }}
             onKeyDown={handleKeyDown}
             placeholder="Tìm nhanh Trái Ác Quỷ, Gamepass, Cày thuê..."
-            className="flex-1 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
+            className="flex-1 bg-transparent text-sm text-[#FFF0D0] placeholder:text-[#F5E6D3]/45 focus:outline-none"
           />
           <button
             type="button"
             onClick={() => setOpen(false)}
-            className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+            className="rounded-md p-1 text-[#D4AF37]/70 hover:bg-[#3A161F] hover:text-[#FFD36C]"
             aria-label="Đóng tìm kiếm"
           >
             <X className="h-4 w-4" />
@@ -126,7 +126,7 @@ export default function QuickSearchModal() {
 
         <div className="max-h-80 overflow-y-auto p-2">
           {results.length === 0 ? (
-            <div className="py-10 text-center text-xs text-slate-500">
+            <div className="py-10 text-center text-xs text-[#F5E6D3]/70">
               Không tìm thấy sản phẩm phù hợp với &ldquo;{query}&rdquo;.
             </div>
           ) : (
@@ -139,33 +139,33 @@ export default function QuickSearchModal() {
                   onMouseEnter={() => setActiveIndex(idx)}
                   onClick={() => goTo(`/san-pham/${item.id}`)}
                   className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition ${
-                    isSelected ? 'bg-blue-50' : 'hover:bg-slate-50'
+                    isSelected ? 'bg-[#3A161F] ring-1 ring-[#D4AF37]/40' : 'hover:bg-[#1B0D12]'
                   }`}
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-lg">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#D4AF37]/30 bg-[#1B0D12] text-lg">
                     {item.emoji}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-sm font-semibold text-slate-900">
+                    <div className="truncate text-sm font-semibold text-[#FFF0D0]">
                       {item.name}
                     </div>
-                    <div className="text-[11px] text-slate-500">
+                    <div className="text-[11px] text-[#F5E6D3]/65">
                       {CATEGORY_LABELS[item.category]} • {item.deliveryTime}
                     </div>
                   </div>
-                  <span className="text-xs font-bold text-rose-600">
+                  <span className="text-xs font-extrabold text-[#FFD36C]">
                     {formatVND(item.price)}
                   </span>
-                  <ArrowRight className="h-3.5 w-3.5 text-slate-400" />
+                  <ArrowRight className="h-3.5 w-3.5 text-[#D4AF37]/70" />
                 </button>
               );
             })
           )}
         </div>
 
-        <div className="flex items-center justify-between border-t border-slate-100 bg-slate-50 px-4 py-2 text-[11px] text-slate-500">
+        <div className="flex items-center justify-between border-t border-[#D4AF37]/20 bg-[#1B0D12] px-4 py-2 text-[11px] text-[#F5E6D3]/65">
           <span className="inline-flex items-center gap-1">
-            <Command className="h-3 w-3" /> K hoặc / để mở nhanh
+            <Command className="h-3 w-3 text-[#D4AF37]" /> K hoặc / để mở nhanh
           </span>
           <span>↑↓ chọn • Enter mở • Esc đóng</span>
         </div>
