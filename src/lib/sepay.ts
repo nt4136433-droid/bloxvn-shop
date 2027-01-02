@@ -101,10 +101,26 @@ export function verifySepaySignature(params: {
 }
 
 /**
+ * Gắn tiền tố bắt buộc `SEVQR ` cho tài khoản VietinBank cá nhân theo tài liệu SePay.
+ * Không thêm trùng nếu mã đã có sẵn `SEVQR`.
+ */
+export function formatSePayMemo(paymentCode: string): string {
+  const cleaned = paymentCode
+    .trim()
+    .toUpperCase()
+    .replace(/^SEVQR\s*/i, '')
+    .trim();
+  return `SEVQR ${cleaned}`;
+}
+
+/**
  * Chuẩn hóa mã thanh toán (chỉ giữ chữ in hoa & số để chống ngân hàng lược bỏ dấu '-' hoặc khoảng trắng).
  */
 export function normalizePaymentCode(code: string): string {
-  return code.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  return code
+    .toUpperCase()
+    .replace(/^SEVQR\s*/i, '')
+    .replace(/[^A-Z0-9]/g, '');
 }
 
 /**
@@ -166,6 +182,6 @@ export function buildSepayQRUrl(params: {
   const acc = encodeURIComponent(params.bankAccount || cfg.bankAccount);
   const bank = encodeURIComponent(params.bankCode || cfg.bankCode || 'ICB');
   const amount = Math.max(0, Math.round(params.amount));
-  const des = encodeURIComponent(params.paymentCode);
+  const des = encodeURIComponent(formatSePayMemo(params.paymentCode));
   return `https://qr.sepay.vn/img?acc=${acc}&bank=${bank}&amount=${amount}&des=${des}`;
 }

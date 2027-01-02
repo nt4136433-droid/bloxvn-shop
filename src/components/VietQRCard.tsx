@@ -11,7 +11,7 @@ import {
   AlertTriangle,
   Headphones,
 } from 'lucide-react';
-import { buildVietQRUrl, VIETQR_CONFIG } from '@/lib/vietqr';
+import { formatVietinBankSePayMemo, VIETQR_CONFIG } from '@/lib/vietqr';
 import { formatVND } from '@/lib/format';
 
 interface VietQRCardProps {
@@ -61,7 +61,7 @@ export default function VietQRCard({
     };
   }, []);
 
-  const transferMemo = orderId;
+  const transferMemo = formatVietinBankSePayMemo(orderId);
 
   const qrUrl = `https://qr.sepay.vn/img?acc=${encodeURIComponent(
     bankConfig.bankAccount
